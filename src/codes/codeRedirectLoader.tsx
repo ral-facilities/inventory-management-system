@@ -5,7 +5,6 @@ import { LoaderFunctionArgs, redirect } from 'react-router';
 import { CodeContentSchema } from './codeContent.schema.tsx';
 import { getItemQuery } from '../api/items.tsx';
 import { getCatalogueItemQuery } from '../api/catalogueItems.tsx';
-import paths from '../paths.tsx';
 
 export const CodeRedirectErrorComponent = () => (
   <PageNotFoundComponent homeLocation="Catalogue" />
@@ -29,7 +28,7 @@ export const codeRedirectLoader =
 
     switch (type) {
       case 'system': {
-        return redirect(paths.system.replace(':system_id', entity_id));
+        return redirect(`/systems/${entity_id}`);
       }
       case 'item': {
         const item = await queryClient.ensureQueryData(getItemQuery(entity_id, true));
@@ -37,13 +36,7 @@ export const codeRedirectLoader =
           getCatalogueItemQuery(item.catalogue_item_id, true)
         );
         return redirect(
-          paths.item
-            .replace(
-              ':catalogue_category_id',
-              catalogueItem.catalogue_category_id
-            )
-            .replace(':catalogue_item_id', catalogueItem.id)
-            .replace(':item_id', item.id)
+          `/catalogue/${catalogueItem.catalogue_category_id}/items/${catalogueItem.id}/items/${item.id}`
         );
       }
     }
