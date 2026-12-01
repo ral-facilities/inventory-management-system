@@ -23,16 +23,16 @@ export const codeRedirectLoader =
   (queryClient: QueryClient) =>
   async ({ request }: LoaderFunctionArgs) => {
     const searchParams = new URL(request.url).searchParams;
-    const { oid, type } = CodeContentSchema.parse(
+    const { entity_id, type } = CodeContentSchema.parse(
       Object.fromEntries(searchParams)
     );
 
     switch (type) {
       case 'system': {
-        return redirect(paths.system.replace(':system_id', oid));
+        return redirect(paths.system.replace(':system_id', entity_id));
       }
       case 'item': {
-        const item = await queryClient.ensureQueryData(getItemQuery(oid, true));
+        const item = await queryClient.ensureQueryData(getItemQuery(entity_id, true));
         const catalogueItem = await queryClient.ensureQueryData(
           getCatalogueItemQuery(item.catalogue_item_id, true)
         );
