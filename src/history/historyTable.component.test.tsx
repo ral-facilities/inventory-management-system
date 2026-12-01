@@ -91,9 +91,19 @@ describe('History Table', () => {
     createView('/catalogue/4/history', 'catalogueCategoryHistory');
 
     await waitFor(() => {
-      expect(screen.getByText('Updated property constraints'));
+      expect(
+        screen.getByText('Updated property constraints')
+      ).toBeInTheDocument();
     });
 
-    expect(screen.getByText('Property 1 (name)')).toBeInTheDocument();
+    // Partial update of a single property field
+    expect(screen.getByText('Property 1 - Name')).toBeInTheDocument();
+
+    // Partial update of multiple property fields
+    await user.click(screen.getAllByRole('button', { name: '2 changes' })[0]);
+    expect(screen.getByText('Property 2 - Mandatory')).toBeInTheDocument();
+    expect(screen.getByText('Yes')).toBeInTheDocument();
+    expect(screen.getByText('Property 2 - Allowed Values')).toBeInTheDocument();
+    expect(screen.getByText('10, 20, 30')).toBeInTheDocument();
   });
 });
