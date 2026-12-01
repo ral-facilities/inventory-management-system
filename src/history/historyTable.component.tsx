@@ -37,7 +37,6 @@ import {
 import { useGetHistoryEntries } from '../api/history.tsx';
 import { HistoryEntry } from '../api/api.types.tsx';
 import { useLocation } from 'react-router';
-import { isValid, parseISO } from 'date-fns';
 
 const getCollectionName = (path: string[]): string => {
   if (path.includes('manufacturers')) return 'manufacturers';
@@ -64,28 +63,64 @@ const getOperationTypeName = (operation: string): string => {
   }
 };
 
-type HistoryFieldRow = HistoryEntry & {
-  updated_field: string;
-  updated_value: unknown;
+// Interface used to display history fields with appropriate formatting and user-friendly labels
+interface HistoryFieldConfig {
+  label?: string;
+  hidden?: boolean;
+  formatValue?: (value: unknown) => string;
+  // Config for the fields of a nested object, each shown as its own row
+  fields?: Record<string, HistoryFieldConfig>;
+}
+
+// Fields not listed for a collection are not displayed
+const COMMON_HIDDEN_FIELDS: Record<string, HistoryFieldConfig> = {
+  id: { hidden: true },
+  code: { hidden: true },
+  created_time: { hidden: true },
+  modified_time: { hidden: true },
 };
 
-const transformUpdatedFieldValue = (value: unknown): string => {
-  if (value === null || value === undefined) {
-    return '';
-  }
-  if (Array.isArray(value)) {
-    return value.map((item) => transformUpdatedFieldValue(item)).join(', ');
-  }
-  if (typeof value === 'object') {
-    // Nested objects are flattened into separate rows, but fall back to
-    // key: value pairs in case an unexpected shape slips through.
-    return Object.entries(value)
-      .map(([key, val]) => `${key}: ${transformUpdatedFieldValue(val)}`)
-      .join(', ');
-  }
-  if (typeof value === 'string' && isValid(parseISO(value))) {
-    return formatDateTimeStrings(value, true);
-  }
+const HISTORY_FIELDS_CONFIG: Record<
+  string,
+  Record<string, HistoryFieldConfig>
+> = {
+  manufacturers: {
+    ...COMMON_HIDDEN_FIELDS,
+    name: { label: 'Name' },
+    url: { label: 'URL' },
+    telephone: { label: 'Telephone' },
+    address: {
+      label: 'Address',
+      fields: {
+        address_line: { label: 'Address Line' },
+        town: { label: 'Town' },
+        county: { label: 'County' },
+        postcode: { label: 'Post/Zip code' },
+        country: { label: 'Country' },
+      },
+    },
+  },
+  systems: {
+    ...COMMON_HIDDEN_FIELDS,
+    name: { label: 'Name' },
+    description: { label: 'Description' },
+    location: { label: 'Location' },
+    owner: { label: 'Owner' },
+    importance: {
+      label: 'Importance',
+      formatValue: (value) => capitalize(String(value)),
+    },
+    is_flagged: {
+      label: 'Flagged',
+      formatValue: (value) => (value ? 'Yes' : 'No'),
+    },
+  },
+};
+
+const formatUpdatedValue = (value: unknown): string => {
+  if (value === null || value === undefined) return '';
+  if (Array.isArray(value)) return value.map(formatUpdatedValue).join(', ');
+  if (typeof value === 'object') return JSON.stringify(value);
   return String(value);
 };
 
@@ -102,41 +137,41 @@ const formatFieldName = (field: string): string => {
   return field;
 };
 
-// Recursively unravel nested fields into one leaf per changed value,
-// modifies nested field name to `field.nested` (e.g. `address.address_line`)
+type HistoryFieldLeaf = { updated_field: string; updated_value: string };
+
+type HistoryFieldRow = HistoryEntry & HistoryFieldLeaf;
+
+// Recursively converts an updated field into the rows to display based on the
+// config, nested fields are labelled `Parent - Child` (e.g. `Address - Town`)
 const flattenUpdatedField = (
   field: string,
-  value: unknown
-): { updated_field: string; updated_value: unknown }[] => {
+  value: unknown,
+  fieldsConfig: Record<string, HistoryFieldConfig>,
+  parentLabel?: string
+): HistoryFieldLeaf[] => {
+  const config = fieldsConfig[field];
+  if (!config || config.hidden) return [];
+
+  const label = config.label ?? field;
+  const fullLabel = parentLabel ? `${parentLabel} - ${label}` : label;
+
   if (
-    field.includes('_id') ||
-    field == 'modified_time' ||
-    field === 'created_time' ||
-    field === 'code'
+    config.fields &&
+    value !== null &&
+    typeof value === 'object' &&
+    !Array.isArray(value)
   ) {
-    return [];
-  }
-  if (Array.isArray(value)) {
-    // Arrays of objects (e.g. the whole `properties` array on creation) are
-    // unravelled per element so each object becomes its own set of rows
-    // (`properties.0.name`, ...).
-    // Arrays of primitives (e.g. allowed_values) stay as a single comma-separated leaf.
-    const hasObjectItems = value.some(
-      (item) => item !== null && typeof item === 'object'
-    );
-    if (hasObjectItems) {
-      return value.flatMap((item, index) =>
-        flattenUpdatedField(`${field}.${index}`, item)
-      );
-    }
-    return [{ updated_field: field, updated_value: value }];
-  }
-  if (value !== null && typeof value === 'object') {
     return Object.entries(value).flatMap(([childField, childValue]) =>
-      flattenUpdatedField(`${field}.${childField}`, childValue)
+      flattenUpdatedField(childField, childValue, config.fields!, fullLabel)
     );
   }
-  return [{ updated_field: field, updated_value: value }];
+
+  return [
+    {
+      updated_field: fullLabel,
+      updated_value: (config.formatValue ?? formatUpdatedValue)(value),
+    },
+  ];
 };
 
 function HistoryTable() {
@@ -152,15 +187,16 @@ function HistoryTable() {
     if (!historyData) {
       return [];
     }
+    const fieldsConfig = HISTORY_FIELDS_CONFIG[collection] ?? {};
     return historyData.flatMap((entry) =>
       Object.entries(entry.updated_fields ?? {}).flatMap(([field, value]) =>
-        flattenUpdatedField(field, value).map((leaf) => ({
+        flattenUpdatedField(field, value, fieldsConfig).map((leaf) => ({
           ...entry,
           ...leaf,
         }))
       )
     );
-  }, [historyData]);
+  }, [historyData, collection]);
 
   const columns = React.useMemo<MRT_ColumnDef<HistoryFieldRow>[]>(() => {
     return [
@@ -238,21 +274,17 @@ function HistoryTable() {
       {
         header: 'Value',
         Header: TableHeaderOverflowTip,
-        accessorFn: (row) => transformUpdatedFieldValue(row.updated_value),
+        accessorFn: (row) => row.updated_value,
         id: 'updated_value',
         filterVariant: COLUMN_FILTER_VARIANTS.string,
         filterFn: COLUMN_FILTER_FUNCTIONS.string,
         columnFilterModeOptions: COLUMN_FILTER_MODE_OPTIONS.string,
         AggregatedCell: ({ row }) => {
           const subRows = row.subRows ?? [];
-          if (subRows.length === 1)
-            return transformUpdatedFieldValue(
-              subRows[0].original.updated_value
-            );
+          if (subRows.length === 1) return subRows[0].original.updated_value;
           return null;
         },
-        Cell: ({ row }) =>
-          transformUpdatedFieldValue(row.original.updated_value),
+        Cell: ({ row }) => row.original.updated_value,
         size: 350,
       },
 

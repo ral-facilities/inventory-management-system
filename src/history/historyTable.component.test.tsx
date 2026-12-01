@@ -70,11 +70,11 @@ describe('History Table', () => {
       expect(screen.getByText('No comment')).toBeInTheDocument();
     });
 
-    expect(screen.queryByText('url')).not.toBeInTheDocument();
+    expect(screen.queryByText('URL')).not.toBeInTheDocument();
     expect(screen.queryByText('http://example.com')).not.toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: '8 changes' }));
-    expect(screen.getByText('url')).toBeInTheDocument();
+    expect(screen.getByText('URL')).toBeInTheDocument();
     expect(screen.getByText('http://example.com')).toBeInTheDocument();
   });
 
@@ -84,7 +84,7 @@ describe('History Table', () => {
     await waitFor(() => {
       expect(screen.getByText('93606')).toBeInTheDocument();
     });
-    expect(screen.getByText('telephone')).toBeInTheDocument();
+    expect(screen.getByText('Telephone')).toBeInTheDocument();
   });
 
   it('correctly displays properties', async () => {
