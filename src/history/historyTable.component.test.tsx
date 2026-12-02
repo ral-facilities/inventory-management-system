@@ -70,11 +70,11 @@ describe('History Table', () => {
       expect(screen.getByText('No comment')).toBeInTheDocument();
     });
 
-    expect(screen.queryByText('url')).not.toBeInTheDocument();
+    expect(screen.queryByText('URL')).not.toBeInTheDocument();
     expect(screen.queryByText('http://example.com')).not.toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: '8 changes' }));
-    expect(screen.getByText('url')).toBeInTheDocument();
+    expect(screen.getByText('URL')).toBeInTheDocument();
     expect(screen.getByText('http://example.com')).toBeInTheDocument();
   });
 
@@ -84,16 +84,26 @@ describe('History Table', () => {
     await waitFor(() => {
       expect(screen.getByText('93606')).toBeInTheDocument();
     });
-    expect(screen.getByText('telephone')).toBeInTheDocument();
+    expect(screen.getByText('Telephone')).toBeInTheDocument();
   });
 
   it('correctly displays properties', async () => {
     createView('/catalogue/4/history', 'catalogueCategoryHistory');
 
     await waitFor(() => {
-      expect(screen.getByText('Updated property constraints'));
+      expect(
+        screen.getByText('Updated property constraints')
+      ).toBeInTheDocument();
     });
 
-    expect(screen.getByText('Property 1 (name)')).toBeInTheDocument();
+    // Partial update of a single property field
+    expect(screen.getByText('Property 1 - Name')).toBeInTheDocument();
+
+    // Partial update of multiple property fields
+    await user.click(screen.getAllByRole('button', { name: '2 changes' })[0]);
+    expect(screen.getByText('Property 2 - Mandatory')).toBeInTheDocument();
+    expect(screen.getByText('Yes')).toBeInTheDocument();
+    expect(screen.getByText('Property 2 - Allowed Values')).toBeInTheDocument();
+    expect(screen.getByText('10, 20, 30')).toBeInTheDocument();
   });
 });

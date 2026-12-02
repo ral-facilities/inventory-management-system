@@ -3498,7 +3498,7 @@ exports[`History Table > renders table data correctly 1`] = `
               data-index="2"
               tabindex="0"
             >
-              telephone
+              Telephone
             </td>
             <td
               class="MuiTableCell-root MuiTableCell-body MuiTableCell-sizeMedium MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium css-1a4nwcd-MuiTableCell-root-MuiTableCell-root"
@@ -3594,7 +3594,7 @@ exports[`History Table > renders table data correctly 1`] = `
               data-index="2"
               tabindex="0"
             >
-              address.address_line
+              Address - Address Line
             </td>
             <td
               class="MuiTableCell-root MuiTableCell-body MuiTableCell-sizeMedium MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium css-1a4nwcd-MuiTableCell-root-MuiTableCell-root"
