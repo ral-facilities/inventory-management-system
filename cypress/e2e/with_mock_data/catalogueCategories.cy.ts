@@ -1066,7 +1066,11 @@ describe('Catalogue Category', () => {
       name: 'Confirm understanding and proceed checkbox',
     }).click();
 
-    cy.findByRole('button', { name: 'Save' }).click();
+    cy.findByRole('button', { name: 'Continue' }).click();
+
+    cy.findByLabelText('Comment *').clear();
+    cy.findByLabelText('Comment *').type('A test comment');
+    cy.findByRole('button', { name: 'Submit' }).click();
 
     cy.findByText('Add Property').should('have.length', 1);
 
@@ -1085,6 +1089,7 @@ describe('Catalogue Category', () => {
           type: 'string',
           mandatory: true,
           default_value: 'test',
+          modified_comment: 'A test comment',
         })
       );
     });
@@ -1119,7 +1124,11 @@ describe('Catalogue Category', () => {
       name: 'Confirm understanding and proceed checkbox',
     }).click();
 
-    cy.findByRole('button', { name: 'Save' }).click();
+    cy.findByRole('button', { name: 'Continue' }).click();
+
+    cy.findByLabelText('Comment *').clear();
+    cy.findByLabelText('Comment *').type('A test comment');
+    cy.findByRole('button', { name: 'Submit' }).click();
 
     cy.findByText('Add Property').should('have.length', 1);
 
@@ -1143,6 +1152,7 @@ describe('Catalogue Category', () => {
           unit_id: '5',
           mandatory: false,
           default_value: 1,
+          modified_comment: 'A test comment',
         })
       );
     });
@@ -1175,7 +1185,11 @@ describe('Catalogue Category', () => {
       name: 'Confirm understanding and proceed checkbox',
     }).click();
 
-    cy.findByRole('button', { name: 'Save' }).click();
+    cy.findByRole('button', { name: 'Continue' }).click();
+
+    cy.findByLabelText('Comment *').clear();
+    cy.findByLabelText('Comment *').type('A test comment');
+    cy.findByRole('button', { name: 'Submit' }).click();
 
     cy.findByText('Add Property').should('have.length', 1);
 
@@ -1198,6 +1212,7 @@ describe('Catalogue Category', () => {
           type: 'boolean',
           mandatory: false,
           default_value: false,
+          modified_comment: 'A test comment',
         })
       );
     });
@@ -1241,7 +1256,11 @@ describe('Catalogue Category', () => {
       name: 'Confirm understanding and proceed checkbox',
     }).click();
 
-    cy.findByRole('button', { name: 'Save' }).click();
+    cy.findByRole('button', { name: 'Continue' }).click();
+
+    cy.findByLabelText('Comment *').clear();
+    cy.findByLabelText('Comment *').type('A test comment');
+    cy.findByRole('button', { name: 'Submit' }).click();
 
     cy.findByText('Add Property').should('have.length', 1);
 
@@ -1265,6 +1284,7 @@ describe('Catalogue Category', () => {
           mandatory: true,
           allowed_values: { type: 'list', values: ['10', '11'] },
           default_value: '11',
+          modified_comment: 'A test comment',
         })
       );
     });
@@ -1309,7 +1329,11 @@ describe('Catalogue Category', () => {
       name: 'Confirm understanding and proceed checkbox',
     }).click();
 
-    cy.findByRole('button', { name: 'Save' }).click();
+    cy.findByRole('button', { name: 'Continue' }).click();
+
+    cy.findByLabelText('Comment *').clear();
+    cy.findByLabelText('Comment *').type('A test comment');
+    cy.findByRole('button', { name: 'Submit' }).click();
 
     cy.findByText('Add Property').should('have.length', 1);
 
@@ -1333,6 +1357,7 @@ describe('Catalogue Category', () => {
           mandatory: false,
           allowed_values: { type: 'list', values: [10, 11] },
           default_value: 11,
+          modified_comment: 'A test comment',
         })
       );
     });
@@ -1367,7 +1392,7 @@ describe('Catalogue Category', () => {
       name: 'Confirm understanding and proceed checkbox',
     }).click();
 
-    cy.findByRole('button', { name: 'Save' }).click();
+    cy.findByRole('button', { name: 'Continue' }).click();
 
     cy.findByText('Please enter a property name.').should('exist');
     cy.findByText('Please enter a value.').should('exist');
@@ -1398,7 +1423,11 @@ describe('Catalogue Category', () => {
     cy.findAllByLabelText('List item').eq(1).clear();
     cy.findAllByLabelText('List item').eq(1).type('test2');
 
-    cy.findByRole('button', { name: 'Save' }).click();
+    cy.findByRole('button', { name: 'Continue' }).click();
+
+    cy.findByLabelText('Comment *').clear();
+    cy.findByLabelText('Comment *').type('A test comment');
+    cy.findByRole('button', { name: 'Submit' }).click();
 
     cy.findByText('Duplicate property name. Please change the name.').should(
       'exist'
@@ -1468,7 +1497,11 @@ describe('Catalogue Category', () => {
       name: 'Confirm understanding and proceed checkbox',
     }).click();
 
-    cy.findByRole('button', { name: 'Save' }).click();
+    cy.findByRole('button', { name: 'Continue' }).click();
+
+    cy.findByLabelText('Comment *').clear();
+    cy.findByLabelText('Comment *').type('A test comment');
+    cy.findByRole('button', { name: 'Submit' }).click();
 
     cy.findByText('Add Property').should('have.length', 1);
 
@@ -1489,6 +1522,7 @@ describe('Catalogue Category', () => {
         JSON.stringify({
           name: 'test 1',
           allowed_values: { type: 'list', values: ['y', 'x', 'z', 'a'] },
+          modified_comment: 'A test comment',
         })
       );
     });
@@ -1519,7 +1553,11 @@ describe('Catalogue Category', () => {
       name: 'Confirm understanding and proceed checkbox',
     }).click();
 
-    cy.findByRole('button', { name: 'Save' }).click();
+    cy.findByRole('button', { name: 'Continue' }).click();
+
+    cy.findByLabelText('Comment *').clear();
+    cy.findByLabelText('Comment *').type('A test comment');
+    cy.findByRole('button', { name: 'Submit' }).click();
 
     cy.findByText('Add Property').should('have.length', 1);
 
@@ -1539,6 +1577,7 @@ describe('Catalogue Category', () => {
       expect(JSON.stringify(await request.json())).equal(
         JSON.stringify({
           name: 'test 1',
+          modified_comment: 'A test comment',
         })
       );
     });
@@ -1569,7 +1608,11 @@ describe('Catalogue Category', () => {
       name: 'Confirm understanding and proceed checkbox',
     }).click();
 
-    cy.findByRole('button', { name: 'Save' }).click();
+    cy.findByRole('button', { name: 'Continue' }).click();
+
+    cy.findByLabelText('Comment *').clear();
+    cy.findByLabelText('Comment *').type('A test comment');
+    cy.findByRole('button', { name: 'Submit' }).click();
 
     cy.findByText('Add Property').should('have.length', 1);
 
@@ -1589,6 +1632,7 @@ describe('Catalogue Category', () => {
       expect(JSON.stringify(await request.json())).equal(
         JSON.stringify({
           allowed_values: { type: 'list', values: ['y', 'x', 'z', 'a'] },
+          modified_comment: 'A test comment',
         })
       );
     });
@@ -1620,7 +1664,11 @@ describe('Catalogue Category', () => {
       name: 'Confirm understanding and proceed checkbox',
     }).click();
 
-    cy.findByRole('button', { name: 'Save' }).click();
+    cy.findByRole('button', { name: 'Continue' }).click();
+
+    cy.findByLabelText('Comment *').clear();
+    cy.findByLabelText('Comment *').type('A test comment');
+    cy.findByRole('button', { name: 'Submit' }).click();
 
     cy.findByText('Add Property').should('have.length', 1);
 
@@ -1640,6 +1688,7 @@ describe('Catalogue Category', () => {
       expect(JSON.stringify(await request.json())).equal(
         JSON.stringify({
           unit_id: '5',
+          modified_comment: 'A test comment',
         })
       );
     });
@@ -1673,7 +1722,7 @@ describe('Catalogue Category', () => {
       name: 'Confirm understanding and proceed checkbox',
     }).click();
 
-    cy.findByRole('button', { name: 'Save' }).click();
+    cy.findByRole('button', { name: 'Continue' }).click();
 
     cy.findByText('Please enter a property name.').should('exist');
     cy.findAllByText('Please enter a value.').should('have.length', 3);
@@ -1705,7 +1754,11 @@ describe('Catalogue Category', () => {
 
     cy.startSnoopingBrowserMockedRequest();
 
-    cy.findByRole('button', { name: 'Save' }).click();
+    cy.findByRole('button', { name: 'Continue' }).click();
+
+    cy.findByLabelText('Comment *').clear();
+    cy.findByLabelText('Comment *').type('A test comment');
+    cy.findByRole('button', { name: 'Submit' }).click();
 
     cy.findBrowserMockedRequests({
       method: 'POST',
@@ -1718,6 +1771,7 @@ describe('Catalogue Category', () => {
           name: 'test 1',
           type: 'boolean',
           mandatory: false,
+          modified_comment: 'A test comment',
         })
       );
     });
@@ -1747,7 +1801,11 @@ describe('Catalogue Category', () => {
       name: 'Confirm understanding and proceed checkbox',
     }).click();
 
-    cy.findByRole('button', { name: 'Save' }).click();
+    cy.findByRole('button', { name: 'Continue' }).click();
+
+    cy.findByLabelText('Comment *').clear();
+    cy.findByLabelText('Comment *').type('A test comment');
+    cy.findByRole('button', { name: 'Submit' }).click();
 
     cy.findByRole('button', { name: 'Add list item' }).click();
     cy.findByRole('button', { name: 'Add list item' }).click();
