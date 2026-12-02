@@ -121,8 +121,11 @@ describe('Add manufacturer dialog', () => {
         telephone: '07349612203',
       });
 
-      const saveButton = screen.getByRole('button', { name: 'Save' });
-      await user.click(saveButton);
+      const continueButton = screen.getByRole('button', { name: 'Continue' });
+      await user.click(continueButton);
+
+      await user.type(screen.getByLabelText('Comment *'), 'A test comment');
+      await user.click(screen.getByRole('button', { name: 'Submit' }));
 
       expect(axiosPostSpy).toHaveBeenCalledWith('/v1/manufacturers', {
         name: 'Manufacturer D',
@@ -135,6 +138,7 @@ describe('Add manufacturer dialog', () => {
           country: 'United Kingdom',
         },
         telephone: '07349612203',
+        modified_comment: 'A test comment',
       });
 
       expect(onClose).toHaveBeenCalled();
@@ -156,10 +160,13 @@ describe('Add manufacturer dialog', () => {
         country: 'United Kingdom',
       });
 
-      const saveButton = screen.getByRole('button', { name: 'Save' });
-      await user.click(saveButton);
+      const continueButton = screen.getByRole('button', { name: 'Continue' });
+      await user.click(continueButton);
 
-      expect(saveButton).toBeDisabled();
+      await user.type(screen.getByLabelText('Comment *'), 'A test comment');
+      await user.click(screen.getByRole('button', { name: 'Submit' }));
+
+      expect(continueButton).toBeDisabled();
       expect(await screen.findByRole('progressbar')).toBeInTheDocument();
     });
 
@@ -203,8 +210,11 @@ describe('Add manufacturer dialog', () => {
         telephone: '07349612203',
       });
 
-      const saveButton = screen.getByRole('button', { name: 'Save' });
-      await user.click(saveButton);
+      const continueButton = screen.getByRole('button', { name: 'Continue' });
+      await user.click(continueButton);
+
+      await user.type(screen.getByLabelText('Comment *'), 'A test comment');
+      await user.click(screen.getByRole('button', { name: 'Submit' }));
 
       await waitFor(() => {
         expect(
@@ -219,8 +229,8 @@ describe('Add manufacturer dialog', () => {
     it('empty fields that are required display warning', async () => {
       createView();
 
-      const saveButton = screen.getByRole('button', { name: 'Save' });
-      await user.click(saveButton);
+      const continueButton = screen.getByRole('button', { name: 'Continue' });
+      await user.click(continueButton);
 
       expect(screen.getByText('Please enter a name.')).toBeInTheDocument();
       expect(screen.getByText('Please enter a country.')).toBeInTheDocument();
@@ -244,8 +254,8 @@ describe('Add manufacturer dialog', () => {
         telephone: '07349612203',
       });
 
-      const saveButton = screen.getByRole('button', { name: 'Save' });
-      await user.click(saveButton);
+      const continueButton = screen.getByRole('button', { name: 'Continue' });
+      await user.click(continueButton);
 
       expect(screen.getByText('Please enter a valid URL.')).toBeInTheDocument();
       expect(onClose).not.toHaveBeenCalled();
@@ -263,9 +273,12 @@ describe('Add manufacturer dialog', () => {
         country: 'test',
         telephone: '0000000000',
       });
-      const saveButton = screen.getByRole('button', { name: 'Save' });
+      const continueButton = screen.getByRole('button', { name: 'Continue' });
 
-      await user.click(saveButton);
+      await user.click(continueButton);
+
+      await user.type(screen.getByLabelText('Comment *'), 'A test comment');
+      await user.click(screen.getByRole('button', { name: 'Submit' }));
 
       expect(handleIMS_APIError).toHaveBeenCalled();
     });
@@ -296,10 +309,13 @@ describe('Add manufacturer dialog', () => {
         name: 'Manufacturer D',
       });
 
-      const saveButton = screen.getByRole('button', { name: 'Save' });
-      await user.click(saveButton);
+      const continueButton = screen.getByRole('button', { name: 'Continue' });
+      await user.click(continueButton);
 
-      expect(saveButton).toBeDisabled();
+      await user.type(screen.getByLabelText('Comment *'), 'A test comment');
+      await user.click(screen.getByRole('button', { name: 'Submit' }));
+
+      expect(continueButton).toBeDisabled();
       expect(await screen.findByRole('progressbar')).toBeInTheDocument();
     });
 
@@ -316,9 +332,12 @@ describe('Add manufacturer dialog', () => {
         telephone: '0000000000',
       });
 
-      const saveButton = screen.getByRole('button', { name: 'Save' });
+      const continueButton = screen.getByRole('button', { name: 'Continue' });
 
-      await user.click(saveButton);
+      await user.click(continueButton);
+
+      await user.type(screen.getByLabelText('Comment *'), 'A test comment');
+      await user.click(screen.getByRole('button', { name: 'Submit' }));
 
       expect(axiosPatchSpy).toHaveBeenCalledWith('/v1/manufacturers/1', {
         name: 'test',
@@ -331,6 +350,7 @@ describe('Add manufacturer dialog', () => {
           country: 'test',
         },
         telephone: '0000000000',
+        modified_comment: 'A test comment',
       });
 
       expect(onClose).toHaveBeenCalled();
@@ -339,9 +359,12 @@ describe('Add manufacturer dialog', () => {
     it('No values changed shows correct error message', async () => {
       createView();
 
-      const saveButton = screen.getByRole('button', { name: 'Save' });
+      const continueButton = screen.getByRole('button', { name: 'Continue' });
 
-      await user.click(saveButton);
+      await user.click(continueButton);
+
+      await user.type(screen.getByLabelText('Comment *'), 'A test comment');
+      await user.click(screen.getByRole('button', { name: 'Submit' }));
 
       expect(
         screen.getByText(
@@ -363,9 +386,9 @@ describe('Add manufacturer dialog', () => {
         country: 'test',
         telephone: '0000000000',
       });
-      const saveButton = screen.getByRole('button', { name: 'Save' });
+      const continueButton = screen.getByRole('button', { name: 'Continue' });
 
-      await user.click(saveButton);
+      await user.click(continueButton);
 
       expect(screen.getByText('Please enter a valid URL.')).toBeInTheDocument();
     });
@@ -377,12 +400,16 @@ describe('Add manufacturer dialog', () => {
         url: '',
       });
 
-      const saveButton = screen.getByRole('button', { name: 'Save' });
+      const continueButton = screen.getByRole('button', { name: 'Continue' });
 
-      await user.click(saveButton);
+      await user.click(continueButton);
+
+      await user.type(screen.getByLabelText('Comment *'), 'A test comment');
+      await user.click(screen.getByRole('button', { name: 'Submit' }));
 
       expect(axiosPatchSpy).toHaveBeenCalledWith('/v1/manufacturers/1', {
         url: null,
+        modified_comment: 'A test comment',
       });
 
       expect(onClose).toHaveBeenCalled();
@@ -401,9 +428,12 @@ describe('Add manufacturer dialog', () => {
         telephone: '0000000000',
       });
 
-      const saveButton = screen.getByRole('button', { name: 'Save' });
+      const continueButton = screen.getByRole('button', { name: 'Continue' });
 
-      await user.click(saveButton);
+      await user.click(continueButton);
+
+      await user.type(screen.getByLabelText('Comment *'), 'A test comment');
+      await user.click(screen.getByRole('button', { name: 'Submit' }));
 
       expect(
         screen.getByText(
@@ -424,9 +454,9 @@ describe('Add manufacturer dialog', () => {
         country: '',
         telephone: '',
       });
-      const saveButton = screen.getByRole('button', { name: 'Save' });
+      const continueButton = screen.getByRole('button', { name: 'Continue' });
 
-      await user.click(saveButton);
+      await user.click(continueButton);
 
       expect(screen.getByText('Please enter a name.')).toBeInTheDocument();
       expect(screen.getByText('Please enter a country.')).toBeInTheDocument();
@@ -449,9 +479,12 @@ describe('Add manufacturer dialog', () => {
         country: 'test',
         telephone: '0000000000',
       });
-      const saveButton = screen.getByRole('button', { name: 'Save' });
+      const continueButton = screen.getByRole('button', { name: 'Continue' });
 
-      await user.click(saveButton);
+      await user.click(continueButton);
+
+      await user.type(screen.getByLabelText('Comment *'), 'A test comment');
+      await user.click(screen.getByRole('button', { name: 'Submit' }));
 
       expect(handleIMS_APIError).toHaveBeenCalled();
     });
