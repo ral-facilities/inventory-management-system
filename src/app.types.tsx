@@ -158,6 +158,7 @@ export interface MoveToSystem {
   selectedSystems: System[];
   // Null if root
   targetSystem: System | null;
+  modifiedComment: string | null;
 }
 
 export interface CopyToSystem {
@@ -167,6 +168,7 @@ export interface CopyToSystem {
   // Existing known system names at the destination
   // (for appending to the names to avoid duplication)
   existingSystemCodes: string[];
+  modifiedComment: string | null;
 }
 
 export interface SystemTableType extends System {
