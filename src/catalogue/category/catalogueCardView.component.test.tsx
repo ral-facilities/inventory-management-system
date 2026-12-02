@@ -193,15 +193,15 @@ describe('CardView', () => {
       expect(screen.getByRole('dialog')).toBeInTheDocument();
     });
 
-    const continueButton = screen.getByRole('button', { name: 'Continue' });
-
     await user.type(screen.getByLabelText('Name *'), '1');
+
+    const continueButton = screen.getByRole('button', { name: 'Continue' });
     await user.click(continueButton);
 
     await user.type(screen.getByLabelText('Comment *'), 'A test comment');
     await user.click(screen.getByRole('button', { name: 'Submit' }));
 
-    const closeButton = screen.getByRole('button', { name: 'Close' });
+    const closeButton = await screen.findByRole('button', { name: 'Close' });
     await user.click(closeButton);
     await waitFor(() => {
       expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
