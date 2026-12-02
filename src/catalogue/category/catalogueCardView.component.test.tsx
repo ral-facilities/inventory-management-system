@@ -193,10 +193,13 @@ describe('CardView', () => {
       expect(screen.getByRole('dialog')).toBeInTheDocument();
     });
 
-    const saveButton = screen.getByRole('button', { name: 'Save' });
+    const continueButton = screen.getByRole('button', { name: 'Continue' });
 
     await user.type(screen.getByLabelText('Name *'), '1');
-    await user.click(saveButton);
+    await user.click(continueButton);
+
+    await user.type(screen.getByLabelText('Comment *'), 'A test comment');
+    await user.click(screen.getByRole('button', { name: 'Submit' }));
 
     const closeButton = screen.getByRole('button', { name: 'Close' });
     await user.click(closeButton);
@@ -226,10 +229,13 @@ describe('CardView', () => {
       expect(screen.getByRole('dialog')).toBeInTheDocument();
     });
 
-    const saveButton = screen.getByRole('button', { name: 'Save' });
+    const continueButton = screen.getByRole('button', { name: 'Continue' });
 
     await user.type(screen.getByLabelText('Name *'), '1');
-    await user.click(saveButton);
+    await user.click(continueButton);
+
+    await user.type(screen.getByLabelText('Comment *'), 'A test comment');
+    await user.click(screen.getByRole('button', { name: 'Submit' }));
     await waitFor(() => {
       expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     });
