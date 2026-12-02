@@ -67,6 +67,7 @@ export interface AddCatalogueCategoryWithPlacementIds {
   parent_id?: string | null;
   is_leaf: string;
   properties?: AddCatalogueCategoryPropertyWithPlacementIds[];
+  modified_comment: string | null;
 }
 
 export interface AddCatalogueCategoryPropertyWithPlacementIds extends AddCatalogueCategoryProperty {
@@ -94,6 +95,7 @@ export interface MoveToCatalogueCategory {
   selectedCategories: CatalogueCategory[];
   // Null if root
   targetCategory: CatalogueCategory | null;
+  modifiedComment: string | null;
 }
 
 // ------------------------------------ CATALOGUE ITEM ------------------------------------
@@ -134,6 +136,7 @@ export interface CopyToCatalogueCategory {
   // Existing known catalogue category names at the destination
   // (for appending to the names to avoid duplication)
   existingCategoryCodes: string[];
+  modifiedComment: string | null;
 }
 
 export interface ObsoleteDetails {
@@ -226,8 +229,7 @@ export interface MoveItemsSingleUsageStatus extends BaseMoveItemsToSystem {
 }
 
 export type MoveItemsToSystem =
-  | MoveItemsMultipleUsageStatus
-  | MoveItemsSingleUsageStatus;
+  MoveItemsMultipleUsageStatus | MoveItemsSingleUsageStatus;
 
 export interface AdvancedSerialNumberOptionsType {
   quantity: string | null;

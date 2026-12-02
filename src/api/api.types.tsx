@@ -166,6 +166,7 @@ export interface CatalogueCategoryPost {
   is_leaf: boolean;
   parent_id?: string | null;
   properties?: CatalogueCategoryPostProperty[] | null;
+  modified_comment: string | null;
 }
 
 export type CatalogueCategoryPatch = Partial<CatalogueCategoryPost>;

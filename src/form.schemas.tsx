@@ -504,6 +504,7 @@ export const CatalogueCategorySchema = z.object({
     .array(CatalogueCategoryPostPropertySchema)
     .superRefine((data, ctx) => checkForDuplicatePropertyNames(data, ctx))
     .optional(),
+  modified_comment: NullableStringSchema(),
 });
 
 // ------------------------------------ CATALOGUE ITEMS ------------------------------------
