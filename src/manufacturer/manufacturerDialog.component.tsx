@@ -29,6 +29,7 @@ import {
 } from '../api/manufacturers';
 import { ManufacturerSchema, RequestType } from '../form.schemas';
 import handleIMS_APIError from '../handleIMS_APIError';
+import HistoryCommentDialog from '../history/historyCommentDialog.component';
 
 export interface ManufacturerDialogProps {
   open: boolean;
@@ -47,6 +48,9 @@ function ManufacturerDialog(props: ManufacturerDialogProps) {
 
   const isNotCreating = type !== 'post' && selectedManufacturer;
 
+  const [historyCommentDialog, setHistoryCommentDialog] =
+    React.useState<boolean>(false);
+
   const initialManufacturer: ManufacturerPost = React.useMemo(
     () =>
       isNotCreating
@@ -61,6 +65,7 @@ function ManufacturerDialog(props: ManufacturerDialogProps) {
               postcode: selectedManufacturer.address.postcode,
               country: selectedManufacturer.address.country,
             },
+            modified_comment: null,
           }
         : {
             name: '',
@@ -73,6 +78,7 @@ function ManufacturerDialog(props: ManufacturerDialogProps) {
               postcode: '',
               country: '',
             },
+            modified_comment: null,
           },
     [isNotCreating, selectedManufacturer]
   );
@@ -213,6 +219,8 @@ function ManufacturerDialog(props: ManufacturerDialogProps) {
         if (isTelephoneUpdated)
           manufacturerToEdit.telephone = manufacturerData.telephone;
 
+        manufacturerToEdit.modified_comment = manufacturerData.modified_comment;
+
         if (
           isNameUpdated ||
           isURLUpdated ||
@@ -251,7 +259,11 @@ function ManufacturerDialog(props: ManufacturerDialogProps) {
     [selectedManufacturer, patchManufacturer, handleClose, setError]
   );
 
-  const onSubmit = (data: ManufacturerPost) => {
+  const onSubmit = (data: ManufacturerPost, allowSubmit: boolean) => {
+    if (!allowSubmit) {
+      setHistoryCommentDialog(true);
+      return;
+    }
     if (type === 'post') {
       handleAddManufacturer(data);
     } else {
@@ -359,7 +371,7 @@ function ManufacturerDialog(props: ManufacturerDialogProps) {
           <Button
             variant="outlined"
             sx={{ width: '50%', mx: 1 }}
-            onClick={handleSubmit(onSubmit)}
+            onClick={handleSubmit((data) => onSubmit(data, false))}
             disabled={
               Object.values(errors).length !== 0 ||
               isAddPending ||
@@ -371,7 +383,7 @@ function ManufacturerDialog(props: ManufacturerDialogProps) {
               ) : null
             }
           >
-            Save
+            Continue
           </Button>
         </Box>
         {errors.root?.formError && (
@@ -380,6 +392,19 @@ function ManufacturerDialog(props: ManufacturerDialogProps) {
           </FormHelperText>
         )}
       </DialogActions>
+      <HistoryCommentDialog
+        open={historyCommentDialog}
+        onSubmit={(event) => {
+          setHistoryCommentDialog(false);
+          handleSubmit((data) => onSubmit(data, true))(event);
+        }}
+        onChange={register('modified_comment')}
+        onCancel={() => {
+          setHistoryCommentDialog(false);
+        }}
+        action={type === 'post' ? 'adding' : 'editing'}
+        entityTypeName={'Manufacturer'}
+      />
     </Dialog>
   );
 }
