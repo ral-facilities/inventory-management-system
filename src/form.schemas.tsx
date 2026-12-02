@@ -252,6 +252,7 @@ export const ManufacturerSchema = (requestType: RequestType) => {
       }),
     }),
     telephone: OptionalOrNullableStringSchema({ requestType }),
+    modified_comment: NullableStringSchema(),
   });
 };
 
