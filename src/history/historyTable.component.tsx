@@ -87,6 +87,27 @@ const COMMON_HIDDEN_FIELDS: Record<string, HistoryFieldConfig> = {
   modified_time: { hidden: true },
 };
 
+// Properties of catalogue items and items are the same
+const ITEM_PROPERTIES_CONFIG: HistoryFieldConfig = {
+  label: 'Properties',
+  items: {
+    label: 'Property',
+    fields: {
+      name: { label: 'Name' },
+      value: {
+        label: 'Value',
+        formatValue: (value) =>
+          typeof value === 'boolean'
+            ? value
+              ? 'Yes'
+              : 'No'
+            : formatUpdatedValue(value),
+      },
+      unit: { label: 'Unit' },
+    },
+  },
+};
+
 const HISTORY_FIELDS_CONFIG: Record<
   string,
   Record<string, HistoryFieldConfig>
@@ -180,25 +201,30 @@ const HISTORY_FIELDS_CONFIG: Record<
       label: 'Flagged',
       formatValue: (value) => (value ? 'Yes' : 'No'),
     },
-    properties: {
-      label: 'Properties',
-      items: {
-        label: 'Property',
-        fields: {
-          name: { label: 'Name' },
-          value: {
-            label: 'Value',
-            formatValue: (value) =>
-              typeof value === 'boolean'
-                ? value
-                  ? 'Yes'
-                  : 'No'
-                : formatUpdatedValue(value),
-          },
-          unit: { label: 'Unit' },
-        },
-      },
+    properties: ITEM_PROPERTIES_CONFIG,
+  },
+  items: {
+    ...COMMON_HIDDEN_FIELDS,
+    serial_number: { label: 'Serial Number' },
+    asset_number: { label: 'Asset Number' },
+    purchase_order_number: { label: 'Purchase Order Number' },
+    warranty_end_date: {
+      label: 'Warranty End Date',
+      formatValue: (value) =>
+        value ? formatDateTimeStrings(String(value), false) : '',
     },
+    delivered_date: {
+      label: 'Delivered Date',
+      formatValue: (value) =>
+        value ? formatDateTimeStrings(String(value), false) : '',
+    },
+    is_defective: {
+      label: 'Is Defective',
+      formatValue: (value) => (value ? 'Yes' : 'No'),
+    },
+    usage_status: { label: 'Usage Status' },
+    notes: { label: 'Notes' },
+    properties: ITEM_PROPERTIES_CONFIG,
   },
 };
 
