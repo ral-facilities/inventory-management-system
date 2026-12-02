@@ -1757,6 +1757,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@types/emscripten@npm:^1.41.6":
+  version: 1.41.6
+  resolution: "@types/emscripten@npm:1.41.6"
+  checksum: 10c0/b51a730b6cb2848ac5e3f0536707bf656b6887be21f20e96b01e74a59ed52319dd0942f49b1072b1ca6d38df19e2d633f540df54d6ba1f7216be14af7373a41f
+  languageName: node
+  linkType: hard
+
 "@types/eslint-plugin-jsx-a11y@npm:6.10.1":
   version: 6.10.1
   resolution: "@types/eslint-plugin-jsx-a11y@npm:6.10.1"
@@ -2580,6 +2587,19 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@yudiel/react-qr-scanner@npm:^2.6.0":
+  version: 2.6.0
+  resolution: "@yudiel/react-qr-scanner@npm:2.6.0"
+  dependencies:
+    barcode-detector: "npm:^3.1.3"
+    webrtc-adapter: "npm:^9.0.5"
+  peerDependencies:
+    react: ^17 || ^18 || ^19
+    react-dom: ^17 || ^18 || ^19
+  checksum: 10c0/e6ed9e515274d682e04a49aaa517758461397c8a1fec96cb329cee8616bebdd1cee5d68406a9d841b49cc1715ddb9de43a42804daae55fe9daea248da2391bfa
+  languageName: node
+  linkType: hard
+
 "@zeit/schemas@npm:2.36.0":
   version: 2.36.0
   resolution: "@zeit/schemas@npm:2.36.0"
@@ -2963,6 +2983,15 @@ __metadata:
   version: 4.0.4
   resolution: "balanced-match@npm:4.0.4"
   checksum: 10c0/07e86102a3eb2ee2a6a1a89164f29d0dbaebd28f2ca3f5ca786f36b8b23d9e417eb3be45a4acf754f837be5ac0a2317de90d3fcb7f4f4dc95720a1f36b26a17b
+  languageName: node
+  linkType: hard
+
+"barcode-detector@npm:^3.1.3":
+  version: 3.2.5
+  resolution: "barcode-detector@npm:3.2.5"
+  dependencies:
+    zxing-wasm: "npm:3.1.8"
+  checksum: 10c0/33c195f1ae686c66adfaf08d62ada5ef39e1db5d975796acc5bfff6ecabe3f49334baf8632637add1b22fbdbc83c2c0aeeb35a90f6bf75a821315eb6fda91b6c
   languageName: node
   linkType: hard
 
@@ -5265,6 +5294,7 @@ __metadata:
     "@uppy/xhr-upload": "npm:^4.3.3"
     "@vitejs/plugin-react": "npm:^5.0.0"
     "@vitest/coverage-v8": "npm:4.1.12"
+    "@yudiel/react-qr-scanner": "npm:^2.6.0"
     axios: "npm:^1.7.2"
     blob-polyfill: "npm:^9.0.20240710"
     browserslist: "npm:^4.23.0"
@@ -7555,6 +7585,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"sdp@npm:^3.2.0":
+  version: 3.2.3
+  resolution: "sdp@npm:3.2.3"
+  checksum: 10c0/41ce11b138f220c4b174637fdd850d44224a272fc493e158e57247053604cdd0ee0e409fcd0cdfe18a68d578ecfe58cff6b0444a7d79f1f58eeb7aad39327687
+  languageName: node
+  linkType: hard
+
 "semver@npm:^6.3.1":
   version: 6.3.1
   resolution: "semver@npm:6.3.1"
@@ -8777,6 +8814,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"webrtc-adapter@npm:^9.0.5":
+  version: 9.0.6
+  resolution: "webrtc-adapter@npm:9.0.6"
+  dependencies:
+    sdp: "npm:^3.2.0"
+  checksum: 10c0/19b44f507d4583df300ce338a24fe343473edf433228978666eacfc7eee27d2603cb8683da8f1bb380031ac5e827e224824d2921395e008fea85d14ad59b1aba
+  languageName: node
+  linkType: hard
+
 "whatwg-mimetype@npm:^5.0.0":
   version: 5.0.0
   resolution: "whatwg-mimetype@npm:5.0.0"
@@ -9079,5 +9125,16 @@ __metadata:
   version: 4.3.6
   resolution: "zod@npm:4.3.6"
   checksum: 10c0/860d25a81ab41d33aa25f8d0d07b091a04acb426e605f396227a796e9e800c44723ed96d0f53a512b57be3d1520f45bf69c0cb3b378a232a00787a2609625307
+  languageName: node
+  linkType: hard
+
+"zxing-wasm@npm:3.1.8":
+  version: 3.1.8
+  resolution: "zxing-wasm@npm:3.1.8"
+  dependencies:
+    "@types/emscripten": "npm:^1.41.6"
+  peerDependencies:
+    "@types/emscripten": ">=1.39.6"
+  checksum: 10c0/762e5a264d36c7678b49a8980d71e8492ec597f22ea301fd78e66d4bc15269cfbbc89db718d751aed4505212783d8e97beb7870448ea2f84ec59d00822892f0c
   languageName: node
   linkType: hard
