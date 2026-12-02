@@ -160,6 +160,46 @@ const HISTORY_FIELDS_CONFIG: Record<
       },
     },
   },
+  catalogue_items: {
+    ...COMMON_HIDDEN_FIELDS,
+    name: { label: 'Name' },
+    description: { label: 'Description' },
+    cost_gbp: { label: 'Cost (£)' },
+    cost_to_rework_gbp: { label: 'Cost to Rework (£)' },
+    days_to_replace: { label: 'Time to replace (days)' },
+    days_to_rework: { label: 'Days to Rework' },
+    expected_lifetime_days: { label: 'Expected Lifetime (Days)' },
+    item_model_number: { label: 'Item Model Number' },
+    is_obsolete: {
+      label: 'Is Obsolete',
+      formatValue: (value) => (value ? 'Yes' : 'No'),
+    },
+    obsolete_reason: { label: 'Obsolete Reason' },
+    notes: { label: 'Notes' },
+    is_flagged: {
+      label: 'Flagged',
+      formatValue: (value) => (value ? 'Yes' : 'No'),
+    },
+    properties: {
+      label: 'Properties',
+      items: {
+        label: 'Property',
+        fields: {
+          name: { label: 'Name' },
+          value: {
+            label: 'Value',
+            formatValue: (value) =>
+              typeof value === 'boolean'
+                ? value
+                  ? 'Yes'
+                  : 'No'
+                : formatUpdatedValue(value),
+          },
+          unit: { label: 'Unit' },
+        },
+      },
+    },
+  },
 };
 
 const formatUpdatedValue = (value: unknown): string => {
