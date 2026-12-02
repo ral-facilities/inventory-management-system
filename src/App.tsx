@@ -79,6 +79,7 @@ import {
   CodeRedirectErrorComponent,
   codeRedirectLoader,
 } from './codes/codeRedirectLoader.tsx';
+import SystemItemMovePage from './codes/systemItemMovePage.tsx';
 
 export const queryClient = new QueryClient({
   queryCache: new QueryCache({
@@ -121,6 +122,10 @@ const routeObject: RouteObject[] = [
         path: paths.codeRedirect,
         loader: codeRedirectLoader(queryClient),
         ErrorBoundary: CodeRedirectErrorComponent,
+      },
+      {
+        path: paths.systemItemsMove,
+        Component: SystemItemMovePage
       },
       {
         Component: APIConfigProviderLayout,

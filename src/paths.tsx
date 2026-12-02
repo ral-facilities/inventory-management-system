@@ -18,6 +18,7 @@ export const paths = {
   manufacturers: '/manufacturers',
   manufacturer: '/manufacturers/:manufacturer_id',
   codeRedirect: '/code-redirect',
+  systemItemsMove: '/system-items-move',
 };
 
 export type URLPathKeyType = keyof typeof paths;
