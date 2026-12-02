@@ -51,6 +51,7 @@ import {
 import { transformAllowedValues } from '../catalogueCategoryDialog.component';
 import AllowedValuesListTextFields from './allowedValuesListTextFields.component';
 import { sortDataList } from '../../../utils.tsx';
+import HistoryCommentDialog from '../../../history/historyCommentDialog.component';
 
 // Using `any` instead of `FieldPath` to avoid circular dependencies
 function getProperty<T extends Record<string, unknown>>(
@@ -135,6 +136,7 @@ function transformAddPropertyMigrationToCatalogueCategoryPropertyPost(
     ...(property.default_value && {
       default_value: property.default_value.value.value,
     }),
+    modified_comment: property.modified_comment ?? null,
   };
 }
 
@@ -192,6 +194,9 @@ const PropertyDialog = (props: PropertyDialogProps) => {
 
   const typeAdd = propertyAdd.properties && propertyAdd.properties[index]?.type;
 
+  const [historyCommentDialog, setHistoryCommentDialog] =
+    React.useState<boolean>(false);
+
   const formMethods = useForm<AddPropertyMigration>({
     resolver: zodResolver(
       type === 'post'
@@ -209,6 +214,7 @@ const PropertyDialog = (props: PropertyDialogProps) => {
             ...selectedProperty,
             unit_id: selectedProperty?.unit_id ?? null,
           }),
+      modified_comment: null,
       default_value: {
         valueType: 'string_false',
         value: { av_placement_id: crypto.randomUUID(), value: '' },
@@ -305,6 +311,7 @@ const PropertyDialog = (props: PropertyDialogProps) => {
       if (isAllowedValuesUpdated)
         patchProperty.allowed_values = property.allowed_values;
       if (isUnitUpdated) patchProperty.unit_id = property.unit_id;
+      patchProperty.modified_comment = property.modified_comment;
 
       if (
         propertyAPIFormat?.id &&
@@ -333,7 +340,11 @@ const PropertyDialog = (props: PropertyDialogProps) => {
     ]
   );
 
-  const onSubmit = (data: AddPropertyMigration) => {
+  const onSubmit = (data: AddPropertyMigration, allowSubmit: boolean) => {
+    if (!allowSubmit) {
+      setHistoryCommentDialog(true);
+      return;
+    }
     if (type === 'post') {
       const transformedData =
         transformAddPropertyMigrationToCatalogueCategoryPropertyPost(data);
@@ -346,6 +357,7 @@ const PropertyDialog = (props: PropertyDialogProps) => {
         ...(data.allowed_values && {
           allowed_values: transformAllowedValues(data.allowed_values),
         }),
+        modified_comment: data.modified_comment,
       };
       handleEditPropertyMigration(transformedData);
     }
@@ -622,7 +634,7 @@ const PropertyDialog = (props: PropertyDialogProps) => {
                               config: {
                                 type: property.allowed_values.values.valueType,
                                 selector: (val) => val.value,
-                              }
+                              },
                             })
                           : []
                       }
@@ -849,7 +861,11 @@ const PropertyDialog = (props: PropertyDialogProps) => {
             <Button
               variant="outlined"
               sx={{ width: '50%', mx: 1 }}
-              onClick={isMigration ? handleSubmit(onSubmit) : handleAddSubmit}
+              onClick={
+                isMigration
+                  ? handleSubmit((data) => onSubmit(data, false))
+                  : handleAddSubmit
+              }
               disabled={
                 isMigration
                   ? Object.values(errors).length !== 0 ||
@@ -857,11 +873,26 @@ const PropertyDialog = (props: PropertyDialogProps) => {
                   : errorsAdd?.properties?.[index] !== undefined
               }
             >
-              Save
+              {isMigration ? 'Continue' : 'Save'}
             </Button>
           </Grid>
         </Grid>
       </DialogActions>
+      {isMigration && (
+        <HistoryCommentDialog
+          open={historyCommentDialog}
+          onSubmit={(event) => {
+            setHistoryCommentDialog(false);
+            handleSubmit((data) => onSubmit(data, true))(event);
+          }}
+          onChange={register('modified_comment')}
+          onCancel={() => {
+            setHistoryCommentDialog(false);
+          }}
+          action={type === 'post' ? 'adding' : 'editing'}
+          entityTypeName={'Property'}
+        />
+      )}
     </Dialog>
   );
 };

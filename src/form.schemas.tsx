@@ -473,7 +473,7 @@ const AllowedValuesListSchema = z.object({
     .superRefine((data, ctx) => handleAllowedValuesErrors(data, ctx)),
 });
 
-export const CatalogueCategoryPropertyPatchSchema = z.object({
+const CatalogueCategoryPropertyBaseSchema = z.object({
   name: MandatoryStringSchema({
     errorMessage: 'Please enter a property name.',
   }),
@@ -481,20 +481,29 @@ export const CatalogueCategoryPropertyPatchSchema = z.object({
   unit_id: OptionalOrNullableStringSchema({ requestType: 'patch' }),
 });
 
+// Used when editing a property of an existing catalogue category (migration)
+export const CatalogueCategoryPropertyPatchSchema =
+  CatalogueCategoryPropertyBaseSchema.extend({
+    modified_comment: NullableStringSchema(),
+  });
+
+// Used for properties within the add catalogue category form
 export const CatalogueCategoryPostPropertySchema =
-  CatalogueCategoryPropertyPatchSchema.extend({
+  CatalogueCategoryPropertyBaseSchema.extend({
     cip_placement_id: z.string(),
     type: z.nativeEnum(CatalogueCategoryPropertyType),
     unit_id: OptionalOrNullableStringSchema({ requestType: 'post' }),
     mandatory: MandatoryBooleanSchema({}),
   });
 
+// Used when adding a property to an existing catalogue category (migration)
 export const CatalogueCategoryPropertyPostSchema =
-  CatalogueCategoryPropertyPatchSchema.extend({
+  CatalogueCategoryPropertyBaseSchema.extend({
     type: z.nativeEnum(CatalogueCategoryPropertyType),
     unit_id: OptionalOrNullableStringSchema({ requestType: 'post' }),
     mandatory: MandatoryBooleanSchema({}),
     default_value: z.discriminatedUnion('valueType', propertiesTypeList),
+    modified_comment: NullableStringSchema(),
   });
 
 export const CatalogueCategorySchema = z.object({

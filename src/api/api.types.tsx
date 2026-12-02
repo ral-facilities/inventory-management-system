@@ -148,12 +148,14 @@ export interface CatalogueCategoryPostProperty {
 export interface CatalogueCategoryPropertyPost extends CatalogueCategoryPostProperty {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   default_value: any;
+  modified_comment: string | null;
 }
 
 export interface CatalogueCategoryPropertyPatch {
   name?: string;
   allowed_values?: AllowedValues | null;
   unit_id?: string | null;
+  modified_comment?: string | null;
 }
 
 export interface CatalogueCategoryProperty extends Required<CatalogueCategoryPostProperty> {

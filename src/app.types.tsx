@@ -84,6 +84,7 @@ export interface PropertyValue {
 }
 export interface AddPropertyMigration extends AddCatalogueCategoryProperty {
   default_value: PropertyValue;
+  modified_comment: string | null;
 }
 
 export interface EditPropertyMigration {
