@@ -1,5 +1,5 @@
 import { Scanner, IDetectedBarcode } from '@yudiel/react-qr-scanner';
-import { Box } from '@mui/material';
+import { Box, Dialog, Drawer, SwipeableDrawer } from '@mui/material';
 import React from 'react';
 import { CodeContentSchema } from './codeContent.schema.tsx';
 import type { Item, System } from '../api/api.types.tsx';
@@ -22,6 +22,7 @@ const CodeScanner = (props: CodeScannerProps) => {
   const [scannerState, setScannerState] = React.useState<
     'loading' | 'success' | 'error'
   >('loading');
+  const [isConfirmationDialogOpen, setIsConfirmationDialogOpen] = React.useState<boolean>(false);
 
   const handleScan = async (detectedCodes: IDetectedBarcode[]) => {
     const scannedCode = detectedCodes[0];
@@ -72,10 +73,19 @@ const CodeScanner = (props: CodeScannerProps) => {
         onScan={handleScan}
         onError={(error) => console.error(error?.message)}
         sound={false}
+        paused={isScannerPaused}
         // components={{
         //   tracker: drawDetectedBox,
         // }}
       />
+      <Drawer
+        open={isConfirmationDialogOpen}
+        onClose={() => setIsConfirmationDialogOpen(false)}
+      >
+
+      </Drawer>
     </Box>
   );
 };
+
+export default CodeScanner;
