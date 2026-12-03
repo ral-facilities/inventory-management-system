@@ -27,7 +27,7 @@ interface CodeGenerateDialogCommonProps {
 
 export interface CodeGenerateDialogProps extends CodeGenerateDialogCommonProps {
   type: 'item' | 'system';
-  oid: string;
+  entity_id: string;
   options: {
     label: string;
     value: string;
@@ -133,7 +133,7 @@ const LayoutPicker = (props: {
 }
 
 export const CodeGenerateDialog = (props: CodeGenerateDialogProps) => {
-  const { open, onClose, type, oid, options } = props;
+  const { open, onClose, type, entity_id, options } = props;
   const [isIconRendered, setIsIconRendered] = React.useState<boolean>(true);
   const [layout, setLayout] = React.useState<'vertical'|'horizontal'>('vertical');
 
@@ -142,7 +142,7 @@ export const CodeGenerateDialog = (props: CodeGenerateDialogProps) => {
 
   const labelRef = React.useRef<SVGSVGElement | null>(null);
 
-  const filename = `qr-code-${type}-${oid}.png`;
+  const filename = `qr-code-${type}-${entity_id}.png`;
 
   const handleDownload = React.useCallback(() => {
     const svg = labelRef.current;
@@ -192,7 +192,7 @@ export const CodeGenerateDialog = (props: CodeGenerateDialogProps) => {
               showIcon={isIconRendered}
               layout={layout}
               value={
-                `${window.location.protocol}//${window.location.host}/code?type=${type}&oid=${oid}`
+                `${window.location.protocol}//${window.location.host}/code?type=${type}&entity_id=${entity_id}`
               }
             />
           </Box>
@@ -264,7 +264,7 @@ export const ItemCodeGenerateDialog = (
       open={open}
       onClose={onClose}
       type="item"
-      oid={item.id}
+      entity_id={item.id}
       options={[
         {
           label: 'ID',
@@ -313,7 +313,7 @@ export const SystemCodeGenerateDialog = (
       open={open}
       onClose={onClose}
       type="system"
-      oid={system.id}
+      entity_id={system.id}
       options={[
         {
           label: 'ID',
