@@ -17,7 +17,6 @@ import {
 import React, { ChangeEvent } from 'react';
 import { CatalogueItem, Item, System, SystemType } from '../api/api.types.tsx';
 import handleTransferState from '../handleTransferState';
-import paths from '../paths.tsx';
 import { getSvgImageBlob, handleBlobDownload } from '../utils.tsx';
 import QRCodeLabel from './qrCodeLabel.component.tsx';
 
@@ -193,7 +192,7 @@ export const CodeGenerateDialog = (props: CodeGenerateDialogProps) => {
               showIcon={isIconRendered}
               layout={layout}
               value={
-                `${window.location.protocol}//${window.location.host}${paths.codeRedirect}?type=${type}&oid=${oid}`
+                `${window.location.protocol}//${window.location.host}/code?type=${type}&oid=${oid}`
               }
             />
           </Box>

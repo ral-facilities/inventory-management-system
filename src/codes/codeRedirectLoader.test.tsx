@@ -18,9 +18,9 @@ describe('codeRedirectLoader', () => {
 
   const runLoader = (params: Record<string, string>) =>
     codeRedirectLoader(queryClient)({
-      url: new URL(`http://localhost${paths.codeRedirect}?${new URLSearchParams(params).toString()}`),
+      url: new URL(`http://localhost/code?${new URLSearchParams(params).toString()}`),
       request: new Request(
-        `http://localhost${paths.codeRedirect}?${new URLSearchParams(params).toString()}`
+        `http://localhost/code?${new URLSearchParams(params).toString()}`
       ),
       pattern: paths.codeRedirect,
       params: {},
