@@ -50,6 +50,7 @@ export interface ManufacturerPost {
   url?: string | null;
   address: AddressPost;
   telephone?: string | null;
+  modified_comment: string | null;
 }
 
 export interface ManufacturerPatch extends Partial<
@@ -250,17 +251,6 @@ export interface Item
   usage_status: string;
   properties: Property[];
 }
-// ------------------------------------ HISTORY API -----------------------------------------
-
-export interface HistoryEntry {
-  id: string;
-  entity_id: string;
-  operation_type: string;
-  entity_modified_time: string;
-  entity_modified_comment: string | null;
-  entity_modified_by: string;
-  updated_fields: Record<string, unknown>;
-}
 
 // ------------------------------------ OBJECT STORAGE API -----------------------------------------
 
@@ -377,4 +367,14 @@ export interface SystemItemsHistoryEntry {
   removed_at: string | null;
   removed_by: string | null;
   removed_comment: string | null;
+}
+
+export interface HistoryEntry {
+  id: string;
+  entity_id: string;
+  operation_type: string;
+  entity_modified_time: string;
+  entity_modified_comment: string | null;
+  entity_modified_by: string;
+  updated_fields: Record<string, unknown>;
 }

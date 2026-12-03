@@ -57,7 +57,11 @@ export const modifyManufacturer = (
       }
     });
 
-  cy.findByRole('button', { name: 'Save' }).click();
+  cy.findByRole('button', { name: 'Continue' }).click();
+
+  cy.findByLabelText('Comment *').clear();
+  cy.findByLabelText('Comment *').type('A test comment');
+  cy.findByRole('button', { name: 'Submit' }).click();
 
   if (!ignoreChecks) {
     cy.findByText(values.name).should('exist');

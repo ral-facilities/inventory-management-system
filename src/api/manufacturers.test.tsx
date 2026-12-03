@@ -28,6 +28,7 @@ describe('manufacturer api functions', () => {
           country: 'United Kingdom',
         },
         telephone: '07349612203',
+        modified_comment: 'A test comment',
       };
     });
 
