@@ -2,6 +2,7 @@ import { screen, waitFor } from '@testing-library/react';
 import userEvent, { UserEvent } from '@testing-library/user-event';
 import { renderComponentWithRouterProvider } from '../testUtils';
 import HistoryTable from './historyTable.component';
+import { URLPathKeyType } from '../paths';
 
 describe('History Table', () => {
   let user: UserEvent;
@@ -13,10 +14,13 @@ describe('History Table', () => {
     vi.clearAllMocks();
   });
 
-  const createView = (path: string) => {
+  const createView = (
+    path: string,
+    urlPathKey: URLPathKeyType = 'manufacturerHistory'
+  ) => {
     return renderComponentWithRouterProvider(
       <HistoryTable />,
-      'manufacturerHistory',
+      urlPathKey,
       path
     );
   };
@@ -81,5 +85,25 @@ describe('History Table', () => {
       expect(screen.getByText('93606')).toBeInTheDocument();
     });
     expect(screen.getByText('Telephone')).toBeInTheDocument();
+  });
+
+  it('correctly displays properties', async () => {
+    createView('/catalogue/4/history', 'catalogueCategoryHistory');
+
+    await waitFor(() => {
+      expect(
+        screen.getByText('Updated property constraints')
+      ).toBeInTheDocument();
+    });
+
+    // Partial update of a single property field
+    expect(screen.getByText('Property 1 - Name')).toBeInTheDocument();
+
+    // Partial update of multiple property fields
+    await user.click(screen.getAllByRole('button', { name: '2 changes' })[0]);
+    expect(screen.getByText('Property 2 - Mandatory')).toBeInTheDocument();
+    expect(screen.getByText('Yes')).toBeInTheDocument();
+    expect(screen.getByText('Property 2 - Allowed Values')).toBeInTheDocument();
+    expect(screen.getByText('10, 20, 30')).toBeInTheDocument();
   });
 });
