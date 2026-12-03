@@ -396,6 +396,7 @@ export const CatalogueCategoryPropertyPatchSchema = z.object({
   }),
   allowed_values: AllowedValuesListSchema.nullable().optional(),
   unit_id: NullableStringSchema(),
+  modified_comment: NullableStringSchema(),
 });
 
 export const CatalogueCategoryPostPropertySchema =

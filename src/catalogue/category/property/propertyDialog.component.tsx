@@ -49,6 +49,7 @@ import AllowedValuesController from './controllers/allowedValuesController.compo
 import MandatoryController from './controllers/mandatoryController.component.tsx';
 import TypeController from './controllers/typeController.component.tsx';
 import UnitController from './controllers/unitController.component.tsx';
+import HistoryCommentDialog from '../../../history/historyCommentDialog.component.tsx';
 
 interface MigrationWarningMessageProps {
   isChecked: boolean;
@@ -115,6 +116,7 @@ function transformAddPropertyMigrationToCatalogueCategoryPropertyPost(
     ...(property.default_value && {
       default_value: property.default_value.value.value,
     }),
+    modified_comment: property.modified_comment ?? null,
   };
 }
 
@@ -170,6 +172,9 @@ const PropertyDialog = (props: PropertyDialogProps) => {
 
   const typeAdd = propertyAdd.properties && propertyAdd.properties[index]?.type;
 
+  const [historyCommentDialog, setHistoryCommentDialog] =
+    React.useState<boolean>(false);
+
   const formMethodsMigPost = useForm({
     resolver: zodResolver(CatalogueCategoryPropertyPostSchema),
     defaultValues: {
@@ -184,6 +189,7 @@ const PropertyDialog = (props: PropertyDialogProps) => {
         ...selectedProperty,
         unit_id: selectedProperty?.unit_id ?? undefined,
       }),
+      modified_comment: null,
     },
   });
 
@@ -331,6 +337,7 @@ const PropertyDialog = (props: PropertyDialogProps) => {
       if (isAllowedValuesUpdated)
         patchProperty.allowed_values = property.allowed_values;
       if (isUnitUpdated) patchProperty.unit_id = property.unit_id;
+      patchProperty.modified_comment = property.modified_comment;
 
       if (
         propertyAPIFormat?.id &&
@@ -368,7 +375,14 @@ const PropertyDialog = (props: PropertyDialogProps) => {
   );
 
   const onSubmitMigPost = React.useCallback(
-    (data: z.output<typeof CatalogueCategoryPropertyPostSchema>) => {
+    (
+      data: z.output<typeof CatalogueCategoryPropertyPostSchema>,
+      allowSubmit: boolean
+    ) => {
+      if (!allowSubmit) {
+        setHistoryCommentDialog(true);
+        return;
+      }
       const transformedData =
         transformAddPropertyMigrationToCatalogueCategoryPropertyPost(data);
 
@@ -378,13 +392,21 @@ const PropertyDialog = (props: PropertyDialogProps) => {
   );
 
   const onSubmitMigPatch = React.useCallback(
-    (data: z.output<typeof CatalogueCategoryPropertyPatchSchema>) => {
+    (
+      data: z.output<typeof CatalogueCategoryPropertyPatchSchema>,
+      allowSubmit: boolean
+    ) => {
+      if (!allowSubmit) {
+        setHistoryCommentDialog(true);
+        return;
+      }
       const transformedData: CatalogueCategoryPropertyPatch = {
         name: data.name,
         unit_id: data.unit_id,
         ...(data.allowed_values && {
           allowed_values: transformAllowedValues(data.allowed_values),
         }),
+        modified_comment: data.modified_comment,
       };
       handleEditPropertyMigration(transformedData);
     },
@@ -829,8 +851,12 @@ const PropertyDialog = (props: PropertyDialogProps) => {
               onClick={
                 isMigration
                   ? type === 'post'
-                    ? handleSubmitMigPost(onSubmitMigPost)
-                    : handleSubmitMigPatch(onSubmitMigPatch)
+                    ? handleSubmitMigPost((data) =>
+                        onSubmitMigPost(data, false)
+                      )
+                    : handleSubmitMigPatch((data) =>
+                        onSubmitMigPatch(data, false)
+                      )
                   : handleAddSubmit
               }
               disabled={
@@ -843,11 +869,36 @@ const PropertyDialog = (props: PropertyDialogProps) => {
                   : errorsAdd?.properties?.[index] !== undefined
               }
             >
-              Save
+              {isMigration ? 'Continue' : 'Save'}
             </Button>
           </Grid>
         </Grid>
       </DialogActions>
+      {isMigration && (
+        <HistoryCommentDialog
+          open={historyCommentDialog}
+          onSubmit={(event) => {
+            setHistoryCommentDialog(false);
+            if (type === 'post') {
+              handleSubmitMigPost((data) => onSubmitMigPost(data, true))(event);
+            } else {
+              handleSubmitMigPatch((data) => onSubmitMigPatch(data, true))(
+                event
+              );
+            }
+          }}
+          onChange={
+            type === 'post'
+              ? registerMigPost('modified_comment')
+              : registerMigPatch('modified_comment')
+          }
+          onCancel={() => {
+            setHistoryCommentDialog(false);
+          }}
+          action={type === 'post' ? 'adding' : 'editing'}
+          entityTypeName={'Property'}
+        />
+      )}
     </Dialog>
   );
 };

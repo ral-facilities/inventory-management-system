@@ -165,7 +165,11 @@ export const editProperty = () => {
     name: 'Confirm understanding and proceed checkbox',
   }).click();
 
-  cy.findByRole('button', { name: 'Save' }).click();
+  cy.findByRole('button', { name: 'Continue' }).click();
+
+  cy.findByLabelText('Comment *').clear();
+  cy.findByLabelText('Comment *').type('A test comment');
+  cy.findByRole('button', { name: 'Submit' }).click();
 
   cy.findByRole('button', { name: 'Close' }).click();
 
@@ -227,7 +231,12 @@ export const addProperty = () => {
     name: 'Confirm understanding and proceed checkbox',
   }).click();
 
-  cy.findByRole('button', { name: 'Save' }).click();
+  cy.findByRole('button', { name: 'Continue' }).click();
+
+  cy.findByLabelText('Comment *').clear();
+  cy.findByLabelText('Comment *').type('A test comment');
+  cy.findByRole('button', { name: 'Submit' }).click();
+
   cy.findByRole('button', { name: 'Close' }).click();
 
   cy.findByText('Spherical Lenses').click();
