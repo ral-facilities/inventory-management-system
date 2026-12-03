@@ -45,6 +45,7 @@ describe('catalogue categories api functions', () => {
       mockDataAdd = {
         name: 'test',
         is_leaf: false,
+        modified_comment: 'A test comment',
       };
     });
     it('posts a request to add a catalogue category and returns successful response', async () => {
@@ -61,6 +62,7 @@ describe('catalogue categories api functions', () => {
         is_leaf: false,
         name: 'test',
         parent_id: null,
+        modified_comment: 'A test comment',
       });
     });
   });
@@ -359,6 +361,7 @@ describe('catalogue categories api functions', () => {
       moveToCatalogueCategory = {
         selectedCategories: mockSelectedCatalogueCategories,
         targetCategory: null,
+        modifiedComment: 'A test comment',
       };
     });
 
@@ -381,6 +384,7 @@ describe('catalogue categories api functions', () => {
           `/v1/catalogue-categories/${category.id}`,
           {
             parent_id: null,
+            modified_comment: 'A test comment',
           }
         )
       );
@@ -432,6 +436,7 @@ describe('catalogue categories api functions', () => {
           `/v1/catalogue-categories/${category.id}`,
           {
             parent_id: targetCategory.id,
+            modified_comment: 'A test comment',
           }
         )
       );
@@ -537,6 +542,7 @@ describe('catalogue categories api functions', () => {
         selectedCategories: mockCatalogueCategories,
         targetCategory: null,
         existingCategoryCodes: [],
+        modifiedComment: 'A test comment',
       };
 
       axiosPostSpy = vi.spyOn(imsApi, 'post');
@@ -557,6 +563,7 @@ describe('catalogue categories api functions', () => {
         selectedCategories: mockCatalogueCategories,
         targetCategory: null,
         existingCategoryCodes: [''],
+        modifiedComment: 'A test comment',
       });
 
       await waitFor(() => {
@@ -566,6 +573,7 @@ describe('catalogue categories api functions', () => {
         expect(axiosPostSpy).toHaveBeenCalledWith(`/v1/catalogue-categories`, {
           ...category,
           parent_id: null,
+          modified_comment: 'A test comment',
         })
       );
       expect(result.current.data).toEqual([
@@ -611,6 +619,7 @@ describe('catalogue categories api functions', () => {
         selectedCategories: mockCatalogueCategories,
         targetCategory: targetCategory,
         existingCategoryCodes: [''],
+        modifiedComment: 'A test comment',
       });
 
       await waitFor(() => {
@@ -620,6 +629,7 @@ describe('catalogue categories api functions', () => {
         expect(axiosPostSpy).toHaveBeenCalledWith(`/v1/catalogue-categories`, {
           ...category,
           parent_id: targetCategory.id,
+          modified_comment: 'A test comment',
         })
       );
       expect(result.current.data).toEqual([
@@ -664,6 +674,7 @@ describe('catalogue categories api functions', () => {
           parent_id: null,
           name:
             index === 1 ? category.name + '_copy_2' : category.name + '_copy_1',
+          modified_comment: 'A test comment',
         })
       );
       expect(result.current.data).toEqual([

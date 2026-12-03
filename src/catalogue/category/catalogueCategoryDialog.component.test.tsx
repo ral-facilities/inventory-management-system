@@ -2,13 +2,15 @@ import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import userEvent, { UserEvent } from '@testing-library/user-event';
 import { http } from 'msw';
 import { MockInstance } from 'vitest';
+import z from 'zod';
 import { imsApi } from '../../api/api';
 import {
   CatalogueCategory,
   CatalogueCategoryPropertyType,
 } from '../../api/api.types';
-import { AddCatalogueCategoryProperty } from '../../app.types';
+import { CatalogueCategoryPropertyPatchSchema } from '../../form.schemas';
 import handleIMS_APIError from '../../handleIMS_APIError';
+import handleTransferState from '../../handleTransferState';
 import { server } from '../../mocks/server';
 import {
   BASE_FIELD_VALUES,
@@ -18,7 +20,6 @@ import { resetUniqueIdCounter } from '../../utils';
 import CatalogueCategoryDialog, {
   CatalogueCategoryDialogProps,
 } from './catalogueCategoryDialog.component';
-import handleTransferState from '../../handleTransferState';
 
 vi.mock('../../handleIMS_APIError');
 vi.mock('../../handleTransferState');
@@ -29,8 +30,15 @@ describe('Catalogue Category Dialog', () => {
   let props: CatalogueCategoryDialogProps;
   let user: UserEvent;
 
-  interface TestAddCatalogueCategoryProperty extends AddCatalogueCategoryProperty {
+  interface TestAddCatalogueCategoryProperty {
+    name: string;
+    type: string;
     unit?: string;
+    unit_id?: string | null;
+    mandatory: string;
+    allowed_values?: z.input<
+      typeof CatalogueCategoryPropertyPatchSchema
+    >['allowed_values'];
     skipSave?: boolean;
     skipSaveValidation?: boolean;
   }
@@ -186,7 +194,7 @@ describe('Catalogue Category Dialog', () => {
     it('renders text correctly', async () => {
       createView();
       expect(screen.getByLabelText('Name *')).toBeInTheDocument();
-      expect(screen.getByText('Save')).toBeInTheDocument();
+      expect(screen.getByText('Continue')).toBeInTheDocument();
       expect(screen.getByText('Cancel')).toBeInTheDocument();
     });
 
@@ -201,18 +209,21 @@ describe('Catalogue Category Dialog', () => {
 
       await modifyValues({ name: 'test' });
 
-      const saveButton = screen.getByRole('button', { name: 'Save' });
-      await user.click(saveButton);
+      const continueButton = screen.getByRole('button', { name: 'Continue' });
+      await user.click(continueButton);
 
-      expect(saveButton).toBeDisabled();
+      await user.type(screen.getByLabelText('Comment *'), 'A test comment');
+      await user.click(screen.getByRole('button', { name: 'Submit' }));
+
+      expect(continueButton).toBeDisabled();
       expect(await screen.findByRole('progressbar')).toBeInTheDocument();
     });
 
     it('displays warning message when name field is not defined', async () => {
       createView();
 
-      const saveButton = screen.getByRole('button', { name: 'Save' });
-      await user.click(saveButton);
+      const continueButton = screen.getByRole('button', { name: 'Continue' });
+      await user.click(continueButton);
 
       const helperTexts = screen.getByText('Please enter a name.');
       expect(helperTexts).toBeInTheDocument();
@@ -224,8 +235,11 @@ describe('Catalogue Category Dialog', () => {
 
       await modifyValues({ name: 'test_dup' });
 
-      const saveButton = screen.getByRole('button', { name: 'Save' });
-      await user.click(saveButton);
+      const continueButton = screen.getByRole('button', { name: 'Continue' });
+      await user.click(continueButton);
+
+      await user.type(screen.getByLabelText('Comment *'), 'A test comment');
+      await user.click(screen.getByRole('button', { name: 'Submit' }));
 
       await waitFor(() => {
         expect(
@@ -242,8 +256,11 @@ describe('Catalogue Category Dialog', () => {
 
       await modifyValues({ name: 'Error 500' });
 
-      const saveButton = screen.getByRole('button', { name: 'Save' });
-      await user.click(saveButton);
+      const continueButton = screen.getByRole('button', { name: 'Continue' });
+      await user.click(continueButton);
+
+      await user.type(screen.getByLabelText('Comment *'), 'A test comment');
+      await user.click(screen.getByRole('button', { name: 'Submit' }));
       expect(handleIMS_APIError).toHaveBeenCalled();
       expect(onClose).not.toHaveBeenCalled();
     });
@@ -253,12 +270,16 @@ describe('Catalogue Category Dialog', () => {
 
       await modifyValues({ name: 'test' });
 
-      const saveButton = screen.getByRole('button', { name: 'Save' });
-      await user.click(saveButton);
+      const continueButton = screen.getByRole('button', { name: 'Continue' });
+      await user.click(continueButton);
+
+      await user.type(screen.getByLabelText('Comment *'), 'A test comment');
+      await user.click(screen.getByRole('button', { name: 'Submit' }));
 
       expect(axiosPostSpy).toHaveBeenCalledWith('/v1/catalogue-categories', {
         is_leaf: false,
         name: 'test',
+        modified_comment: 'A test comment',
       });
 
       expect(onClose).toHaveBeenCalled();
@@ -274,13 +295,17 @@ describe('Catalogue Category Dialog', () => {
 
       await modifyValues({ name: 'test' });
 
-      const saveButton = screen.getByRole('button', { name: 'Save' });
-      await user.click(saveButton);
+      const continueButton = screen.getByRole('button', { name: 'Continue' });
+      await user.click(continueButton);
+
+      await user.type(screen.getByLabelText('Comment *'), 'A test comment');
+      await user.click(screen.getByRole('button', { name: 'Submit' }));
 
       expect(axiosPostSpy).toHaveBeenCalledWith('/v1/catalogue-categories', {
         is_leaf: false,
         name: 'test',
         parent_id: '1',
+        modified_comment: 'A test comment',
       });
 
       expect(onClose).toHaveBeenCalled();
@@ -326,9 +351,12 @@ describe('Catalogue Category Dialog', () => {
 
       expect(screen.getByText('Catalogue Item Properties')).toBeInTheDocument();
 
-      const saveButton = screen.getByRole('button', { name: 'Save' });
+      const continueButton = screen.getByRole('button', { name: 'Continue' });
 
-      await waitFor(() => user.click(saveButton));
+      await waitFor(() => user.click(continueButton));
+
+      await user.type(screen.getByLabelText('Comment *'), 'A test comment');
+      await user.click(screen.getByRole('button', { name: 'Submit' }));
 
       expect(axiosPostSpy).toHaveBeenCalledWith('/v1/catalogue-categories', {
         properties: [
@@ -341,6 +369,7 @@ describe('Catalogue Category Dialog', () => {
         ],
         is_leaf: true,
         name: 'test',
+        modified_comment: 'A test comment',
       });
 
       expect(onClose).toHaveBeenCalled();
@@ -375,9 +404,12 @@ describe('Catalogue Category Dialog', () => {
 
       expect(screen.getByText('Catalogue Item Properties')).toBeInTheDocument();
 
-      const saveButton = screen.getByRole('button', { name: 'Save' });
+      const continueButton = screen.getByRole('button', { name: 'Continue' });
 
-      await waitFor(() => user.click(saveButton));
+      await waitFor(() => user.click(continueButton));
+
+      await user.type(screen.getByLabelText('Comment *'), 'A test comment');
+      await user.click(screen.getByRole('button', { name: 'Submit' }));
 
       expect(axiosPostSpy).toHaveBeenCalledWith('/v1/catalogue-categories', {
         properties: [
@@ -390,6 +422,7 @@ describe('Catalogue Category Dialog', () => {
         ],
         is_leaf: true,
         name: 'test',
+        modified_comment: 'A test comment',
       });
 
       expect(onClose).toHaveBeenCalled();
@@ -423,9 +456,12 @@ describe('Catalogue Category Dialog', () => {
 
       expect(screen.getByText('Catalogue Item Properties')).toBeInTheDocument();
 
-      const saveButton = screen.getByRole('button', { name: 'Save' });
+      const continueButton = screen.getByRole('button', { name: 'Continue' });
 
-      await user.click(saveButton);
+      await user.click(continueButton);
+
+      await user.type(screen.getByLabelText('Comment *'), 'A test comment');
+      await user.click(screen.getByRole('button', { name: 'Submit' }));
 
       expect(axiosPostSpy).toHaveBeenCalledWith('/v1/catalogue-categories', {
         properties: [
@@ -438,6 +474,7 @@ describe('Catalogue Category Dialog', () => {
         ],
         is_leaf: true,
         name: 'test',
+        modified_comment: 'A test comment',
       });
 
       expect(onClose).toHaveBeenCalled();
@@ -471,9 +508,12 @@ describe('Catalogue Category Dialog', () => {
 
       expect(screen.getByText('Catalogue Item Properties')).toBeInTheDocument();
 
-      const saveButton = screen.getByRole('button', { name: 'Save' });
+      const continueButton = screen.getByRole('button', { name: 'Continue' });
 
-      await waitFor(() => user.click(saveButton));
+      await waitFor(() => user.click(continueButton));
+
+      await user.type(screen.getByLabelText('Comment *'), 'A test comment');
+      await user.click(screen.getByRole('button', { name: 'Submit' }));
 
       expect(axiosPostSpy).toHaveBeenCalledWith('/v1/catalogue-categories', {
         properties: [
@@ -487,6 +527,7 @@ describe('Catalogue Category Dialog', () => {
         ],
         is_leaf: true,
         name: 'test',
+        modified_comment: 'A test comment',
       });
 
       expect(onClose).toHaveBeenCalled();
@@ -556,9 +597,12 @@ describe('Catalogue Category Dialog', () => {
 
       expect(screen.getByText('Catalogue Item Properties')).toBeInTheDocument();
 
-      const saveButton = screen.getByRole('button', { name: 'Save' });
+      const continueButton = screen.getByRole('button', { name: 'Continue' });
 
-      await user.click(saveButton);
+      await user.click(continueButton);
+
+      await user.type(screen.getByLabelText('Comment *'), 'A test comment');
+      await user.click(screen.getByRole('button', { name: 'Submit' }));
 
       expect(axiosPostSpy).toHaveBeenCalledWith('/v1/catalogue-categories', {
         properties: [
@@ -572,6 +616,7 @@ describe('Catalogue Category Dialog', () => {
         ],
         is_leaf: true,
         name: 'test',
+        modified_comment: 'A test comment',
       });
 
       expect(onClose).toHaveBeenCalled();
@@ -641,9 +686,12 @@ describe('Catalogue Category Dialog', () => {
 
       expect(screen.getByText('Catalogue Item Properties')).toBeInTheDocument();
 
-      const saveButton = screen.getByRole('button', { name: 'Save' });
+      const continueButton = screen.getByRole('button', { name: 'Continue' });
 
-      await waitFor(() => user.click(saveButton));
+      await waitFor(() => user.click(continueButton));
+
+      await user.type(screen.getByLabelText('Comment *'), 'A test comment');
+      await user.click(screen.getByRole('button', { name: 'Submit' }));
 
       expect(axiosPostSpy).toHaveBeenCalledWith('/v1/catalogue-categories', {
         properties: [
@@ -655,6 +703,7 @@ describe('Catalogue Category Dialog', () => {
         ],
         is_leaf: true,
         name: 'test',
+        modified_comment: 'A test comment',
       });
 
       expect(onClose).toHaveBeenCalled();
@@ -727,9 +776,12 @@ describe('Catalogue Category Dialog', () => {
 
       expect(screen.getByText('Catalogue Item Properties')).toBeInTheDocument();
 
-      const saveButton = screen.getByRole('button', { name: 'Save' });
+      const continueButton = screen.getByRole('button', { name: 'Continue' });
 
-      await waitFor(() => user.click(saveButton));
+      await waitFor(() => user.click(continueButton));
+
+      await user.type(screen.getByLabelText('Comment *'), 'A test comment');
+      await user.click(screen.getByRole('button', { name: 'Submit' }));
 
       expect(axiosPostSpy).toHaveBeenCalledWith('/v1/catalogue-categories', {
         properties: [
@@ -742,6 +794,7 @@ describe('Catalogue Category Dialog', () => {
         ],
         is_leaf: true,
         name: 'test',
+        modified_comment: 'A test comment',
       });
 
       expect(onClose).toHaveBeenCalled();
@@ -775,9 +828,12 @@ describe('Catalogue Category Dialog', () => {
 
       expect(screen.getByText('Catalogue Item Properties')).toBeInTheDocument();
 
-      const saveButton = screen.getByRole('button', { name: 'Save' });
+      const continueButton = screen.getByRole('button', { name: 'Continue' });
 
-      await waitFor(() => user.click(saveButton));
+      await waitFor(() => user.click(continueButton));
+
+      await user.type(screen.getByLabelText('Comment *'), 'A test comment');
+      await user.click(screen.getByRole('button', { name: 'Submit' }));
 
       expect(axiosPostSpy).toHaveBeenCalledWith('/v1/catalogue-categories', {
         properties: [
@@ -791,6 +847,7 @@ describe('Catalogue Category Dialog', () => {
         ],
         is_leaf: true,
         name: 'test',
+        modified_comment: 'A test comment',
       });
 
       expect(onClose).toHaveBeenCalled();
@@ -824,9 +881,12 @@ describe('Catalogue Category Dialog', () => {
 
       expect(screen.getByText('Catalogue Item Properties')).toBeInTheDocument();
 
-      const saveButton = screen.getByRole('button', { name: 'Save' });
+      const continueButton = screen.getByRole('button', { name: 'Continue' });
 
-      await waitFor(() => user.click(saveButton));
+      await waitFor(() => user.click(continueButton));
+
+      await user.type(screen.getByLabelText('Comment *'), 'A test comment');
+      await user.click(screen.getByRole('button', { name: 'Submit' }));
 
       expect(axiosPostSpy).toHaveBeenCalledWith('/v1/catalogue-categories', {
         properties: [
@@ -840,6 +900,7 @@ describe('Catalogue Category Dialog', () => {
         ],
         is_leaf: true,
         name: 'test',
+        modified_comment: 'A test comment',
       });
 
       expect(onClose).toHaveBeenCalled();
@@ -1228,10 +1289,13 @@ describe('Catalogue Category Dialog', () => {
 
       await modifyValues({ name: 'update' });
 
-      const saveButton = screen.getByRole('button', { name: 'Save' });
-      await user.click(saveButton);
+      const continueButton = screen.getByRole('button', { name: 'Continue' });
+      await user.click(continueButton);
 
-      expect(saveButton).toBeDisabled();
+      await user.type(screen.getByLabelText('Comment *'), 'A test comment');
+      await user.click(screen.getByRole('button', { name: 'Submit' }));
+
+      expect(continueButton).toBeDisabled();
       expect(await screen.findByRole('progressbar')).toBeInTheDocument();
     });
 
@@ -1240,8 +1304,8 @@ describe('Catalogue Category Dialog', () => {
 
       modifyValues({ name: '' });
 
-      const saveButton = screen.getByRole('button', { name: 'Save' });
-      await user.click(saveButton);
+      const continueButton = screen.getByRole('button', { name: 'Continue' });
+      await user.click(continueButton);
 
       const helperTexts = screen.getByText('Please enter a name.');
       expect(helperTexts).toBeInTheDocument();
@@ -1253,8 +1317,11 @@ describe('Catalogue Category Dialog', () => {
 
       modifyValues({ name: 'test_dup' });
 
-      const saveButton = screen.getByRole('button', { name: 'Save' });
-      await user.click(saveButton);
+      const continueButton = screen.getByRole('button', { name: 'Continue' });
+      await user.click(continueButton);
+
+      await user.type(screen.getByLabelText('Comment *'), 'A test comment');
+      await user.click(screen.getByRole('button', { name: 'Submit' }));
 
       await waitFor(() => {
         expect(
@@ -1278,8 +1345,11 @@ describe('Catalogue Category Dialog', () => {
 
       await modifyValues({ name: 'Error 500' });
 
-      const saveButton = screen.getByRole('button', { name: 'Save' });
-      await user.click(saveButton);
+      const continueButton = screen.getByRole('button', { name: 'Continue' });
+      await user.click(continueButton);
+
+      await user.type(screen.getByLabelText('Comment *'), 'A test comment');
+      await user.click(screen.getByRole('button', { name: 'Submit' }));
 
       expect(handleIMS_APIError).toHaveBeenCalled();
       expect(onClose).not.toHaveBeenCalled();
@@ -1317,8 +1387,11 @@ describe('Catalogue Category Dialog', () => {
 
       createView();
 
-      const saveButton = screen.getByRole('button', { name: 'Save' });
-      await user.click(saveButton);
+      const continueButton = screen.getByRole('button', { name: 'Continue' });
+      await user.click(continueButton);
+
+      await user.type(screen.getByLabelText('Comment *'), 'A test comment');
+      await user.click(screen.getByRole('button', { name: 'Submit' }));
 
       await waitFor(() => {
         expect(
@@ -1355,12 +1428,16 @@ describe('Catalogue Category Dialog', () => {
 
       await modifyValues({ name: 'test2' });
 
-      const saveButton = screen.getByRole('button', { name: 'Save' });
-      await user.click(saveButton);
+      const continueButton = screen.getByRole('button', { name: 'Continue' });
+      await user.click(continueButton);
+
+      await user.type(screen.getByLabelText('Comment *'), 'A test comment');
+      await user.click(screen.getByRole('button', { name: 'Submit' }));
 
       expect(axiosPatchSpy).toHaveBeenCalledWith('/v1/catalogue-categories/4', {
         name: 'test2',
         properties: undefined,
+        modified_comment: 'A test comment',
       });
 
       expect(handleTransferState).toHaveBeenCalledWith([
@@ -1377,10 +1454,14 @@ describe('Catalogue Category Dialog', () => {
 
       await modifyValues({ name: 'test2' });
 
-      const saveButton = screen.getByRole('button', { name: 'Save' });
-      await user.click(saveButton);
+      const continueButton = screen.getByRole('button', { name: 'Continue' });
+      await user.click(continueButton);
+
+      await user.type(screen.getByLabelText('Comment *'), 'A test comment');
+      await user.click(screen.getByRole('button', { name: 'Submit' }));
       expect(axiosPatchSpy).toHaveBeenCalledWith('/v1/catalogue-categories/1', {
         name: 'test2',
+        modified_comment: 'A test comment',
       });
 
       expect(handleTransferState).toHaveBeenCalledWith([
@@ -1437,11 +1518,15 @@ describe('Catalogue Category Dialog', () => {
       };
       await modifyValues(values);
 
-      await user.click(screen.getByRole('button', { name: 'Save' }));
+      await user.click(screen.getByRole('button', { name: 'Continue' }));
+
+      await user.type(screen.getByLabelText('Comment *'), 'A test comment');
+      await user.click(screen.getByRole('button', { name: 'Submit' }));
 
       expect(axiosPostSpy).toHaveBeenCalledWith('/v1/catalogue-categories', {
         ...values,
         is_leaf: false,
+        modified_comment: 'A test comment',
       });
       expect(onClose).toHaveBeenCalled();
     });
@@ -1488,7 +1573,10 @@ describe('Catalogue Category Dialog', () => {
       };
       await modifyValues(values);
 
-      await user.click(screen.getByRole('button', { name: 'Save' }));
+      await user.click(screen.getByRole('button', { name: 'Continue' }));
+
+      await user.type(screen.getByLabelText('Comment *'), 'A test comment');
+      await user.click(screen.getByRole('button', { name: 'Submit' }));
 
       expect(axiosPostSpy).toHaveBeenCalledWith('/v1/catalogue-categories', {
         ...values,
@@ -1507,6 +1595,7 @@ describe('Catalogue Category Dialog', () => {
           },
           { name: 'Field 3', type: 'boolean', mandatory: false },
         ],
+        modified_comment: 'A test comment',
       });
       expect(onClose).toHaveBeenCalled();
     });
@@ -1544,7 +1633,10 @@ describe('Catalogue Category Dialog', () => {
       };
       await modifyValues(values);
 
-      await user.click(screen.getByRole('button', { name: 'Save' }));
+      await user.click(screen.getByRole('button', { name: 'Continue' }));
+
+      await user.type(screen.getByLabelText('Comment *'), 'A test comment');
+      await user.click(screen.getByRole('button', { name: 'Submit' }));
 
       expect(axiosPostSpy).toHaveBeenCalledWith('/v1/catalogue-categories', {
         ...values,
@@ -1570,6 +1662,7 @@ describe('Catalogue Category Dialog', () => {
             mandatory: true,
           },
         ],
+        modified_comment: 'A test comment',
       });
       expect(onClose).toHaveBeenCalled();
     });
