@@ -1,6 +1,5 @@
 import { capitalize } from '@mui/material';
-import { CatalogueCategoryPropertyType } from '../api/api.types';
-import { AllowedValues } from '../app.types';
+import { AllowedValues, CatalogueCategoryPropertyType } from '../api/api.types';
 import { formatDateTimeStrings } from '../utils';
 import { formatUpdatedValue } from './historyTable.component';
 
