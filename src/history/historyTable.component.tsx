@@ -35,12 +35,19 @@ import {
   mrtTheme,
 } from '../utils.tsx';
 import { useGetHistoryEntries } from '../api/history.tsx';
-import {
-  AllowedValues,
-  CatalogueCategoryPropertyType,
-  HistoryEntry,
-} from '../api/api.types.tsx';
+import { HistoryEntry } from '../api/api.types.tsx';
 import { useLocation } from 'react-router';
+import {
+  HISTORY_FIELDS_CONFIG,
+  HistoryFieldConfig,
+} from './historyTableConfig.component.tsx';
+
+export const formatUpdatedValue = (value: unknown): string => {
+  if (value === null || value === undefined) return '';
+  if (Array.isArray(value)) return value.map(formatUpdatedValue).join(', ');
+  if (typeof value === 'object') return JSON.stringify(value);
+  return String(value);
+};
 
 const getCollectionName = (path: string[]): string => {
   if (path.includes('manufacturers')) return 'manufacturers';
@@ -65,148 +72,6 @@ const getOperationTypeName = (operation: string): string => {
     default:
       return capitalize(operation);
   }
-};
-
-// Interface used to display history fields with appropriate formatting and user-friendly labels
-interface HistoryFieldConfig {
-  label?: string;
-  hidden?: boolean;
-  formatValue?: (value: unknown) => string;
-  // Config for the fields of a nested object, each shown as its own row
-  fields?: Record<string, HistoryFieldConfig>;
-  // Config for each element of an array field, elements are labelled by their
-  // position e.g. `Property 1`
-  items?: HistoryFieldConfig;
-}
-
-// Fields not listed for a collection are not displayed
-const COMMON_HIDDEN_FIELDS: Record<string, HistoryFieldConfig> = {
-  id: { hidden: true },
-  code: { hidden: true },
-  created_time: { hidden: true },
-  modified_time: { hidden: true },
-};
-
-const HISTORY_FIELDS_CONFIG: Record<
-  string,
-  Record<string, HistoryFieldConfig>
-> = {
-  manufacturers: {
-    ...COMMON_HIDDEN_FIELDS,
-    name: { label: 'Name' },
-    url: { label: 'URL' },
-    telephone: { label: 'Telephone' },
-    address: {
-      label: 'Address',
-      fields: {
-        address_line: { label: 'Address Line' },
-        town: { label: 'Town' },
-        county: { label: 'County' },
-        postcode: { label: 'Post/Zip code' },
-        country: { label: 'Country' },
-      },
-    },
-  },
-  systems: {
-    ...COMMON_HIDDEN_FIELDS,
-    name: { label: 'Name' },
-    description: { label: 'Description' },
-    location: { label: 'Location' },
-    owner: { label: 'Owner' },
-    importance: {
-      label: 'Importance',
-      formatValue: (value) => capitalize(String(value)),
-    },
-    is_flagged: {
-      label: 'Flagged',
-      formatValue: (value) => (value ? 'Yes' : 'No'),
-    },
-  },
-  catalogue_categories: {
-    ...COMMON_HIDDEN_FIELDS,
-    name: { label: 'Name' },
-    is_leaf: { hidden: true },
-    is_flagged: {
-      label: 'Flagged',
-      formatValue: (value) => (value ? 'Yes' : 'No'),
-    },
-    properties: {
-      label: 'Properties',
-      items: {
-        label: 'Property',
-        fields: {
-          name: { label: 'Name' },
-          type: {
-            label: 'Type',
-            formatValue: (value) =>
-              (
-                Object.keys(CatalogueCategoryPropertyType) as Array<
-                  keyof typeof CatalogueCategoryPropertyType
-                >
-              ).find((key) => CatalogueCategoryPropertyType[key] === value) ??
-              String(value),
-          },
-          unit: { label: 'Unit' },
-          mandatory: {
-            label: 'Mandatory',
-            formatValue: (value) => (value ? 'Yes' : 'No'),
-          },
-          allowed_values: {
-            label: 'Allowed Values',
-            formatValue: (value) =>
-              formatUpdatedValue((value as AllowedValues | null)?.values),
-          },
-        },
-      },
-    },
-  },
-  catalogue_items: {
-    ...COMMON_HIDDEN_FIELDS,
-    name: { label: 'Name' },
-    description: { label: 'Description' },
-    cost_gbp: { label: 'Cost (£)' },
-    cost_to_rework_gbp: { label: 'Cost to Rework (£)' },
-    days_to_replace: { label: 'Time to replace (days)' },
-    days_to_rework: { label: 'Days to Rework' },
-    expected_lifetime_days: { label: 'Expected Lifetime (Days)' },
-    item_model_number: { label: 'Item Model Number' },
-    is_obsolete: {
-      label: 'Is Obsolete',
-      formatValue: (value) => (value ? 'Yes' : 'No'),
-    },
-    obsolete_reason: { label: 'Obsolete Reason' },
-    notes: { label: 'Notes' },
-    is_flagged: {
-      label: 'Flagged',
-      formatValue: (value) => (value ? 'Yes' : 'No'),
-    },
-    properties: {
-      label: 'Properties',
-      items: {
-        label: 'Property',
-        fields: {
-          name: { label: 'Name' },
-          value: {
-            label: 'Value',
-            formatValue: (value) =>
-              typeof value === 'boolean'
-                ? value
-                  ? 'Yes'
-                  : 'No'
-                : formatUpdatedValue(value),
-          },
-          unit: { label: 'Unit' },
-        },
-      },
-    },
-  },
-};
-
-const formatUpdatedValue = (value: unknown): string => {
-  if (value === null || value === undefined) return '';
-  if (Array.isArray(value)) return value.map(formatUpdatedValue).join(', ');
-  if (typeof value === 'object') return JSON.stringify(value);
-  return String(value);
 };
 
 type HistoryFieldLeaf = { updated_field: string; updated_value: string };
@@ -295,22 +160,27 @@ function HistoryTable() {
   const { data: historyData, isLoading: historyDataLoading } =
     useGetHistoryEntries(collection, entity_id);
 
-  const flattenedHistoryData = React.useMemo<HistoryFieldRow[]>(() => {
-    if (!historyData) {
-      return [];
+  const [flattenedHistoryData, setFlattenedHistoryData] = React.useState<
+    HistoryFieldRow[]
+  >([]);
+
+  React.useEffect(() => {
+    if (!historyDataLoading && historyData) {
+      const fieldsConfig = HISTORY_FIELDS_CONFIG[collection] ?? {};
+      setFlattenedHistoryData(
+        historyData.flatMap((entry) =>
+          Object.entries(entry.updated_fields ?? {}).flatMap(([field, value]) =>
+            flattenUpdatedField(field.split('.'), value, {
+              fields: fieldsConfig,
+            }).map((leaf) => ({
+              ...entry,
+              ...leaf,
+            }))
+          )
+        )
+      );
     }
-    const fieldsConfig = HISTORY_FIELDS_CONFIG[collection] ?? {};
-    return historyData.flatMap((entry) =>
-      Object.entries(entry.updated_fields ?? {}).flatMap(([field, value]) =>
-        flattenUpdatedField(field.split('.'), value, {
-          fields: fieldsConfig,
-        }).map((leaf) => ({
-          ...entry,
-          ...leaf,
-        }))
-      )
-    );
-  }, [historyData, collection]);
+  }, [historyDataLoading, historyData, collection]);
 
   const columns = React.useMemo<MRT_ColumnDef<HistoryFieldRow>[]>(() => {
     return [

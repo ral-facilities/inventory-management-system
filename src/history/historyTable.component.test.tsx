@@ -87,7 +87,7 @@ describe('History Table', () => {
     expect(screen.getByText('Telephone')).toBeInTheDocument();
   });
 
-  it('correctly displays properties', async () => {
+  it('correctly displays category properties', async () => {
     createView('/catalogue/4/history', 'catalogueCategoryHistory');
 
     await waitFor(() => {
@@ -105,5 +105,27 @@ describe('History Table', () => {
     expect(screen.getByText('Yes')).toBeInTheDocument();
     expect(screen.getByText('Property 2 - Allowed Values')).toBeInTheDocument();
     expect(screen.getByText('10, 20, 30')).toBeInTheDocument();
+  });
+
+  it('correctly displays item properties', async () => {
+    createView('/catalogue/4/items/1/items/KvT2Ox7n/history', 'itemHistory');
+
+    await waitFor(() => {
+      expect(screen.getByText('Updated the resolution')).toBeInTheDocument();
+    });
+
+    // Partial update of a single property field
+    expect(screen.getByText('Property 1 - Value')).toBeInTheDocument();
+    expect(screen.getByText('12')).toBeInTheDocument();
+
+    // Whole properties array on creation
+    await user.click(screen.getByRole('button', { name: '9 changes' }));
+    expect(screen.getByText('Serial Number')).toBeInTheDocument();
+    expect(screen.getByText('Property 1 - Name')).toBeInTheDocument();
+    expect(screen.getByText('Property 1 - Unit')).toBeInTheDocument();
+    expect(screen.getByText('megapixels')).toBeInTheDocument();
+    expect(screen.getByText('Property 2 - Name')).toBeInTheDocument();
+    expect(screen.getByText('CMOS')).toBeInTheDocument();
+    expect(screen.queryByText(/_id/)).not.toBeInTheDocument();
   });
 });
