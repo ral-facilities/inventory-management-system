@@ -1339,7 +1339,10 @@ describe('Catalogue Category', () => {
       name: 'Confirm understanding and proceed checkbox',
     }).click();
 
-    cy.findByRole('button', { name: 'Save' }).click();
+    cy.findByRole('button', { name: 'Continue' }).click();
+
+    cy.findByLabelText('Comment *').clear();
+    cy.findByLabelText('Comment *').type('A test comment');
 
     cy.findByText('Add Property').should('have.length', 1);
 
@@ -1362,6 +1365,7 @@ describe('Catalogue Category', () => {
           type: 'string',
           mandatory: false,
           allowed_values: { type: 'list', values: ['10', '11'] },
+          modified_comment: 'A test comment',
         })
       );
     });
