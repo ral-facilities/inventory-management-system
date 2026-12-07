@@ -2007,6 +2007,32 @@ exports[`History Table > renders table data correctly 1`] = `
           </div>
         </div>
       </div>
+      <div
+        class="MuiCollapse-root MuiCollapse-vertical css-4v0nmd-MuiCollapse-root"
+        style="min-height: 0px; height: 0px; transition-duration: 300ms;"
+      >
+        <div
+          class="MuiCollapse-wrapper MuiCollapse-vertical css-1x6hinx-MuiCollapse-wrapper"
+        >
+          <div
+            class="MuiCollapse-wrapperInner MuiCollapse-vertical css-1i4ywhz-MuiCollapse-wrapperInner"
+          >
+            <span
+              aria-busy="true"
+              aria-label="Loading"
+              class="MuiLinearProgress-root MuiLinearProgress-colorPrimary MuiLinearProgress-indeterminate css-esf4xz-MuiLinearProgress-root"
+              role="progressbar"
+            >
+              <span
+                class="MuiLinearProgress-bar MuiLinearProgress-bar1 MuiLinearProgress-barColorPrimary MuiLinearProgress-bar1Indeterminate css-lcqqge-MuiLinearProgress-bar1"
+              />
+              <span
+                class="MuiLinearProgress-bar MuiLinearProgress-bar2 MuiLinearProgress-barColorPrimary MuiLinearProgress-bar2Indeterminate css-lfb3c7-MuiLinearProgress-bar2"
+              />
+            </span>
+          </div>
+        </div>
+      </div>
     </div>
     <div
       class="MuiTableContainer-root css-1qjrzjp-MuiTableContainer-root"
@@ -3708,6 +3734,32 @@ exports[`History Table > renders table data correctly 1`] = `
     <div
       class="MuiBox-root css-10gei56"
     >
+      <div
+        class="MuiCollapse-root MuiCollapse-vertical css-t5itrz-MuiCollapse-root"
+        style="min-height: 0px; height: 0px; transition-duration: 300ms;"
+      >
+        <div
+          class="MuiCollapse-wrapper MuiCollapse-vertical css-1x6hinx-MuiCollapse-wrapper"
+        >
+          <div
+            class="MuiCollapse-wrapperInner MuiCollapse-vertical css-1i4ywhz-MuiCollapse-wrapperInner"
+          >
+            <span
+              aria-busy="true"
+              aria-label="Loading"
+              class="MuiLinearProgress-root MuiLinearProgress-colorPrimary MuiLinearProgress-indeterminate css-esf4xz-MuiLinearProgress-root"
+              role="progressbar"
+            >
+              <span
+                class="MuiLinearProgress-bar MuiLinearProgress-bar1 MuiLinearProgress-barColorPrimary MuiLinearProgress-bar1Indeterminate css-lcqqge-MuiLinearProgress-bar1"
+              />
+              <span
+                class="MuiLinearProgress-bar MuiLinearProgress-bar2 MuiLinearProgress-barColorPrimary MuiLinearProgress-bar2Indeterminate css-lfb3c7-MuiLinearProgress-bar2"
+              />
+            </span>
+          </div>
+        </div>
+      </div>
       <div
         class="MuiCollapse-root MuiCollapse-vertical MuiCollapse-entered css-qr6njo-MuiCollapse-root"
         style="min-height: 0px;"
