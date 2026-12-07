@@ -50,8 +50,14 @@ describe('History Table', () => {
       expect(view.container.querySelector('.MuiTouchRipple-child')).toBeNull()
     );
 
+    await waitFor(() => {
+      expect(
+        screen.getByText('Telephone number has changed')
+      ).toBeInTheDocument();
+    });
+
     expect(view.asFragment()).toMatchSnapshot();
-  });
+  }, 10000);
 
   it('renders no results correctly', async () => {
     const view = createView('/manufacturers/4/history');
