@@ -32,7 +32,8 @@ describe('History Table', () => {
       expect(screen.getAllByText('Comment')).toHaveLength(2);
     });
     expect(screen.getByText('Field')).toBeInTheDocument();
-    expect(screen.getByText('Value')).toBeInTheDocument();
+    expect(screen.getByText('New Value')).toBeInTheDocument();
+    expect(screen.getByText('Previous Value')).toBeInTheDocument();
     expect(screen.getByText('Modified Time')).toBeInTheDocument();
     expect(screen.getByText('Operation Type')).toBeInTheDocument();
   });
@@ -48,6 +49,10 @@ describe('History Table', () => {
     await waitFor(() =>
       // eslint-disable-next-line testing-library/no-container, testing-library/no-node-access
       expect(view.container.querySelector('.MuiTouchRipple-child')).toBeNull()
+    );
+
+    await waitFor(() =>
+      expect(screen.queryByRole('progressbar')).not.toBeInTheDocument()
     );
 
     await waitFor(() => {
@@ -76,12 +81,76 @@ describe('History Table', () => {
       expect(screen.getByText('No comment')).toBeInTheDocument();
     });
 
-    expect(screen.queryByText('URL')).not.toBeInTheDocument();
+    expect(screen.queryByText('Manufacturer A')).not.toBeInTheDocument();
     expect(screen.queryByText('http://example.com')).not.toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: '8 changes' }));
-    expect(screen.getByText('URL')).toBeInTheDocument();
+    expect(screen.getByText('Manufacturer A')).toBeInTheDocument();
     expect(screen.getByText('http://example.com')).toBeInTheDocument();
+  });
+
+  it('shows the previous value of each field', async () => {
+    createView('/manufacturers/1/history');
+    await waitFor(() => {
+      expect(
+        screen.getByText('Telephone number has changed')
+      ).toBeInTheDocument();
+    });
+
+    // Telephone change shows the value from the manufacturer creation
+    expect(screen.getByText('07565848959')).toBeInTheDocument();
+    expect(screen.getByText('07334893348')).toBeInTheDocument();
+    // URL change shows the value from the previous URL change
+    expect(screen.getByText('https://manufacturer-a.com')).toBeInTheDocument();
+    expect(screen.getByText('http://manufacturer-a.com')).toBeInTheDocument();
+  });
+
+  const expectAllTelephoneValues = async () => {
+    // Every value of the field is listed newest first in its own row
+    const values = ['07700900123', '07565848959', '07334893348'];
+    await waitFor(() => {
+      expect(screen.getAllByText('Telephone')).toHaveLength(3);
+    });
+    const valueCells = values.map((value) => screen.getAllByText(value)[0]);
+    valueCells
+      .slice(1)
+      .forEach((cell, index) =>
+        expect(
+          valueCells[index].compareDocumentPosition(cell) &
+            Node.DOCUMENT_POSITION_FOLLOWING
+        ).toBeTruthy()
+      );
+    expect(screen.queryByText('Address has changed')).not.toBeInTheDocument();
+    // Ungrouped, so there are no grouped rows
+    expect(
+      screen.queryByRole('button', { name: /changes/ })
+    ).not.toBeInTheDocument();
+  };
+
+  it('shows all values of a field from the previous value column and regroups when cleared', async () => {
+    createView('/manufacturers/1/history');
+    await waitFor(() => {
+      expect(
+        screen.getByText('Telephone number has changed')
+      ).toBeInTheDocument();
+    });
+
+    const button = screen.getByRole('button', {
+      name: 'View all previous values of Telephone',
+    });
+    await user.hover(button);
+    expect(
+      await screen.findByRole('tooltip', { name: 'View all previous values' })
+    ).toBeInTheDocument();
+    await user.click(button);
+
+    await expectAllTelephoneValues();
+
+    await user.click(screen.getByRole('button', { name: 'Clear Filters' }));
+    expect(
+      await screen.findByRole('button', { name: '8 changes' })
+    ).toBeInTheDocument();
+    expect(screen.getByText('Address has changed')).toBeInTheDocument();
   });
 
   it('correctly renders numeric values not as dates', async () => {
@@ -102,10 +171,8 @@ describe('History Table', () => {
       ).toBeInTheDocument();
     });
 
-    // Partial update of a single property field
-    expect(
-      screen.getByText('Property (Resolution) - Name')
-    ).toBeInTheDocument();
+    // Partial updates of a single property field
+    expect(screen.getAllByText('Property (Resolution) - Name')).toHaveLength(2);
 
     // Partial update of multiple property fields
     await user.click(screen.getAllByRole('button', { name: '2 changes' })[0]);
@@ -126,11 +193,13 @@ describe('History Table', () => {
       expect(screen.getByText('Updated the resolution')).toBeInTheDocument();
     });
 
-    // Partial update of a single property field
-    expect(
-      screen.getByText('Property (Resolution) - Value')
-    ).toBeInTheDocument();
-    expect(screen.getByText('12')).toBeInTheDocument();
+    // Partial updates of a single property field
+    expect(screen.getAllByText('Property (Resolution) - Value')).toHaveLength(
+      2
+    );
+    // Also shown as the previous value of the next change
+    expect(screen.getAllByText('12')).toHaveLength(2);
+    expect(screen.getByText('14')).toBeInTheDocument();
 
     // Whole properties array on creation
     await user.click(screen.getByRole('button', { name: '9 changes' }));
