@@ -103,13 +103,19 @@ describe('History Table', () => {
     });
 
     // Partial update of a single property field
-    expect(screen.getByText('Property 1 - Name')).toBeInTheDocument();
+    expect(
+      screen.getByText('Property (Resolution) - Name')
+    ).toBeInTheDocument();
 
     // Partial update of multiple property fields
     await user.click(screen.getAllByRole('button', { name: '2 changes' })[0]);
-    expect(screen.getByText('Property 2 - Mandatory')).toBeInTheDocument();
+    expect(
+      screen.getByText('Property (Frame Rate) - Mandatory')
+    ).toBeInTheDocument();
     expect(screen.getByText('Yes')).toBeInTheDocument();
-    expect(screen.getByText('Property 2 - Allowed Values')).toBeInTheDocument();
+    expect(
+      screen.getByText('Property (Frame Rate) - Allowed Values')
+    ).toBeInTheDocument();
     expect(screen.getByText('10, 20, 30')).toBeInTheDocument();
   });
 
@@ -121,16 +127,24 @@ describe('History Table', () => {
     });
 
     // Partial update of a single property field
-    expect(screen.getByText('Property 1 - Value')).toBeInTheDocument();
+    expect(
+      screen.getByText('Property (Resolution) - Value')
+    ).toBeInTheDocument();
     expect(screen.getByText('12')).toBeInTheDocument();
 
     // Whole properties array on creation
     await user.click(screen.getByRole('button', { name: '9 changes' }));
     expect(screen.getByText('Serial Number')).toBeInTheDocument();
-    expect(screen.getByText('Property 1 - Name')).toBeInTheDocument();
-    expect(screen.getByText('Property 1 - Unit')).toBeInTheDocument();
+    expect(
+      screen.getByText('Property (Resolution) - Name')
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText('Property (Resolution) - Unit')
+    ).toBeInTheDocument();
     expect(screen.getByText('megapixels')).toBeInTheDocument();
-    expect(screen.getByText('Property 2 - Name')).toBeInTheDocument();
+    expect(
+      screen.getByText('Property (Frame Rate) - Name')
+    ).toBeInTheDocument();
     expect(screen.getByText('CMOS')).toBeInTheDocument();
     expect(screen.queryByText(/_id/)).not.toBeInTheDocument();
   });
