@@ -110,5 +110,43 @@
     "updated_fields": {
       "telephone": "93606"
     }
+  },
+  {
+    "id": "18",
+    "entity_id": "1",
+    "operation_type": "update",
+    "entity_modified_time": "2024-01-05T09:30:00.000+00:00",
+    "entity_modified_comment": "Moved to new offices",
+    "entity_modified_by": "User A",
+    "updated_fields": {
+      "address": {
+        "address_line": "12 High Street",
+        "town": "Abingdon",
+        "postcode": "OX14 3AA"
+      }
+    }
+  },
+  {
+    "id": "19",
+    "entity_id": "1",
+    "operation_type": "update",
+    "entity_modified_time": "2024-01-06T15:45:00.000+00:00",
+    "entity_modified_comment": "Switchboard number replaced",
+    "entity_modified_by": "User C",
+    "updated_fields": {
+      "telephone": "07700900123",
+      "url": "http://manufacturer-a.com"
+    }
+  },
+  {
+    "id": "20",
+    "entity_id": "1",
+    "operation_type": "update",
+    "entity_modified_time": "2024-01-08T10:00:00.000+00:00",
+    "entity_modified_comment": "Website moved to HTTPS",
+    "entity_modified_by": "User B",
+    "updated_fields": {
+      "url": "https://manufacturer-a.com"
+    }
   }
 ]

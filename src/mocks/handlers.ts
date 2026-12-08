@@ -1489,6 +1489,8 @@ export const handlers = [
       const { collection } = params;
       const historyParams = url.searchParams;
       const entityId = historyParams.get('entity_id');
+      // Matches the backend which defaults to descending order
+      const direction = historyParams.get('order_by') === 'asc' ? 1 : -1;
 
       let json: HistoryEntry[] = [];
       switch (collection) {
@@ -1517,8 +1519,9 @@ export const handlers = [
         .filter((history) => history.entity_id == entityId)
         .sort(
           (a, b) =>
-            new Date(b.entity_modified_time).getTime() -
-            new Date(a.entity_modified_time).getTime()
+            direction *
+            (new Date(a.entity_modified_time).getTime() -
+              new Date(b.entity_modified_time).getTime())
         );
 
       return HttpResponse.json(data, { status: 200 });
