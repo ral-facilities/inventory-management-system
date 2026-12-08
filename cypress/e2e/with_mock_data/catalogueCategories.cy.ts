@@ -1343,6 +1343,7 @@ describe('Catalogue Category', () => {
 
     cy.findByLabelText('Comment *').clear();
     cy.findByLabelText('Comment *').type('A test comment');
+    cy.findByRole('button', { name: 'Submit' }).click();
 
     cy.findByText('Add Property').should('have.length', 1);
 
