@@ -68,26 +68,30 @@ function CatalogueItemLayout() {
               showFlagged={showFlagged}
             />
           )}
-          <Typography
-            variant="h4"
-            sx={{
-              fontWeight: 'bold',
-              wordWrap: 'break-word',
-            }}
-          >
-            {catalogueItem?.name}
-          </Typography>
-          {subtitle && (
-            <Typography
-              variant="h6"
-              color="text.secondary"
-              sx={{
-                fontWeight: 'bold',
-                alignItems: 'center',
-              }}
-            >
-              ({subtitle})
-            </Typography>
+          {!location.pathname.includes('history') && (
+            <>
+              <Typography
+                variant="h4"
+                sx={{
+                  fontWeight: 'bold',
+                  wordWrap: 'break-word',
+                }}
+              >
+                {catalogueItem?.name}
+              </Typography>
+              {subtitle && (
+                <Typography
+                  variant="h6"
+                  color="text.secondary"
+                  sx={{
+                    fontWeight: 'bold',
+                    alignItems: 'center',
+                  }}
+                >
+                  ({subtitle})
+                </Typography>
+              )}
+            </>
           )}
         </Box>
       </Box>
