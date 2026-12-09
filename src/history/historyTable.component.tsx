@@ -35,10 +35,28 @@ import {
   mrtTheme,
 } from '../utils.tsx';
 import { useGetHistoryEntries } from '../api/history.tsx';
-import { HistoryEntry } from '../api/api.types.tsx';
+import {
+  AllowedValues,
+  CatalogueCategoryPropertyType,
+  HistoryEntry,
+} from '../api/api.types.tsx';
 import { useLocation } from 'react-router';
 
-const getOperationTypeName = (operation: string) => {
+const getCollectionName = (path: string[]): string => {
+  if (path.includes('manufacturers')) return 'manufacturers';
+  if (path.includes('systems')) return 'systems';
+  if (path.includes('catalogue') && !path.includes('items')) {
+    return 'catalogue_categories';
+  }
+  if (path.includes('catalogue') && path.includes('items')) {
+    const itemCount = path.filter((segment) => segment === 'items').length;
+    return itemCount > 1 ? 'items' : 'catalogue_items';
+  }
+
+  return ''; // Will just cause no data to be returned
+};
+
+const getOperationTypeName = (operation: string): string => {
   switch (operation) {
     case 'insert':
       return 'Create';
@@ -56,6 +74,9 @@ interface HistoryFieldConfig {
   formatValue?: (value: unknown) => string;
   // Config for the fields of a nested object, each shown as its own row
   fields?: Record<string, HistoryFieldConfig>;
+  // Config for each element of an array field, elements are labelled by their
+  // position e.g. `Property 1`
+  items?: HistoryFieldConfig;
 }
 
 // Fields not listed for a collection are not displayed
@@ -101,6 +122,44 @@ const HISTORY_FIELDS_CONFIG: Record<
       formatValue: (value) => (value ? 'Yes' : 'No'),
     },
   },
+  catalogue_categories: {
+    ...COMMON_HIDDEN_FIELDS,
+    name: { label: 'Name' },
+    is_leaf: { hidden: true },
+    is_flagged: {
+      label: 'Flagged',
+      formatValue: (value) => (value ? 'Yes' : 'No'),
+    },
+    properties: {
+      label: 'Properties',
+      items: {
+        label: 'Property',
+        fields: {
+          name: { label: 'Name' },
+          type: {
+            label: 'Type',
+            formatValue: (value) =>
+              (
+                Object.keys(CatalogueCategoryPropertyType) as Array<
+                  keyof typeof CatalogueCategoryPropertyType
+                >
+              ).find((key) => CatalogueCategoryPropertyType[key] === value) ??
+              String(value),
+          },
+          unit: { label: 'Unit' },
+          mandatory: {
+            label: 'Mandatory',
+            formatValue: (value) => (value ? 'Yes' : 'No'),
+          },
+          allowed_values: {
+            label: 'Allowed Values',
+            formatValue: (value) =>
+              formatUpdatedValue((value as AllowedValues | null)?.values),
+          },
+        },
+      },
+    },
+  },
 };
 
 const formatUpdatedValue = (value: unknown): string => {
@@ -115,19 +174,59 @@ type HistoryFieldLeaf = { updated_field: string; updated_value: string };
 type HistoryFieldRow = HistoryEntry & HistoryFieldLeaf;
 
 // Recursively converts an updated field into the rows to display based on the
-// config, nested fields are labelled `Parent - Child` (e.g. `Address - Town`)
+// config. Nested fields are labelled `Parent - Child` (e.g. `Address - Town`)
+// and array elements by position (e.g. `Property 1 - Name`)
 const flattenUpdatedField = (
-  field: string,
+  path: string[],
   value: unknown,
-  fieldsConfig: Record<string, HistoryFieldConfig>,
-  parentLabel?: string
+  config: HistoryFieldConfig | undefined,
+  label?: string
 ): HistoryFieldLeaf[] => {
-  const config = fieldsConfig[field];
   if (!config || config.hidden) return [];
 
-  const label = config.label ?? field;
-  const fullLabel = parentLabel ? `${parentLabel} - ${label}` : label;
+  const [segment, ...remainingPath] = path;
 
+  // Array element e.g. `properties.0`
+  if (config.items) {
+    const toElementRows = (
+      index: number,
+      elementValue: unknown,
+      rest: string[]
+    ) =>
+      flattenUpdatedField(
+        rest,
+        elementValue,
+        config.items,
+        `${config.items?.label ?? label} ${index + 1}`
+      );
+
+    if (segment !== undefined)
+      return toElementRows(Number(segment), value, remainingPath);
+    if (segment === undefined && Array.isArray(value))
+      return value.flatMap((element, index) =>
+        toElementRows(index, element, [])
+      );
+  }
+
+  const childRows = (
+    childField: string,
+    rest: string[],
+    childValue: unknown
+  ) => {
+    const childConfig = config.fields?.[childField];
+    const childLabel = childConfig?.label ?? childField;
+    return flattenUpdatedField(
+      rest,
+      childValue,
+      childConfig,
+      label ? `${label} - ${childLabel}` : childLabel
+    );
+  };
+
+  // Partial update of a nested field e.g. `address.town`
+  if (segment !== undefined) return childRows(segment, remainingPath, value);
+
+  // Whole nested object
   if (
     config.fields &&
     value !== null &&
@@ -135,13 +234,13 @@ const flattenUpdatedField = (
     !Array.isArray(value)
   ) {
     return Object.entries(value).flatMap(([childField, childValue]) =>
-      flattenUpdatedField(childField, childValue, config.fields!, fullLabel)
+      childRows(childField, [], childValue)
     );
   }
 
   return [
     {
-      updated_field: fullLabel,
+      updated_field: label ?? '',
       updated_value: (config.formatValue ?? formatUpdatedValue)(value),
     },
   ];
@@ -150,8 +249,8 @@ const flattenUpdatedField = (
 function HistoryTable() {
   const location = useLocation();
   const historyPath = location.pathname.split('/');
-  const collection = historyPath[historyPath.length - 3];
   const entity_id = historyPath[historyPath.length - 2];
+  const collection = getCollectionName(historyPath);
 
   const { data: historyData, isLoading: historyDataLoading } =
     useGetHistoryEntries(collection, entity_id);
@@ -163,7 +262,9 @@ function HistoryTable() {
     const fieldsConfig = HISTORY_FIELDS_CONFIG[collection] ?? {};
     return historyData.flatMap((entry) =>
       Object.entries(entry.updated_fields ?? {}).flatMap(([field, value]) =>
-        flattenUpdatedField(field, value, fieldsConfig).map((leaf) => ({
+        flattenUpdatedField(field.split('.'), value, {
+          fields: fieldsConfig,
+        }).map((leaf) => ({
           ...entry,
           ...leaf,
         }))
