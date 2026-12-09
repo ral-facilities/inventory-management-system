@@ -21,6 +21,7 @@ import {
 import { FLEX_CONTAINER_PROPS, TABLE_DIALOG_PROPS } from '../../common/consts';
 import handleTransferState from '../../handleTransferState';
 import Breadcrumbs from '../../view/breadcrumbs.component';
+import HistoryCommentDialog from '../../history/historyCommentDialog.component';
 import CatalogueCategoryTableView from './catalogueCategoryTableView.component';
 
 export interface CatalogueCategoryDirectoryDialogProps {
@@ -52,6 +53,13 @@ const CatalogueCategoryDirectoryDialog = (
     setParentCategoryId(props.parentCategoryId);
   }, [props.parentCategoryId]);
 
+  const [historyCommentDialog, setHistoryCommentDialog] =
+    React.useState<boolean>(false);
+
+  const [modifiedComment, setModifiedComment] = React.useState<string | null>(
+    null
+  );
+
   const {
     data: catalogueCategoryData,
     isLoading: catalogueCategoryDataLoading,
@@ -82,6 +90,7 @@ const CatalogueCategoryDirectoryDialog = (
         // Only reason for targetSystem to be undefined here is if not loading at all
         // which happens when at root
         targetCategory: targetCategory || null,
+        modifiedComment: modifiedComment,
       }).then((response) => {
         handleTransferState(response);
         resetSelectedCategories();
@@ -92,6 +101,7 @@ const CatalogueCategoryDirectoryDialog = (
     targetCategoryLoading,
     parentCategoryId,
     moveToCatalogueCategory,
+    modifiedComment,
     selectedCategories,
     targetCategory,
     resetSelectedCategories,
@@ -113,6 +123,7 @@ const CatalogueCategoryDirectoryDialog = (
         // which happens when at root
         targetCategory: targetCategory || null,
         existingCategoryCodes: existingCategoryCodes,
+        modifiedComment: modifiedComment,
       }).then((response) => {
         handleTransferState(response);
         resetSelectedCategories();
@@ -124,6 +135,7 @@ const CatalogueCategoryDirectoryDialog = (
     parentCategoryId,
     catalogueCategoryData,
     copyToCatalogueCategory,
+    modifiedComment,
     selectedCategories,
     targetCategory,
     resetSelectedCategories,
@@ -211,15 +223,32 @@ const CatalogueCategoryDirectoryDialog = (
                 catalogueCategoryData !== undefined
               ))
           }
-          onClick={
-            requestType === 'moveTo'
-              ? handleMoveToCatalogueCategory
-              : handleCopyToCatalogueCategory
-          }
+          onClick={() => setHistoryCommentDialog(true)}
         >
           {requestType === 'moveTo' ? 'Move' : 'Copy'} here
         </Button>
       </DialogActions>
+      <HistoryCommentDialog
+        open={historyCommentDialog}
+        onSubmit={(_) => {
+          setHistoryCommentDialog(false);
+          if (requestType === 'moveTo') {
+            handleMoveToCatalogueCategory();
+          } else {
+            handleCopyToCatalogueCategory();
+          }
+        }}
+        onCancel={() => {
+          setHistoryCommentDialog(false);
+        }}
+        onChange={setModifiedComment}
+        action={requestType === 'moveTo' ? 'moving' : 'copying'}
+        entityTypeName={
+          selectedCategories.length > 1
+            ? 'Catalogue Categories'
+            : 'Catalogue Category'
+        }
+      />
     </Dialog>
   );
 };

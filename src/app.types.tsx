@@ -47,6 +47,7 @@ export interface MoveToCatalogueCategory {
   selectedCategories: CatalogueCategory[];
   // Null if root
   targetCategory: CatalogueCategory | null;
+  modifiedComment: string | null;
 }
 
 // ------------------------------------ CATALOGUE ITEM ------------------------------------
@@ -67,6 +68,7 @@ export interface CopyToCatalogueCategory {
   // Existing known catalogue category names at the destination
   // (for appending to the names to avoid duplication)
   existingCategoryCodes: string[];
+  modifiedComment: string | null;
 }
 
 export interface ObsoleteDetails {

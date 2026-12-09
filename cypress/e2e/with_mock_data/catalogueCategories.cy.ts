@@ -198,14 +198,17 @@ describe('Catalogue Category', () => {
 
   it('display error message when there is no name when adding a catalogue category', () => {
     cy.findByRole('button', { name: 'Add Catalogue Category' }).click();
-    cy.findByRole('button', { name: 'Save' }).click();
+    cy.findByRole('button', { name: 'Continue' }).click();
     cy.findByRole('dialog')
       .should('be.visible')
       .within(() => {
         cy.contains('Please enter a name.');
       });
     cy.findByLabelText('Name *').type('test_dup');
-    cy.findByRole('button', { name: 'Save' }).click();
+    cy.findByRole('button', { name: 'Continue' }).click();
+    cy.findByLabelText('Comment *').clear();
+    cy.findByLabelText('Comment *').type('A test comment');
+    cy.findByRole('button', { name: 'Submit' }).click();
     cy.findByRole('dialog')
       .should('be.visible')
       .within(() => {
@@ -213,7 +216,7 @@ describe('Catalogue Category', () => {
           'A catalogue category with the same name already exists within the same parent catalogue category. Please enter a different name.'
         );
       });
-    cy.findByRole('button', { name: 'Save' }).should('be.disabled');
+    cy.findByRole('button', { name: 'Continue' }).should('be.disabled');
   });
 
   it('adds a catalogue category where isLeaf is false', () => {
@@ -222,7 +225,10 @@ describe('Catalogue Category', () => {
 
     cy.startSnoopingBrowserMockedRequest();
 
-    cy.findByRole('button', { name: 'Save' }).click();
+    cy.findByRole('button', { name: 'Continue' }).click();
+    cy.findByLabelText('Comment *').clear();
+    cy.findByLabelText('Comment *').type('A test comment');
+    cy.findByRole('button', { name: 'Submit' }).click();
     cy.findByRole('dialog').should('not.exist');
 
     // Doesn't seem to wait for save to click on CI, so allowing an extra pause here
@@ -235,7 +241,11 @@ describe('Catalogue Category', () => {
       expect(postRequests.length).equal(1);
       const request = postRequests[0];
       expect(JSON.stringify(await request.json())).equal(
-        JSON.stringify({ name: 'test', is_leaf: false })
+        JSON.stringify({
+          name: 'test',
+          is_leaf: false,
+          modified_comment: 'A test comment',
+        })
       );
     });
   });
@@ -250,7 +260,10 @@ describe('Catalogue Category', () => {
 
     cy.startSnoopingBrowserMockedRequest();
 
-    cy.findByRole('button', { name: 'Save' }).click();
+    cy.findByRole('button', { name: 'Continue' }).click();
+    cy.findByLabelText('Comment *').clear();
+    cy.findByLabelText('Comment *').type('A test comment');
+    cy.findByRole('button', { name: 'Submit' }).click();
     cy.findByRole('dialog').should('not.exist');
 
     cy.findBrowserMockedRequests({
@@ -260,7 +273,11 @@ describe('Catalogue Category', () => {
       expect(postRequests.length).equal(1);
       const request = postRequests[0];
       expect(JSON.stringify(await request.json())).equal(
-        JSON.stringify({ name: 'Motion_copy_1', is_leaf: false })
+        JSON.stringify({
+          name: 'Motion_copy_1',
+          is_leaf: false,
+          modified_comment: 'A test comment',
+        })
       );
     });
   });
@@ -374,7 +391,10 @@ describe('Catalogue Category', () => {
 
     cy.findByRole('button', { name: 'Save' }).click();
 
-    cy.findByRole('button', { name: 'Save' }).click();
+    cy.findByRole('button', { name: 'Continue' }).click();
+    cy.findByLabelText('Comment *').clear();
+    cy.findByLabelText('Comment *').type('A test comment');
+    cy.findByRole('button', { name: 'Submit' }).click();
     cy.findByRole('dialog').should('not.exist');
 
     cy.findBrowserMockedRequests({
@@ -396,6 +416,7 @@ describe('Catalogue Category', () => {
               mandatory: false,
             },
           ],
+          modified_comment: 'A test comment',
         })
       );
     });
@@ -431,7 +452,10 @@ describe('Catalogue Category', () => {
     cy.findAllByLabelText('List item').eq(0).type('10');
 
     cy.findByRole('button', { name: 'Save' }).click();
-    cy.findByRole('button', { name: 'Save' }).click();
+    cy.findByRole('button', { name: 'Continue' }).click();
+    cy.findByLabelText('Comment *').clear();
+    cy.findByLabelText('Comment *').type('A test comment');
+    cy.findByRole('button', { name: 'Submit' }).click();
     cy.findByRole('dialog').should('not.exist');
 
     cy.findBrowserMockedRequests({
@@ -453,6 +477,7 @@ describe('Catalogue Category', () => {
               allowed_values: { type: 'list', values: [10] },
             },
           ],
+          modified_comment: 'A test comment',
         })
       );
     });
@@ -598,7 +623,10 @@ describe('Catalogue Category', () => {
 
     cy.startSnoopingBrowserMockedRequest();
 
-    cy.findByRole('button', { name: 'Save' }).click();
+    cy.findByRole('button', { name: 'Continue' }).click();
+    cy.findByLabelText('Comment *').clear();
+    cy.findByLabelText('Comment *').type('A test comment');
+    cy.findByRole('button', { name: 'Submit' }).click();
 
     cy.findBrowserMockedRequests({
       method: 'PATCH',
@@ -607,7 +635,10 @@ describe('Catalogue Category', () => {
       expect(patchRequests.length).equal(1);
       const request = patchRequests[0];
       expect(JSON.stringify(await request.json())).equal(
-        JSON.stringify({ name: 'Amp Meters1' })
+        JSON.stringify({
+          name: 'Amp Meters1',
+          modified_comment: 'A test comment',
+        })
       );
       expect(request.url.toString()).to.contain('1');
     });
@@ -624,7 +655,10 @@ describe('Catalogue Category', () => {
       name: 'edit Beam Characterization catalogue category button',
     }).click();
 
-    cy.findByRole('button', { name: 'Save' }).click();
+    cy.findByRole('button', { name: 'Continue' }).click();
+    cy.findByLabelText('Comment *').clear();
+    cy.findByLabelText('Comment *').type('A test comment');
+    cy.findByRole('button', { name: 'Submit' }).click();
 
     cy.findByRole('dialog')
       .should('be.visible')
@@ -633,7 +667,7 @@ describe('Catalogue Category', () => {
           'There have been no changes made. Please change the name field value or press Close.'
         );
       });
-    cy.findByRole('button', { name: 'Save' }).should('be.disabled');
+    cy.findByRole('button', { name: 'Continue' }).should('be.disabled');
   });
 
   it('opens add dialog from directory and then closes it', () => {
@@ -689,21 +723,34 @@ describe('Catalogue Category', () => {
         cy.findByRole('button', { name: 'Move here' }).click();
       });
 
+    cy.findByLabelText('Comment *').clear();
+    cy.findByLabelText('Comment *').type('A test comment');
+    cy.findByRole('button', { name: 'Submit' }).click();
+
     cy.findBrowserMockedRequests({
       method: 'PATCH',
       url: '/v1/catalogue-categories/:id',
     }).should(async (patchRequests) => {
       expect(patchRequests.length).equal(3);
       expect(JSON.stringify(await patchRequests[0].json())).equal(
-        JSON.stringify({ parent_id: '2' })
+        JSON.stringify({
+          parent_id: '2',
+          modified_comment: 'A test comment',
+        })
       );
       expect(patchRequests[0].url.toString()).to.contain('/79');
       expect(JSON.stringify(await patchRequests[1].json())).equal(
-        JSON.stringify({ parent_id: '2' })
+        JSON.stringify({
+          parent_id: '2',
+          modified_comment: 'A test comment',
+        })
       );
       expect(patchRequests[1].url.toString()).to.contain('/4');
       expect(JSON.stringify(await patchRequests[2].json())).equal(
-        JSON.stringify({ parent_id: '2' })
+        JSON.stringify({
+          parent_id: '2',
+          modified_comment: 'A test comment',
+        })
       );
       expect(patchRequests[2].url.toString()).to.contain('/19');
     });
@@ -737,6 +784,10 @@ describe('Catalogue Category', () => {
         cy.findByRole('button', { name: 'Copy here' }).click();
       });
 
+    cy.findByLabelText('Comment *').clear();
+    cy.findByLabelText('Comment *').type('A test comment');
+    cy.findByRole('button', { name: 'Submit' }).click();
+
     cy.findBrowserMockedRequests({
       method: 'POST',
       url: '/v1/catalogue-categories',
@@ -753,7 +804,7 @@ describe('Catalogue Category', () => {
           properties: [],
           created_time: '2024-01-01T12:00:00.000+00:00',
           modified_time: '2024-01-02T13:10:10.000+00:00',
-          modified_comment: 'category name updated',
+          modified_comment: 'A test comment',
           modified_by: 'Alex Chen',
           is_flagged: false,
         })
@@ -823,7 +874,7 @@ describe('Catalogue Category', () => {
           ],
           created_time: '2024-01-01T12:00:00.000+00:00',
           modified_time: '2024-01-02T13:10:10.000+00:00',
-          modified_comment: 'category code updated',
+          modified_comment: 'A test comment',
           modified_by: 'Sarah Jenkins',
           is_flagged: false,
         })
@@ -838,7 +889,7 @@ describe('Catalogue Category', () => {
           properties: [],
           created_time: '2024-01-01T12:00:00.000+00:00',
           modified_time: '2024-01-02T13:10:10.000+00:00',
-          modified_comment: 'category name updated',
+          modified_comment: 'A test comment',
           modified_by: 'Alex Chen',
           is_flagged: false,
         })
@@ -875,6 +926,10 @@ describe('Catalogue Category', () => {
         cy.findByRole('button', { name: 'Copy here' }).click();
       });
 
+    cy.findByLabelText('Comment *').clear();
+    cy.findByLabelText('Comment *').type('A test comment');
+    cy.findByRole('button', { name: 'Submit' }).click();
+
     cy.findBrowserMockedRequests({
       method: 'POST',
       url: '/v1/catalogue-categories',
@@ -890,7 +945,7 @@ describe('Catalogue Category', () => {
           properties: [],
           created_time: '2024-01-01T12:00:00.000+00:00',
           modified_time: '2024-01-02T13:10:10.000+00:00',
-          modified_comment: 'category name updated',
+          modified_comment: 'A test comment',
           modified_by: 'Alex Chen',
           is_flagged: false,
         })
@@ -960,7 +1015,7 @@ describe('Catalogue Category', () => {
           ],
           created_time: '2024-01-01T12:00:00.000+00:00',
           modified_time: '2024-01-02T13:10:10.000+00:00',
-          modified_comment: 'category code updated',
+          modified_comment: 'A test comment',
           modified_by: 'Sarah Jenkins',
           is_flagged: false,
         })
@@ -975,7 +1030,7 @@ describe('Catalogue Category', () => {
           properties: [],
           created_time: '2024-01-01T12:00:00.000+00:00',
           modified_time: '2024-01-02T13:10:10.000+00:00',
-          modified_comment: 'category name updated',
+          modified_comment: 'A test comment',
           modified_by: 'Alex Chen',
           is_flagged: false,
         })

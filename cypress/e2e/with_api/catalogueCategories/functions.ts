@@ -109,13 +109,18 @@ const modifyCatalogueCategory = (
   cy.findByRole('dialog')
     .should('be.visible')
     .within(() => {
-      cy.findByRole('button', { name: 'Save' }).click();
-      if (
-        values.editCatalogueCategoryName &&
-        typeof values.actionsIndex === 'number'
-      )
-        cy.findByRole('button', { name: 'Close' }).click();
+      cy.findByRole('button', { name: 'Continue' }).click();
     });
+
+  cy.findByLabelText('Comment *').clear();
+  cy.findByLabelText('Comment *').type('A test comment');
+  cy.findByRole('button', { name: 'Submit' }).click();
+
+  if (
+    values.editCatalogueCategoryName &&
+    typeof values.actionsIndex === 'number'
+  )
+    cy.findByRole('button', { name: 'Close' }).click();
   if (!ignoreChecks) {
     cy.findByText(values.name).should('exist');
 
@@ -166,7 +171,12 @@ export const duplicateCatalogueCategory = (
     name: `duplicate ${name} catalogue category button`,
   }).click();
 
-  cy.findByRole('button', { name: 'Save' }).click();
+  cy.findByRole('button', { name: 'Continue' }).click();
+
+  cy.findByLabelText('Comment *').clear();
+  cy.findByLabelText('Comment *').type('A test comment');
+  cy.findByRole('button', { name: 'Submit' }).click();
+
   cy.findByText(`${name}_copy_1`).should('exist');
 };
 
@@ -179,6 +189,10 @@ const copyToCatalogueCategory = (values: {
   cy.findByRole('button', { name: 'Copy to' }).click();
   cy.findByRole('button', { name: 'navigate to catalogue home' }).click();
   cy.findByRole('button', { name: 'Copy here' }).click();
+
+  cy.findByLabelText('Comment *').clear();
+  cy.findByLabelText('Comment *').type('A test comment');
+  cy.findByRole('button', { name: 'Submit' }).click();
   cy.findByRole('dialog').should('not.exist');
 
   cy.findByRole('button', { name: 'navigate to catalogue home' }).click();
@@ -199,6 +213,10 @@ const moveToCatalogueCategory = (values: { checkedCategories: string[] }) => {
   cy.findByRole('button', { name: 'Move to' }).click();
   cy.findByRole('button', { name: 'navigate to catalogue home' }).click();
   cy.findByRole('button', { name: 'Move here' }).click();
+
+  cy.findByLabelText('Comment *').clear();
+  cy.findByLabelText('Comment *').type('A test comment');
+  cy.findByRole('button', { name: 'Submit' }).click();
   cy.findByRole('dialog').should('not.exist');
 
   cy.findByRole('button', { name: 'navigate to catalogue home' }).click();

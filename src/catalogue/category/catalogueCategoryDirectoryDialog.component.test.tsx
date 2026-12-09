@@ -241,11 +241,16 @@ describe('CatalogueCategoryDirectoryDialog', () => {
       });
       await user.click(moveButton);
 
+      await user.type(screen.getByLabelText('Comment *'), 'A test comment');
+      await user.click(screen.getByRole('button', { name: 'Submit' }));
+
       expect(axiosPatchSpy).toHaveBeenCalledWith('/v1/catalogue-categories/1', {
         parent_id: '3',
+        modified_comment: 'A test comment',
       });
       expect(axiosPatchSpy).toHaveBeenCalledWith('/v1/catalogue-categories/2', {
         parent_id: '3',
+        modified_comment: 'A test comment',
       });
       expect(onClose).toHaveBeenCalled();
     });
@@ -431,11 +436,15 @@ describe('CatalogueCategoryDirectoryDialog', () => {
       });
       await user.click(copyButton);
 
+      await user.type(screen.getByLabelText('Comment *'), 'A test comment');
+      await user.click(screen.getByRole('button', { name: 'Submit' }));
+
       props.selectedCategories.forEach((selectedCategory) =>
         expect(axiosPostSpy).toHaveBeenCalledWith('/v1/catalogue-categories', {
           ...selectedCategory,
           name: selectedCategory.name,
           parent_id: '3',
+          modified_comment: 'A test comment',
         })
       );
       expect(onClose).toHaveBeenCalled();
@@ -465,10 +474,14 @@ describe('CatalogueCategoryDirectoryDialog', () => {
       });
       await user.click(copyButton);
 
+      await user.type(screen.getByLabelText('Comment *'), 'A test comment');
+      await user.click(screen.getByRole('button', { name: 'Submit' }));
+
       expect(axiosPostSpy).toHaveBeenCalledWith('/v1/catalogue-categories', {
         ...props.selectedCategories[0],
         name: 'Vacuum pumps_copy_1',
         parent_id: '3',
+        modified_comment: 'A test comment',
       });
 
       expect(onClose).toHaveBeenCalled();
@@ -497,10 +510,14 @@ describe('CatalogueCategoryDirectoryDialog', () => {
       });
       await user.click(copyButton);
 
+      await user.type(screen.getByLabelText('Comment *'), 'A test comment');
+      await user.click(screen.getByRole('button', { name: 'Submit' }));
+
       expect(axiosPostSpy).toHaveBeenCalledWith('/v1/catalogue-categories', {
         ...props.selectedCategories[0],
         name: 'Vacuum Pumps_copy_1',
         parent_id: '3',
+        modified_comment: 'A test comment',
       });
 
       expect(onClose).toHaveBeenCalled();
@@ -587,10 +604,14 @@ describe('CatalogueCategoryDirectoryDialog', () => {
       });
       await user.click(copyButton);
 
+      await user.type(screen.getByLabelText('Comment *'), 'A test comment');
+      await user.click(screen.getByRole('button', { name: 'Submit' }));
+
       props.selectedCategories.forEach((selectedCategory) =>
         expect(axiosPostSpy).toHaveBeenCalledWith('/v1/catalogue-categories', {
           ...selectedCategory,
           name: `${selectedCategory.name}_copy_1`,
+          modified_comment: 'A test comment',
         })
       );
       expect(onClose).toHaveBeenCalled();
