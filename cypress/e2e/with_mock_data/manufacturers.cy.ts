@@ -10,6 +10,7 @@ describe('Manufacturer', () => {
     cy.visit('/manufacturers');
     cy.findByText('Actions').should('be.visible');
     cy.findByText('Name').should('be.visible');
+    cy.findByText('Modified by').scrollIntoView();
     cy.findByText('URL').should('be.visible');
     cy.findByText('Telephone number').scrollIntoView();
     cy.findByText('Address').should('be.visible');
@@ -36,6 +37,7 @@ describe('Manufacturer', () => {
   });
 
   it('manufacturer url is correct and opens new webpage', () => {
+    cy.viewport(1600, 900); // expand viewport as url does not scroll into view correctly
     cy.visit('/manufacturers');
 
     cy.findByText('http://example.com')
@@ -65,7 +67,11 @@ describe('Manufacturer', () => {
 
     cy.startSnoopingBrowserMockedRequest();
 
-    cy.findByRole('button', { name: 'Save' }).click();
+    cy.findByRole('button', { name: 'Continue' }).click();
+
+    cy.findByLabelText('Comment *').clear();
+    cy.findByLabelText('Comment *').type('A test comment');
+    cy.findByRole('button', { name: 'Submit' }).click();
     cy.findByRole('dialog').should('not.exist');
 
     cy.findBrowserMockedRequests({
@@ -75,7 +81,7 @@ describe('Manufacturer', () => {
       expect(postRequests.length).equal(1);
       const request = postRequests[0];
       expect(JSON.stringify(await request.json())).equal(
-        '{"name":"Manufacturer D","url":"http://test.co.uk","address":{"address_line":"4 Example Street","town":"Oxford","county":"Oxfordshire","postcode":"OX1 2AB","country":"United Kingdom"},"telephone":"07349612203"}'
+        '{"name":"Manufacturer D","url":"http://test.co.uk","address":{"address_line":"4 Example Street","town":"Oxford","county":"Oxfordshire","postcode":"OX1 2AB","country":"United Kingdom"},"telephone":"07349612203","modified_comment":"A test comment"}'
       );
     });
   });
@@ -93,7 +99,11 @@ describe('Manufacturer', () => {
 
     cy.startSnoopingBrowserMockedRequest();
 
-    cy.findByRole('button', { name: 'Save' }).click();
+    cy.findByRole('button', { name: 'Continue' }).click();
+
+    cy.findByLabelText('Comment *').clear();
+    cy.findByLabelText('Comment *').type('A test comment');
+    cy.findByRole('button', { name: 'Submit' }).click();
     cy.findByRole('dialog').should('not.exist');
 
     cy.findBrowserMockedRequests({
@@ -110,13 +120,14 @@ describe('Manufacturer', () => {
             postcode: 'OX1 2AB',
             country: 'United Kingdom',
           },
+          modified_comment: 'A test comment',
         })
       );
     });
 
     it('render error messages if fields are not filled', () => {
       cy.findByTestId('Add Manufacturer').click();
-      cy.findByRole('button', { name: 'Save' }).click();
+      cy.findByRole('button', { name: 'Continue' }).click();
       cy.findByRole('dialog')
         .should('be.visible')
         .within(() => {
@@ -139,12 +150,16 @@ describe('Manufacturer', () => {
           cy.findByLabelText('Country *').type('United Kingdom');
           cy.findByLabelText('Address Line *').type('4 Example Street');
 
-          cy.findByRole('button', { name: 'Save' }).click();
-
-          cy.contains(
-            'A manufacturer with the same name has been found. Please enter a different name.'
-          );
+          cy.findByRole('button', { name: 'Continue' }).click();
         });
+
+      cy.findByLabelText('Comment *').clear();
+      cy.findByLabelText('Comment *').type('A test comment');
+      cy.findByRole('button', { name: 'Submit' }).click();
+
+      cy.findByText(
+        'A manufacturer with the same name has been found. Please enter a different name.'
+      ).should('be.visible');
     });
     it('invalid url displays correct error message', () => {
       cy.findByTestId('Add Manufacturer').click();
@@ -154,7 +169,7 @@ describe('Manufacturer', () => {
         .within(() => {
           cy.findByLabelText('URL').type('test.co.uk');
 
-          cy.findByRole('button', { name: 'Save' }).click();
+          cy.findByRole('button', { name: 'Continue' }).click();
 
           cy.contains('Please enter a valid url.');
         });
@@ -227,7 +242,11 @@ describe('Manufacturer', () => {
 
     cy.startSnoopingBrowserMockedRequest();
 
-    cy.findByRole('button', { name: 'Save' }).click();
+    cy.findByRole('button', { name: 'Continue' }).click();
+
+    cy.findByLabelText('Comment *').clear();
+    cy.findByLabelText('Comment *').type('A test comment');
+    cy.findByRole('button', { name: 'Submit' }).click();
     cy.findByRole('dialog').should('not.exist');
 
     cy.findBrowserMockedRequests({
@@ -237,7 +256,7 @@ describe('Manufacturer', () => {
       expect(patchRequests.length).equal(1);
       const request = patchRequests[0];
       expect(JSON.stringify(await request.json())).equal(
-        '{"name":"test","address":{"address_line":"test","town":"test","county":"test","postcode":"test","country":"test"},"telephone":"0000000000"}'
+        '{"name":"test","address":{"address_line":"test","town":"test","county":"test","postcode":"test","country":"test"},"telephone":"0000000000","modified_comment":"A test comment"}'
       );
     });
   });
@@ -252,7 +271,11 @@ describe('Manufacturer', () => {
         cy.findByLabelText('Name *').type('test_dup');
       });
 
-    cy.findByRole('button', { name: 'Save' }).click();
+    cy.findByRole('button', { name: 'Continue' }).click();
+
+    cy.findByLabelText('Comment *').clear();
+    cy.findByLabelText('Comment *').type('A test comment');
+    cy.findByRole('button', { name: 'Submit' }).click();
 
     cy.findByRole('dialog')
       .should('be.visible')
@@ -261,7 +284,7 @@ describe('Manufacturer', () => {
           'A manufacturer with the same name has been found. Please enter a different name.'
         );
       });
-    cy.findByRole('button', { name: 'Save' }).should('be.disabled');
+    cy.findByRole('button', { name: 'Continue' }).should('be.disabled');
   });
 
   it('trying to edit with invalid url displays error message', () => {
@@ -274,11 +297,11 @@ describe('Manufacturer', () => {
         cy.findByLabelText('URL').clear();
         cy.findByLabelText('URL').type('invalid');
 
-        cy.findByRole('button', { name: 'Save' }).click();
+        cy.findByRole('button', { name: 'Continue' }).click();
 
         cy.contains('Please enter a valid URL.');
       });
-    cy.findByRole('button', { name: 'Save' }).should('be.disabled');
+    cy.findByRole('button', { name: 'Continue' }).should('be.disabled');
   });
 
   it('can clear url field and has no errors', () => {
@@ -294,7 +317,11 @@ describe('Manufacturer', () => {
 
     cy.startSnoopingBrowserMockedRequest();
 
-    cy.findByRole('button', { name: 'Save' }).click();
+    cy.findByRole('button', { name: 'Continue' }).click();
+
+    cy.findByLabelText('Comment *').clear();
+    cy.findByLabelText('Comment *').type('A test comment');
+    cy.findByRole('button', { name: 'Submit' }).click();
     cy.findByRole('dialog').should('not.exist');
 
     cy.findBrowserMockedRequests({
@@ -303,7 +330,9 @@ describe('Manufacturer', () => {
     }).should(async (patchRequests) => {
       expect(patchRequests.length).equal(1);
       const request = patchRequests[0];
-      expect(JSON.stringify(await request.json())).equal('{"url":null}');
+      expect(JSON.stringify(await request.json())).equal(
+        '{"url":null,"modified_comment":"A test comment"}'
+      );
     });
   });
 
@@ -311,7 +340,11 @@ describe('Manufacturer', () => {
     cy.findAllByLabelText('Row Actions').first().click();
     cy.findByText('Edit').click();
 
-    cy.findByRole('button', { name: 'Save' }).click();
+    cy.findByRole('button', { name: 'Continue' }).click();
+
+    cy.findByLabelText('Comment *').clear();
+    cy.findByLabelText('Comment *').type('A test comment');
+    cy.findByRole('button', { name: 'Submit' }).click();
 
     cy.findByRole('dialog')
       .should('be.visible')
@@ -320,7 +353,7 @@ describe('Manufacturer', () => {
           "There have been no changes made. Please change a field's value or press Cancel to exit."
         );
       });
-    cy.findByRole('button', { name: 'Save' }).should('be.disabled');
+    cy.findByRole('button', { name: 'Continue' }).should('be.disabled');
   });
 
   it('Required fields that are cleared are not allowed and show error message', () => {
@@ -335,13 +368,13 @@ describe('Manufacturer', () => {
         cy.findByLabelText('Address Line *').clear();
         cy.findByLabelText('Post/Zip code *').clear();
 
-        cy.findByRole('button', { name: 'Save' }).click();
+        cy.findByRole('button', { name: 'Continue' }).click();
         cy.contains('Please enter a name.');
         cy.contains('Please enter a country.');
         cy.contains('Please enter an address.');
         cy.contains('Please enter a post code or zip code.');
       });
-    cy.findByRole('button', { name: 'Save' }).should('be.disabled');
+    cy.findByRole('button', { name: 'Continue' }).should('be.disabled');
   });
 
   it('navigates to landing page and navigates back to the table view', () => {
@@ -373,6 +406,22 @@ describe('Manufacturer', () => {
     cy.findByLabelText('Telephone number').should('have.value', '07334893348');
 
     cy.findByRole('button', { name: 'Cancel' }).click();
+  });
+
+  it('navigates to history page from landing page, and displays data correctly', () => {
+    cy.findByText('Manufacturer A').click();
+    cy.findByText('Telephone number:').should('exist');
+
+    cy.findAllByRole('link', { name: 'History' })
+      .should('have.attr', 'href')
+      .should('include', '/manufacturers/1/history');
+
+    cy.findAllByRole('link', {
+      name: 'History',
+    }).click();
+
+    cy.findByText('Telephone number has changed').should('be.visible');
+    cy.findByText('07565848959').should('be.visible');
   });
 
   it('displays expired landing page message and navigates back to manufacturer table view', () => {

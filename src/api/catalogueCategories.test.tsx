@@ -4,7 +4,7 @@ import { MockInstance } from 'vitest';
 import { CopyToCatalogueCategory, MoveToCatalogueCategory } from '../app.types';
 import handleTransferState from '../handleTransferState';
 import {
-  CREATED_MODIFIED_TIME_VALUES,
+  BASE_FIELD_VALUES,
   getCatalogueCategoryById,
   hooksWrapperWithProviders,
 } from '../testUtils';
@@ -45,6 +45,7 @@ describe('catalogue categories api functions', () => {
       mockDataAdd = {
         name: 'test',
         is_leaf: false,
+        modified_comment: 'A test comment',
       };
     });
     it('posts a request to add a catalogue category and returns successful response', async () => {
@@ -61,6 +62,7 @@ describe('catalogue categories api functions', () => {
         is_leaf: false,
         name: 'test',
         parent_id: null,
+        modified_comment: 'A test comment',
       });
     });
   });
@@ -146,6 +148,8 @@ describe('catalogue categories api functions', () => {
         parent_id: '1',
         created_time: '2024-01-01T12:00:00.000+00:00',
         modified_time: '2024-01-02T13:10:10.000+00:00',
+        modified_by: 'Sarah Jenkins',
+        modified_comment: 'category code updated',
       });
     });
   });
@@ -161,7 +165,7 @@ describe('catalogue categories api functions', () => {
         is_flagged: false,
         is_leaf: false,
         properties: [],
-        ...CREATED_MODIFIED_TIME_VALUES,
+        ...BASE_FIELD_VALUES,
       };
     });
 
@@ -202,6 +206,8 @@ describe('catalogue categories api functions', () => {
           properties: [],
           created_time: '2024-01-01T12:00:00.000+00:00',
           modified_time: '2024-01-02T13:10:10.000+00:00',
+          modified_by: 'Sarah Jenkins',
+          modified_comment: 'category code updated',
         },
       ]);
     });
@@ -267,6 +273,8 @@ describe('catalogue categories api functions', () => {
         properties: [],
         created_time: '2024-01-01T12:00:00.000+00:00',
         modified_time: '2024-01-02T13:10:10.000+00:00',
+        modified_by: 'Alex Chen',
+        modified_comment: 'category name updated',
       });
     });
   });
@@ -281,7 +289,7 @@ describe('catalogue categories api functions', () => {
         is_flagged: false,
         is_leaf: false,
         properties: [],
-        ...CREATED_MODIFIED_TIME_VALUES,
+        ...BASE_FIELD_VALUES,
       },
       {
         id: '6',
@@ -310,7 +318,7 @@ describe('catalogue categories api functions', () => {
             mandatory: false,
           },
         ],
-        ...CREATED_MODIFIED_TIME_VALUES,
+        ...BASE_FIELD_VALUES,
       },
       {
         id: '5',
@@ -339,7 +347,7 @@ describe('catalogue categories api functions', () => {
             mandatory: false,
           },
         ],
-        ...CREATED_MODIFIED_TIME_VALUES,
+        ...BASE_FIELD_VALUES,
       },
     ];
 
@@ -353,6 +361,7 @@ describe('catalogue categories api functions', () => {
       moveToCatalogueCategory = {
         selectedCategories: mockSelectedCatalogueCategories,
         targetCategory: null,
+        modifiedComment: 'A test comment',
       };
     });
 
@@ -375,6 +384,7 @@ describe('catalogue categories api functions', () => {
           `/v1/catalogue-categories/${category.id}`,
           {
             parent_id: null,
+            modified_comment: 'A test comment',
           }
         )
       );
@@ -413,7 +423,7 @@ describe('catalogue categories api functions', () => {
         is_flagged: true,
         is_leaf: false,
         properties: [],
-        ...CREATED_MODIFIED_TIME_VALUES,
+        ...BASE_FIELD_VALUES,
       };
       moveToCatalogueCategory.targetCategory = targetCategory;
 
@@ -426,6 +436,7 @@ describe('catalogue categories api functions', () => {
           `/v1/catalogue-categories/${category.id}`,
           {
             parent_id: targetCategory.id,
+            modified_comment: 'A test comment',
           }
         )
       );
@@ -460,7 +471,7 @@ describe('catalogue categories api functions', () => {
         code: 'test_dup',
         is_leaf: false,
         properties: [],
-        ...CREATED_MODIFIED_TIME_VALUES,
+        ...BASE_FIELD_VALUES,
       },
       {
         id: '6',
@@ -489,7 +500,7 @@ describe('catalogue categories api functions', () => {
             mandatory: false,
           },
         ],
-        ...CREATED_MODIFIED_TIME_VALUES,
+        ...BASE_FIELD_VALUES,
       },
       {
         id: '5',
@@ -518,7 +529,7 @@ describe('catalogue categories api functions', () => {
             mandatory: false,
           },
         ],
-        ...CREATED_MODIFIED_TIME_VALUES,
+        ...BASE_FIELD_VALUES,
       },
     ];
 
@@ -531,6 +542,7 @@ describe('catalogue categories api functions', () => {
         selectedCategories: mockCatalogueCategories,
         targetCategory: null,
         existingCategoryCodes: [],
+        modifiedComment: 'A test comment',
       };
 
       axiosPostSpy = vi.spyOn(imsApi, 'post');
@@ -551,6 +563,7 @@ describe('catalogue categories api functions', () => {
         selectedCategories: mockCatalogueCategories,
         targetCategory: null,
         existingCategoryCodes: [''],
+        modifiedComment: 'A test comment',
       });
 
       await waitFor(() => {
@@ -560,6 +573,7 @@ describe('catalogue categories api functions', () => {
         expect(axiosPostSpy).toHaveBeenCalledWith(`/v1/catalogue-categories`, {
           ...category,
           parent_id: null,
+          modified_comment: 'A test comment',
         })
       );
       expect(result.current.data).toEqual([
@@ -597,7 +611,7 @@ describe('catalogue categories api functions', () => {
         is_flagged: true,
         is_leaf: false,
         properties: [],
-        ...CREATED_MODIFIED_TIME_VALUES,
+        ...BASE_FIELD_VALUES,
       };
       copyToCatalogueCategory.targetCategory = targetCategory;
 
@@ -605,6 +619,7 @@ describe('catalogue categories api functions', () => {
         selectedCategories: mockCatalogueCategories,
         targetCategory: targetCategory,
         existingCategoryCodes: [''],
+        modifiedComment: 'A test comment',
       });
 
       await waitFor(() => {
@@ -614,6 +629,7 @@ describe('catalogue categories api functions', () => {
         expect(axiosPostSpy).toHaveBeenCalledWith(`/v1/catalogue-categories`, {
           ...category,
           parent_id: targetCategory.id,
+          modified_comment: 'A test comment',
         })
       );
       expect(result.current.data).toEqual([
@@ -658,6 +674,7 @@ describe('catalogue categories api functions', () => {
           parent_id: null,
           name:
             index === 1 ? category.name + '_copy_2' : category.name + '_copy_1',
+          modified_comment: 'A test comment',
         })
       );
       expect(result.current.data).toEqual([
@@ -691,6 +708,7 @@ describe('catalogue categories api functions', () => {
       mockDataPropertyPatch = {
         name: 'test',
         allowed_values: { type: 'list', values: ['x', 'y', 'z', 'a'] },
+        modified_comment: 'A test comment',
       };
     });
     it('sends a patch request to edit a property and returns successful response', async () => {
@@ -714,6 +732,7 @@ describe('catalogue categories api functions', () => {
         },
         id: '19',
         mandatory: false,
+        modified_comment: 'A test comment',
         name: 'test',
         type: 'string',
         unit: null,
@@ -782,6 +801,7 @@ describe('catalogue categories api functions', () => {
         unit_id: '1',
         default_value: 2,
         mandatory: false,
+        modified_comment: 'A test comment',
       };
     });
     it('posts a request to add property and returns successful response', async () => {
@@ -799,6 +819,7 @@ describe('catalogue categories api functions', () => {
       expect(result.current.data).toEqual({
         id: '1',
         mandatory: false,
+        modified_comment: 'A test comment',
         name: 'test',
         type: 'number',
         unit: 'megapixels',

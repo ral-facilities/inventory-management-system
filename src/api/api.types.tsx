@@ -1,6 +1,8 @@
-interface CreatedModifiedMixin {
+interface BaseFieldsMixin {
   created_time: string;
   modified_time: string;
+  modified_comment: string | null;
+  modified_by: string;
 }
 
 export interface APIError {
@@ -48,6 +50,7 @@ export interface ManufacturerPost {
   url?: string | null;
   address: AddressPost;
   telephone?: string | null;
+  modified_comment: string | null;
 }
 
 export interface ManufacturerPatch extends Partial<
@@ -57,7 +60,7 @@ export interface ManufacturerPatch extends Partial<
 }
 
 export interface Manufacturer
-  extends Required<Omit<ManufacturerPost, 'address'>>, CreatedModifiedMixin {
+  extends Required<Omit<ManufacturerPost, 'address'>>, BaseFieldsMixin {
   id: string;
   code: string;
   address: Address;
@@ -69,7 +72,7 @@ export interface UnitPost {
   value: string;
 }
 
-export interface Unit extends UnitPost, CreatedModifiedMixin {
+export interface Unit extends UnitPost, BaseFieldsMixin {
   id: string;
   code: string;
 }
@@ -79,7 +82,7 @@ export interface Unit extends UnitPost, CreatedModifiedMixin {
 export interface UsageStatusPost {
   value: string;
 }
-export interface UsageStatus extends UsageStatusPost, CreatedModifiedMixin {
+export interface UsageStatus extends UsageStatusPost, BaseFieldsMixin {
   id: string;
   code: string;
 }
@@ -100,11 +103,12 @@ export interface SystemPost {
   type_id: string;
   importance: SystemImportanceType;
   parent_id?: string | null;
+  modified_comment: string | null;
 }
 
 export type SystemPatch = Partial<SystemPost>;
 
-export interface System extends CreatedModifiedMixin, Required<SystemPost> {
+export interface System extends BaseFieldsMixin, Required<SystemPost> {
   id: string;
   code: string;
   is_flagged: boolean | null;
@@ -146,12 +150,14 @@ export interface CatalogueCategoryPostProperty {
 export interface CatalogueCategoryPropertyPost extends CatalogueCategoryPostProperty {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   default_value: any;
+  modified_comment: string | null;
 }
 
 export interface CatalogueCategoryPropertyPatch {
   name?: string;
   allowed_values?: AllowedValues | null;
   unit_id?: string | null;
+  modified_comment?: string | null;
 }
 
 export interface CatalogueCategoryProperty extends Required<CatalogueCategoryPostProperty> {
@@ -164,14 +170,13 @@ export interface CatalogueCategoryPost {
   is_leaf: boolean;
   parent_id?: string | null;
   properties?: CatalogueCategoryPostProperty[] | null;
+  modified_comment: string | null;
 }
 
 export type CatalogueCategoryPatch = Partial<CatalogueCategoryPost>;
 
 export interface CatalogueCategory
-  extends
-    Required<Omit<CatalogueCategoryPost, 'properties'>>,
-    CreatedModifiedMixin {
+  extends Required<Omit<CatalogueCategoryPost, 'properties'>>, BaseFieldsMixin {
   id: string;
   code: string;
   is_flagged: boolean | null;
@@ -212,9 +217,7 @@ export interface CatalogueItemPost {
 
 export type CatalogueItemPatch = Partial<CatalogueItemPost>;
 export interface CatalogueItem
-  extends
-    CreatedModifiedMixin,
-    Required<Omit<CatalogueItemPost, 'properties'>> {
+  extends BaseFieldsMixin, Required<Omit<CatalogueItemPost, 'properties'>> {
   id: string;
   properties: Property[];
   number_of_spares: number | null;
@@ -237,16 +240,18 @@ export interface ItemPost {
   delivered_date?: string | null;
   notes?: string | null;
   properties?: PropertyPost[] | null;
+  modified_comment: string | null;
 }
 
 export type ItemPatch = Partial<ItemPost>;
 
 export interface Item
-  extends CreatedModifiedMixin, Required<Omit<ItemPost, 'properties'>> {
+  extends BaseFieldsMixin, Required<Omit<ItemPost, 'properties'>> {
   id: string;
   usage_status: string;
   properties: Property[];
 }
+
 // ------------------------------------ OBJECT STORAGE API -----------------------------------------
 
 export interface ObjectFilePostBase {
@@ -272,7 +277,9 @@ export interface AttachmentUploadInfo {
 }
 
 export interface AttachmentMetadata
-  extends Required<AttachmentPostMetadata>, CreatedModifiedMixin {
+  extends
+    Required<AttachmentPostMetadata>,
+    Omit<BaseFieldsMixin, 'modified_comment' | 'modified_by'> {
   id: string;
 }
 
@@ -294,7 +301,9 @@ export interface ImagePost extends ObjectFileUploadMetadata {
 }
 
 export interface APIImage
-  extends Required<Omit<ImagePost, 'upload_file'>>, CreatedModifiedMixin {
+  extends
+    Required<Omit<ImagePost, 'upload_file'>>,
+    Omit<BaseFieldsMixin, 'modified_comment' | 'modified_by'> {
   id: string;
   primary: boolean;
   thumbnail_base64: string;
@@ -334,4 +343,38 @@ export interface Job {
 
 export interface CatalogueItemSpreadsheetMetadata {
   catalogue_category_id: string;
+}
+
+// ------------------------------------ HISTORY API -----------------------------------------
+
+export interface ItemSystemsHistoryEntry {
+  system_id: string;
+  system_name: string;
+  entered_at: string;
+  entered_by: string;
+  entered_comment: string | null;
+  removed_at: string | null;
+  removed_by: string | null;
+  removed_comment: string | null;
+}
+
+export interface SystemItemsHistoryEntry {
+  item_id: string;
+  item_serial_number: string;
+  entered_at: string;
+  entered_by: string;
+  entered_comment: string | null;
+  removed_at: string | null;
+  removed_by: string | null;
+  removed_comment: string | null;
+}
+
+export interface HistoryEntry {
+  id: string;
+  entity_id: string;
+  operation_type: string;
+  entity_modified_time: string;
+  entity_modified_comment: string | null;
+  entity_modified_by: string;
+  updated_fields: Record<string, unknown>;
 }

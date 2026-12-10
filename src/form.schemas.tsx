@@ -182,6 +182,7 @@ export const ManufacturerSchema = (requestType: RequestType) => {
       }),
     }),
     telephone: OptionalOrNullableStringSchema({ requestType }),
+    modified_comment: NullableStringSchema(),
   });
 };
 
@@ -211,6 +212,7 @@ export const SystemsSchema = (requestType: RequestType) =>
     type_id: MandatoryStringSchema({
       errorMessage: 'Please select a type.',
     }),
+    modified_comment: NullableStringSchema(),
   });
 
 export const SystemsPostSchema = SystemsSchema('post');
@@ -394,6 +396,7 @@ export const CatalogueCategoryPropertyPatchSchema = z.object({
   }),
   allowed_values: AllowedValuesListSchema.nullable().optional(),
   unit_id: NullableStringSchema(),
+  modified_comment: NullableStringSchema(),
 });
 
 export const CatalogueCategoryPostPropertySchema =
@@ -419,6 +422,7 @@ export const CatalogueCategorySchema = z.object({
     .array(CatalogueCategoryPostPropertySchema)
     .superRefine(checkForDuplicatePropertyNames)
     .optional(),
+  modified_comment: NullableStringSchema(),
 });
 
 // ------------------------------------ CATALOGUE ITEMS ------------------------------------
@@ -562,6 +566,7 @@ export const ItemDetailsStepSchema = (
       dateFormatErrorMessage: INVALID_DATE_FORMAT_MESSAGE,
     }),
     notes: OptionalOrNullableStringSchema({ requestType }),
+    modified_comment: NullableStringSchema(),
   });
 };
 
@@ -575,4 +580,10 @@ export const FileSchemaPatch = z.object({
   }),
   title: NullableStringSchema(),
   description: NullableStringSchema(),
+});
+
+// ------------------------------------ HISTORY ------------------------------------
+
+export const HistoryComment = z.object({
+  modified_comment: NullableStringSchema(),
 });

@@ -72,6 +72,7 @@ import { SystemsTableView } from '../systems/systemsTableView.component';
 import { createFormControlWithRootErrorClearing } from '../utils';
 import { sortDataList } from '../utils.tsx';
 import Breadcrumbs from '../view/breadcrumbs.component';
+import HistoryCommentDialog from '../history/historyCommentDialog.component';
 
 function toItemDetailsStep(
   item: Item | undefined,
@@ -93,6 +94,7 @@ function toItemDetailsStep(
       },
       delivered_date: '',
       notes: '',
+      modified_comment: '',
     };
   }
 
@@ -109,6 +111,7 @@ function toItemDetailsStep(
     },
     delivered_date: item.delivered_date ?? '',
     notes: item.notes ?? '',
+    modified_comment: '',
   };
 }
 
@@ -124,6 +127,7 @@ export function convertToItemDetailsStepPost(
     delivered_date: item.delivered_date
       ? item.delivered_date.toISOString()
       : null,
+    modified_comment: item.modified_comment ?? null,
   };
 }
 
@@ -198,6 +202,9 @@ function ItemDialog(props: ItemDialogProps) {
     () => catalogueCategory?.properties ?? [],
     [catalogueCategory]
   );
+
+  const [historyCommentDialog, setHistoryCommentDialog] =
+    React.useState<boolean>(false);
 
   const [showAdvancedSerialNumberOptions, setShowAdvancedSerialNumberOptions] =
     React.useState(false);
@@ -474,6 +481,8 @@ function ItemDialog(props: ItemDialogProps) {
 
         const item: ItemPatch = {};
 
+        item.modified_comment = data.modified_comment; // always set modified comment
+
         if (isSerialNumberUpdated) item.serial_number = data.serial_number;
         if (isPurchaseOrderNumberUpdated)
           item.purchase_order_number = data.purchase_order_number;
@@ -601,7 +610,7 @@ function ItemDialog(props: ItemDialogProps) {
   };
 
   const handleFinish = React.useCallback(
-    async (event: React.SyntheticEvent) => {
+    async (event: React.SyntheticEvent, allowSubmit: boolean) => {
       let hasErrors = false;
       const {
         detailsStepData,
@@ -628,6 +637,11 @@ function ItemDialog(props: ItemDialogProps) {
         hasErrors = true;
       }
       if (hasErrors) return;
+
+      if (!allowSubmit) {
+        setHistoryCommentDialog(true);
+        return;
+      }
 
       if (detailsStepData && propertiesStepData && parentSystemId) {
         const data: ItemPost = {
@@ -1408,7 +1422,7 @@ function ItemDialog(props: ItemDialogProps) {
               Object.values(errorsDetailsStep).length !== 0 ||
               !!parentSystemIdError
             }
-            onClick={handleFinish}
+            onClick={(event) => handleFinish(event, false)}
             sx={{ mr: 3 }}
             endIcon={
               isAddItemsPending || isAddItemPending || isEditItemPending ? (
@@ -1416,7 +1430,7 @@ function ItemDialog(props: ItemDialogProps) {
               ) : null
             }
           >
-            Finish
+            Continue
           </Button>
         ) : (
           <Button
@@ -1443,6 +1457,19 @@ function ItemDialog(props: ItemDialogProps) {
           </FormHelperText>
         </Box>
       )}
+      <HistoryCommentDialog
+        open={historyCommentDialog}
+        onSubmit={(event) => {
+          setHistoryCommentDialog(false);
+          handleFinish(event, true);
+        }}
+        onChange={registerDetailsStep('modified_comment')}
+        onCancel={() => {
+          setHistoryCommentDialog(false);
+        }}
+        action={requestType === 'post' || duplicate ? 'adding' : 'editing'}
+        entityTypeName={'Item'}
+      />
     </Dialog>
   );
 }

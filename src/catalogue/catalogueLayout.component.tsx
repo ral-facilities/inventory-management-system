@@ -123,6 +123,17 @@ function CatalogueLayout() {
           catalogueCategory?.is_leaf
             ? [...catalogueItemBreadcrumbTrail]
             : []),
+          // Catalogue category history page
+          ...((catalogueCategory &&
+          !catalogueItem &&
+          lastSegmentOfCataloguePath === 'history'
+            ? [
+                ...(catalogueCategory.is_leaf
+                  ? catalogueItemBreadcrumbTrail
+                  : breadcrumbs.trail),
+                [`${catalogueCategory.id}/history`, 'History'],
+              ]
+            : []) satisfies BreadcrumbsInfo['trail']),
           // Catalogue item landing page
           ...((catalogueItem && lastSegmentOfCataloguePath === catalogueItem.id
             ? [
@@ -162,6 +173,68 @@ function CatalogueLayout() {
                 [
                   `${catalogueItem.catalogue_category_id}/items/${catalogueItem.id}/items/${item.id}`,
                   item?.serial_number ?? 'No serial number',
+                ],
+              ]
+            : []) satisfies BreadcrumbsInfo['trail']),
+          // Catalogue item history page
+          ...((catalogueItem &&
+          !item &&
+          lastSegmentOfCataloguePath === 'history'
+            ? [
+                ...catalogueItemBreadcrumbTrail,
+                [
+                  `${catalogueItem.catalogue_category_id}/items/${catalogueItem.id}`,
+                  catalogueItem.name,
+                ],
+                [
+                  `${catalogueItem.catalogue_category_id}/items/${catalogueItem.id}/history`,
+                  'History',
+                ],
+              ]
+            : []) satisfies BreadcrumbsInfo['trail']),
+          // Item history page
+          ...((catalogueItem && item && lastSegmentOfCataloguePath === 'history'
+            ? [
+                ...catalogueItemBreadcrumbTrail,
+                [
+                  `${catalogueItem.catalogue_category_id}/items/${catalogueItem.id}`,
+                  `${catalogueItem.name}`,
+                ],
+                [
+                  `${catalogueItem.catalogue_category_id}/items/${catalogueItem.id}/items`,
+                  'Items',
+                ],
+                [
+                  `${catalogueItem.catalogue_category_id}/items/${catalogueItem.id}/items/${item.id}`,
+                  item?.serial_number ?? 'No serial number',
+                ],
+                [
+                  `${catalogueItem.catalogue_category_id}/items/${catalogueItem.id}/items/${item.id}/history`,
+                  'History',
+                ],
+              ]
+            : []) satisfies BreadcrumbsInfo['trail']),
+          // Item systems history page
+          ...((catalogueItem &&
+          item &&
+          lastSegmentOfCataloguePath === 'systems-history'
+            ? [
+                ...catalogueItemBreadcrumbTrail,
+                [
+                  `${catalogueItem.catalogue_category_id}/items/${catalogueItem.id}`,
+                  `${catalogueItem.name}`,
+                ],
+                [
+                  `${catalogueItem.catalogue_category_id}/items/${catalogueItem.id}/items`,
+                  'Items',
+                ],
+                [
+                  `${catalogueItem.catalogue_category_id}/items/${catalogueItem.id}/items/${item.id}`,
+                  item?.serial_number ?? 'No serial number',
+                ],
+                [
+                  `${catalogueItem.catalogue_category_id}/items/${catalogueItem.id}/items/${item.id}`,
+                  'Systems history',
                 ],
               ]
             : []) satisfies BreadcrumbsInfo['trail']),

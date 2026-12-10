@@ -165,6 +165,31 @@ describe('Items Landing Page', () => {
     });
   });
 
+  it('navigates to items history table', async () => {
+    const { router } = createView('/catalogue/4/items/1/items/KvT2Ox7n');
+
+    const serialNumber = '5YUQDDjKpz2z';
+    await waitFor(() => {
+      expect(screen.getAllByText(serialNumber)).toHaveLength(2);
+    });
+
+    await user.click(
+      screen.getByRole('button', { name: 'items landing page actions menu' })
+    );
+
+    const historyButton = screen.getByText('View History');
+    await user.click(historyButton);
+
+    await waitFor(
+      () => {
+        expect(router.state.location.pathname).toBe(
+          `/catalogue/4/items/1/items/KvT2Ox7n/history`
+        );
+      },
+      { timeout: 10000 }
+    );
+  });
+
   it('navigates to manufacturer landing page', async () => {
     createView('/catalogue/4/items/1/items/KvT2Ox7n');
     await waitFor(() => {
@@ -175,5 +200,23 @@ describe('Items Landing Page', () => {
 
     const url = await screen.findByText('Manufacturer A');
     expect(url).toHaveAttribute('href', '/manufacturers/1');
+  });
+
+  it('navigates to item systems history page', async () => {
+    createView('/catalogue/4/items/1/items/KvT2Ox7n');
+    await waitFor(() => {
+      expect(
+        screen.getByText('High-resolution cameras for beam characterization. 1')
+      ).toBeInTheDocument();
+    });
+
+    const systemsHistoryButton = screen.getByRole('link', {
+      name: "5YUQDDjKpz2z's systems history",
+    });
+
+    expect(systemsHistoryButton).toHaveAttribute(
+      'href',
+      '/catalogue/4/items/1/items/KvT2Ox7n/systems-history'
+    );
   });
 });

@@ -314,6 +314,7 @@ export const useMoveToCatalogueCategory = (): UseMutationResult<
         async (category: CatalogueCategory) => {
           return patchCatalogueCategory(category.id, {
             parent_id: moveToCatalogueCategory.targetCategory?.id || null,
+            modified_comment: moveToCatalogueCategory.modifiedComment,
           })
             .then((result) => {
               transferStates.push({
@@ -403,6 +404,9 @@ export const useCopyToCatalogueCategory = (): UseMutationResult<
             category.code,
             copyToCatalogueCategory.existingCategoryCodes
           );
+
+          categoryPost.modified_comment =
+            copyToCatalogueCategory.modifiedComment;
 
           return postCatalogueCategory(categoryPost)
             .then((result) => {

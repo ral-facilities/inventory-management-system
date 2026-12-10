@@ -36,6 +36,7 @@ import { useGetSystemTypes } from '../api/systemTypes';
 import z from 'zod';
 import { RequestType, SystemsPostSchema, SystemsSchema } from '../form.schemas';
 import handleIMS_APIError from '../handleIMS_APIError';
+import HistoryCommentDialog from '../history/historyCommentDialog.component';
 import { createFormControlWithRootErrorClearing } from '../utils';
 
 export interface SystemDialogProps {
@@ -67,6 +68,9 @@ const SystemDialog = (props: SystemDialogProps) => {
     return null;
   }, [parentSystem, isLoadingParentSystem]);
 
+  const [historyCommentDialog, setHistoryCommentDialog] =
+    React.useState<boolean>(false);
+
   const { data: systemsTypes } = useGetSystemTypes();
   const isNotCreating = (requestType !== 'post' || duplicate) && selectedSystem;
 
@@ -80,6 +84,7 @@ const SystemDialog = (props: SystemDialogProps) => {
             owner: selectedSystem.owner ?? '',
             importance: selectedSystem.importance,
             type_id: selectedSystem.type_id,
+            modified_comment: null,
           }
         : {
             name: '',
@@ -88,6 +93,7 @@ const SystemDialog = (props: SystemDialogProps) => {
             owner: '',
             importance: SystemImportanceType.MEDIUM,
             type_id: parentSystemTypeId ?? '',
+            modified_comment: null,
           },
     [isNotCreating, parentSystemTypeId, selectedSystem]
   );
@@ -192,6 +198,7 @@ const SystemDialog = (props: SystemDialogProps) => {
           if (isImportanceUpdated)
             editSystemData.importance = systemData.importance;
           if (isTypeUpdated) editSystemData.type_id = systemData.type_id;
+          editSystemData.modified_comment = systemData.modified_comment;
 
           patchSystem({
             id: selectedSystem.id,
@@ -251,7 +258,11 @@ const SystemDialog = (props: SystemDialogProps) => {
     [selectedSystem, setError, patchSystem, handleClose]
   );
 
-  const onSubmit = (data: SystemPost) => {
+  const onSubmit = (data: SystemPost, allowSubmit: boolean) => {
+    if (!allowSubmit) {
+      setHistoryCommentDialog(true);
+      return;
+    }
     if (requestType === 'patch') {
       handleEditSystem(data);
     } else {
@@ -407,7 +418,7 @@ const SystemDialog = (props: SystemDialogProps) => {
           <Button
             variant="outlined"
             sx={{ width: '50%', mx: 1 }}
-            onClick={handleSubmit(onSubmit)}
+            onClick={handleSubmit((data) => onSubmit(data, false))}
             disabled={
               isAddPending ||
               isEditPending ||
@@ -419,7 +430,7 @@ const SystemDialog = (props: SystemDialogProps) => {
               ) : null
             }
           >
-            Save
+            Continue
           </Button>
         </Box>
         {errors.root?.formError && (
@@ -428,6 +439,19 @@ const SystemDialog = (props: SystemDialogProps) => {
           </FormHelperText>
         )}
       </DialogActions>
+      <HistoryCommentDialog
+        open={historyCommentDialog}
+        onSubmit={(event) => {
+          setHistoryCommentDialog(false);
+          handleSubmit((data) => onSubmit(data, true))(event);
+        }}
+        onChange={register('modified_comment')}
+        onCancel={() => {
+          setHistoryCommentDialog(false);
+        }}
+        action={requestType === 'post' || duplicate ? 'adding' : 'editing'}
+        entityTypeName={'System'}
+      />
     </Dialog>
   );
 };

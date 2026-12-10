@@ -75,6 +75,8 @@ import SystemsLayout, {
   systemsLayoutLoader,
 } from './systems/systemsLayout.component';
 import ViewTabs from './view/viewTabs.component';
+import HistoryTable from './history/historyTable.component';
+import ItemSystemHistory from './history/itemSystemHistoryTable.component';
 
 export const queryClient = new QueryClient({
   queryCache: new QueryCache({
@@ -150,6 +152,11 @@ const routeObject: RouteObject[] = [
                     loader: catalogueLayoutLoader(queryClient),
                   },
                   {
+                    path: paths.catalogueCategoryHistory,
+                    Component: HistoryTable,
+                    loader: catalogueLayoutLoader(queryClient),
+                  },
+                  {
                     path: paths.catalogueItems,
                     Component: Outlet,
                     children: [
@@ -165,6 +172,11 @@ const routeObject: RouteObject[] = [
                           {
                             index: true,
                             Component: CatalogueItemsLandingPage,
+                            loader: catalogueLayoutLoader(queryClient),
+                          },
+                          {
+                            path: paths.catalogueItemHistory,
+                            Component: HistoryTable,
                             loader: catalogueLayoutLoader(queryClient),
                           },
                           {
@@ -184,6 +196,23 @@ const routeObject: RouteObject[] = [
                                     index: true,
                                     Component: ItemsLandingPage,
                                     loader: catalogueLayoutLoader(queryClient),
+                                  },
+                                  {
+                                    path: paths.itemHistory,
+                                    Component: HistoryTable,
+                                    loader: catalogueLayoutLoader(queryClient),
+                                  },
+                                  {
+                                    path: paths.itemSystemsHistory,
+                                    Component: Outlet,
+                                    children: [
+                                      {
+                                        index: true,
+                                        Component: ItemSystemHistory,
+                                        loader:
+                                          catalogueLayoutLoader(queryClient),
+                                      },
+                                    ],
                                   },
                                 ],
                               },
@@ -209,8 +238,36 @@ const routeObject: RouteObject[] = [
               { index: true, Component: Systems },
               {
                 path: paths.system,
-                Component: Systems,
-                loader: systemsLayoutLoader(queryClient),
+                Component: Outlet,
+                children: [
+                  {
+                    index: true,
+                    Component: Systems,
+                    loader: systemsLayoutLoader(queryClient),
+                  },
+                  {
+                    path: paths.systemItemsHistory,
+                    Component: Outlet,
+                    children: [
+                      {
+                        index: true,
+                        Component: ItemSystemHistory,
+                        loader: systemsLayoutLoader(queryClient),
+                      },
+                    ],
+                  },
+                  {
+                    path: paths.systemHistory,
+                    Component: Outlet,
+                    children: [
+                      {
+                        index: true,
+                        Component: HistoryTable,
+                        loader: systemsLayoutLoader(queryClient),
+                      },
+                    ],
+                  },
+                ],
               },
               {
                 path: '*',
@@ -227,6 +284,11 @@ const routeObject: RouteObject[] = [
               {
                 path: paths.manufacturer,
                 Component: ManufacturerLandingPage,
+                loader: manufacturerLayoutLoader(queryClient),
+              },
+              {
+                path: paths.manufacturerHistory,
+                Component: HistoryTable,
                 loader: manufacturerLayoutLoader(queryClient),
               },
               {

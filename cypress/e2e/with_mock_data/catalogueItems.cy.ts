@@ -616,6 +616,20 @@ describe('Catalogue Items', () => {
     cy.findByRole('button', { name: 'Cancel' }).click();
   });
 
+  it('navigates to the landing page, and then navigates to history page', () => {
+    cy.findByText('Cameras 1').click();
+    cy.findByText(
+      'High-resolution cameras for beam characterization. 1'
+    ).should('exist');
+    cy.findByRole('button', {
+      name: 'catalogue items landing page actions menu',
+    }).click();
+    cy.findByText('View History').click();
+
+    cy.url().should('include', '/catalogue/4/items/1/history');
+    cy.findByLabelText('Marked as obsolete').should('be.visible');
+  });
+
   it('navigates to manufacturer landing page', () => {
     cy.visit('/catalogue/5');
 
@@ -1240,6 +1254,8 @@ describe('Catalogue Items', () => {
           number_of_spares_required: null,
           criticality: null,
           is_flagged: false,
+          modified_by: 'Marcus Vance',
+          modified_comment: 'manufacturer details updated',
         })
       );
       expect(JSON.stringify(await patchRequests[1].json())).equal(
@@ -1269,6 +1285,8 @@ describe('Catalogue Items', () => {
           number_of_spares_required: null,
           criticality: null,
           is_flagged: false,
+          modified_by: 'David Kim',
+          modified_comment: 'item properties updated',
         })
       );
     });

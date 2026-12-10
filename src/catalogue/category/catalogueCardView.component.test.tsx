@@ -38,6 +38,8 @@ describe('CardView', () => {
         is_leaf: true,
         created_time: '2024-01-01T12:00:00.000+00:00',
         modified_time: '2024-01-02T13:10:10.000+00:00',
+        modified_comment: null,
+        modified_by: 'Unknown',
         is_flagged: false,
         properties: [],
       });
@@ -142,6 +144,31 @@ describe('CardView', () => {
     });
   });
 
+  it('navigates to catalogue category history table', async () => {
+    const { router } = createView('/catalogue');
+
+    await waitFor(() => {
+      expect(screen.getByText('Beam Characterization')).toBeInTheDocument();
+    });
+
+    const actionsButtons = screen.getAllByRole('button', {
+      name: 'Card Actions',
+    });
+    await user.click(actionsButtons[0]);
+
+    const historyButton = screen.getByRole('menuitem', {
+      name: 'view Beam Characterization catalogue category history button',
+    });
+    await user.click(historyButton);
+
+    await waitFor(
+      () => {
+        expect(router.state.location.pathname).toBe(`/catalogue/1/history`);
+      },
+      { timeout: 10000 }
+    );
+  });
+
   it('opens the delete catalogue category dialog', async () => {
     createView('/catalogue');
 
@@ -191,12 +218,15 @@ describe('CardView', () => {
       expect(screen.getByRole('dialog')).toBeInTheDocument();
     });
 
-    const saveButton = screen.getByRole('button', { name: 'Save' });
-
     await user.type(screen.getByLabelText('Name *'), '1');
-    await user.click(saveButton);
 
-    const closeButton = screen.getByRole('button', { name: 'Close' });
+    const continueButton = screen.getByRole('button', { name: 'Continue' });
+    await user.click(continueButton);
+
+    await user.type(screen.getByLabelText('Comment *'), 'A test comment');
+    await user.click(screen.getByRole('button', { name: 'Submit' }));
+
+    const closeButton = await screen.findByRole('button', { name: 'Close' });
     await user.click(closeButton);
     await waitFor(() => {
       expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
@@ -224,10 +254,13 @@ describe('CardView', () => {
       expect(screen.getByRole('dialog')).toBeInTheDocument();
     });
 
-    const saveButton = screen.getByRole('button', { name: 'Save' });
+    const continueButton = screen.getByRole('button', { name: 'Continue' });
 
     await user.type(screen.getByLabelText('Name *'), '1');
-    await user.click(saveButton);
+    await user.click(continueButton);
+
+    await user.type(screen.getByLabelText('Comment *'), 'A test comment');
+    await user.click(screen.getByRole('button', { name: 'Submit' }));
     await waitFor(() => {
       expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     });
@@ -289,7 +322,7 @@ describe('CardView', () => {
     await waitFor(() => {
       expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     });
-  });
+  }, 10000);
 
   it('selects and deselects catalogue categories', async () => {
     createView('/catalogue/1', 'catalogueCategories');
@@ -448,7 +481,7 @@ describe('CardView', () => {
       });
       expect(screen.queryByText('Test 31')).not.toBeInTheDocument();
       expect(router.state.location.search).toBe('');
-    });
+    }, 10000);
 
     it('changes max results correctly', async () => {
       const { router } = createView();
@@ -515,9 +548,9 @@ describe('CardView', () => {
 
       const dropdownButtons = await screen.findAllByTestId('FilterListIcon');
 
-      expect(dropdownButtons[1]).toBeInTheDocument();
+      expect(dropdownButtons[2]).toBeInTheDocument();
 
-      await user.click(dropdownButtons[1]);
+      await user.click(dropdownButtons[2]);
 
       const includeAnyText = await screen.findByRole('menuitem', {
         name: 'Includes any',

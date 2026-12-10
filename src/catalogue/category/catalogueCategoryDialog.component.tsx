@@ -42,6 +42,7 @@ import {
 import { CatalogueCategorySchema, RequestType } from '../../form.schemas';
 import handleIMS_APIError from '../../handleIMS_APIError';
 import handleTransferState from '../../handleTransferState';
+import HistoryCommentDialog from '../../history/historyCommentDialog.component';
 import { createFormControlWithRootErrorClearing } from '../../utils';
 import CatalogueItemsPropertiesTable from './property/catalogueItemPropertiesTable.component';
 
@@ -61,6 +62,7 @@ function transformToCatalogueCategoryPost(
       output.properties.length !== 0 && {
         properties: output.properties.map(transformProperty),
       }),
+    modified_comment: output.modified_comment ?? null,
   };
 }
 
@@ -107,6 +109,7 @@ export function transformToAddCatalogueCategoryWithPlacementIds(
     name: input.name,
     is_leaf: input.is_leaf ? 'true' : 'false',
     properties: input.properties.map(transformPostPropertyToAddProperty),
+    modified_comment: null,
   };
 }
 
@@ -139,6 +142,7 @@ function transformPostPropertyToAddProperty(
             },
           }
         : undefined,
+    modified_comment: null,
   };
 
   return modifiedCatalogueItemProperty;
@@ -207,6 +211,7 @@ const CatalogueCategoryDialog = (props: CatalogueCategoryDialogProps) => {
         name: '',
         is_leaf: 'false',
         properties: undefined,
+        modified_comment: null,
       };
       if (
         !selectedCatalogueCategory &&
@@ -225,6 +230,9 @@ const CatalogueCategoryDialog = (props: CatalogueCategoryDialogProps) => {
       // Add a fallback in case selectedCatalogueCategory is undefined
       return emptyCatalogueCategory;
     }, [requestType, duplicate, selectedCatalogueCategory]);
+
+  const [historyCommentDialog, setHistoryCommentDialog] =
+    React.useState<boolean>(false);
 
   const formMethods = useForm<
     z.input<typeof CatalogueCategorySchema>,
@@ -299,7 +307,10 @@ const CatalogueCategoryDialog = (props: CatalogueCategoryDialogProps) => {
           // Only call editCatalogueCategory if id is present and at least one of the properties has been updated
           patchCatalogueCategory({
             id: selectedCatalogueCategory.id,
-            catalogueCategory: { name: data.name },
+            catalogueCategory: {
+              name: data.name,
+              modified_comment: data.modified_comment,
+            },
           })
             .then(() => {
               handleTransferState([
@@ -333,8 +344,14 @@ const CatalogueCategoryDialog = (props: CatalogueCategoryDialogProps) => {
   );
 
   const onSubmit = React.useCallback(
-    (data: z.output<typeof CatalogueCategorySchema>) => {
+    (data: z.output<typeof CatalogueCategorySchema>, allowSubmit: boolean) => {
+      if (!allowSubmit) {
+        setHistoryCommentDialog(true);
+        return;
+      }
+
       const transformedData = transformToCatalogueCategoryPost(data);
+
       if (requestType === 'patch') {
         handleEditCatalogueCategory(transformedData);
       } else {
@@ -375,7 +392,7 @@ const CatalogueCategoryDialog = (props: CatalogueCategoryDialogProps) => {
             container
             sx={{ marginTop: '8px !important', alignItems: 'center' }}
           >
-            <Grid size={requestType === 'patch' ? 11 : 12}>
+            <Grid size={requestType === 'patch' ? 10 : 12}>
               <TextField
                 id="catalogue-category-name-input"
                 label="Name"
@@ -393,15 +410,15 @@ const CatalogueCategoryDialog = (props: CatalogueCategoryDialogProps) => {
                   alignItems: 'center',
                   marginTop: '8px',
                   justifyContent: 'center',
-                  paddingLeft: 1,
+                  paddingLeft: 2,
                 }}
-                size={1}
+                size={2}
               >
                 <Button
                   size="large"
                   variant="outlined"
-                  sx={{ width: '50%', mx: 1 }}
-                  onClick={handleSubmit(onSubmit)}
+                  sx={{ width: '75%', mx: 1 }}
+                  onClick={handleSubmit((data) => onSubmit(data, false))}
                   disabled={
                     isEditPending ||
                     isAddPending ||
@@ -413,7 +430,7 @@ const CatalogueCategoryDialog = (props: CatalogueCategoryDialogProps) => {
                     ) : null
                   }
                 >
-                  Save
+                  Continue
                 </Button>
               </Grid>
             )}
@@ -510,7 +527,7 @@ const CatalogueCategoryDialog = (props: CatalogueCategoryDialogProps) => {
             <Button
               variant="outlined"
               sx={{ width: '50%', mx: 1 }}
-              onClick={handleSubmit(onSubmit)}
+              onClick={handleSubmit((data) => onSubmit(data, false))}
               disabled={
                 isEditPending ||
                 isAddPending ||
@@ -522,11 +539,24 @@ const CatalogueCategoryDialog = (props: CatalogueCategoryDialogProps) => {
                 ) : null
               }
             >
-              Save
+              Continue
             </Button>
           )}
         </Box>
       </DialogActions>
+      <HistoryCommentDialog
+        open={historyCommentDialog}
+        onSubmit={(event) => {
+          setHistoryCommentDialog(false);
+          handleSubmit((data) => onSubmit(data, true))(event);
+        }}
+        onChange={register('modified_comment')}
+        onCancel={() => {
+          setHistoryCommentDialog(false);
+        }}
+        action={requestType === 'post' ? 'adding' : 'editing'}
+        entityTypeName={'Catalogue Category'}
+      />
     </Dialog>
   );
 };
