@@ -708,6 +708,7 @@ describe('catalogue categories api functions', () => {
       mockDataPropertyPatch = {
         name: 'test',
         allowed_values: { type: 'list', values: ['x', 'y', 'z', 'a'] },
+        modified_comment: 'A test comment',
       };
     });
     it('sends a patch request to edit a property and returns successful response', async () => {
@@ -731,6 +732,7 @@ describe('catalogue categories api functions', () => {
         },
         id: '19',
         mandatory: false,
+        modified_comment: 'A test comment',
         name: 'test',
         type: 'string',
         unit: null,
@@ -799,6 +801,7 @@ describe('catalogue categories api functions', () => {
         unit_id: '1',
         default_value: 2,
         mandatory: false,
+        modified_comment: 'A test comment',
       };
     });
     it('posts a request to add property and returns successful response', async () => {
@@ -816,6 +819,7 @@ describe('catalogue categories api functions', () => {
       expect(result.current.data).toEqual({
         id: '1',
         mandatory: false,
+        modified_comment: 'A test comment',
         name: 'test',
         type: 'number',
         unit: 'megapixels',

@@ -376,6 +376,7 @@ export function CatalogueItemsPropertiesTable(props: PropertiesTableProps) {
                 type: CatalogueCategoryPropertyType.Text,
                 mandatory: 'false',
                 allowed_values: null,
+                modified_comment: null,
               });
             }
           }}

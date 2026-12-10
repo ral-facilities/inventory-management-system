@@ -187,7 +187,10 @@ describe('PropertyDialog', () => {
           name: 'Confirm understanding and proceed checkbox',
         })
       );
-      await user.click(screen.getByRole('button', { name: 'Save' }));
+      await user.click(screen.getByRole('button', { name: 'Continue' }));
+
+      await user.type(screen.getByLabelText('Comment *'), 'A test comment');
+      await user.click(screen.getByRole('button', { name: 'Submit' }));
 
       expect(axiosPostSpy).toHaveBeenCalledWith(
         '/v1/catalogue-categories/12/properties',
@@ -201,6 +204,7 @@ describe('PropertyDialog', () => {
           name: 'test',
           type: 'string',
           unit_id: '5',
+          modified_comment: 'A test comment',
         }
       );
     }, 10000);
@@ -225,7 +229,10 @@ describe('PropertyDialog', () => {
           name: 'Confirm understanding and proceed checkbox',
         })
       );
-      await user.click(screen.getByRole('button', { name: 'Save' }));
+      await user.click(screen.getByRole('button', { name: 'Continue' }));
+
+      await user.type(screen.getByLabelText('Comment *'), 'A test comment');
+      await user.click(screen.getByRole('button', { name: 'Submit' }));
 
       expect(axiosPostSpy).toHaveBeenCalledWith(
         '/v1/catalogue-categories/12/properties',
@@ -238,6 +245,7 @@ describe('PropertyDialog', () => {
           name: 'test',
           type: 'number',
           unit_id: '5',
+          modified_comment: 'A test comment',
         }
       );
     });
@@ -257,7 +265,10 @@ describe('PropertyDialog', () => {
           name: 'Confirm understanding and proceed checkbox',
         })
       );
-      await user.click(screen.getByRole('button', { name: 'Save' }));
+      await user.click(screen.getByRole('button', { name: 'Continue' }));
+
+      await user.type(screen.getByLabelText('Comment *'), 'A test comment');
+      await user.click(screen.getByRole('button', { name: 'Submit' }));
 
       expect(axiosPostSpy).toHaveBeenCalledWith(
         '/v1/catalogue-categories/12/properties',
@@ -267,6 +278,7 @@ describe('PropertyDialog', () => {
           name: 'test',
           type: 'number',
           unit_id: '5',
+          modified_comment: 'A test comment',
         }
       );
     });
@@ -286,7 +298,10 @@ describe('PropertyDialog', () => {
           name: 'Confirm understanding and proceed checkbox',
         })
       );
-      await user.click(screen.getByRole('button', { name: 'Save' }));
+      await user.click(screen.getByRole('button', { name: 'Continue' }));
+
+      await user.type(screen.getByLabelText('Comment *'), 'A test comment');
+      await user.click(screen.getByRole('button', { name: 'Submit' }));
 
       expect(axiosPostSpy).toHaveBeenCalledWith(
         '/v1/catalogue-categories/12/properties',
@@ -296,6 +311,7 @@ describe('PropertyDialog', () => {
           name: 'test',
           type: 'string',
           unit_id: '5',
+          modified_comment: 'A test comment',
         }
       );
     });
@@ -314,7 +330,10 @@ describe('PropertyDialog', () => {
           name: 'Confirm understanding and proceed checkbox',
         })
       );
-      await user.click(screen.getByRole('button', { name: 'Save' }));
+      await user.click(screen.getByRole('button', { name: 'Continue' }));
+
+      await user.type(screen.getByLabelText('Comment *'), 'A test comment');
+      await user.click(screen.getByRole('button', { name: 'Submit' }));
 
       expect(axiosPostSpy).toHaveBeenCalledWith(
         '/v1/catalogue-categories/12/properties',
@@ -323,6 +342,7 @@ describe('PropertyDialog', () => {
           name: 'test',
           type: 'string',
           unit_id: '5',
+          modified_comment: 'A test comment',
         }
       );
     });
@@ -341,7 +361,10 @@ describe('PropertyDialog', () => {
           name: 'Confirm understanding and proceed checkbox',
         })
       );
-      await user.click(screen.getByRole('button', { name: 'Save' }));
+      await user.click(screen.getByRole('button', { name: 'Continue' }));
+
+      await user.type(screen.getByLabelText('Comment *'), 'A test comment');
+      await user.click(screen.getByRole('button', { name: 'Submit' }));
 
       expect(axiosPostSpy).toHaveBeenCalledWith(
         '/v1/catalogue-categories/12/properties',
@@ -350,6 +373,7 @@ describe('PropertyDialog', () => {
           mandatory: true,
           name: 'test',
           type: 'boolean',
+          modified_comment: 'A test comment',
         }
       );
     });
@@ -369,7 +393,7 @@ describe('PropertyDialog', () => {
           name: 'Confirm understanding and proceed checkbox',
         })
       );
-      await user.click(screen.getByRole('button', { name: 'Save' }));
+      await user.click(screen.getByRole('button', { name: 'Continue' }));
 
       const nameHelperText = screen.getByText('Please enter a property name.');
       const defaultValueHelperText = screen.getByText(
@@ -422,7 +446,7 @@ describe('PropertyDialog', () => {
           name: 'Confirm understanding and proceed checkbox',
         })
       );
-      await user.click(screen.getByRole('button', { name: 'Save' }));
+      await user.click(screen.getByRole('button', { name: 'Continue' }));
 
       const invalidNumberHelperText = screen.getAllByText(
         'Please enter a valid number.'
@@ -458,7 +482,10 @@ describe('PropertyDialog', () => {
           name: 'Confirm understanding and proceed checkbox',
         })
       );
-      await user.click(screen.getByRole('button', { name: 'Save' }));
+      await user.click(screen.getByRole('button', { name: 'Continue' }));
+
+      await user.type(screen.getByLabelText('Comment *'), 'A test comment');
+      await user.click(screen.getByRole('button', { name: 'Submit' }));
 
       const duplicateName = screen.getByText(
         'Duplicate property name. Please change the name.'
@@ -495,7 +522,7 @@ describe('PropertyDialog', () => {
           name: 'Confirm understanding and proceed checkbox',
         })
       );
-      await user.click(screen.getByRole('button', { name: 'Save' }));
+      await user.click(screen.getByRole('button', { name: 'Continue' }));
 
       const allowedValuesError = screen.getByText(
         'Please create a valid list item.'
@@ -535,7 +562,7 @@ describe('PropertyDialog', () => {
           name: 'Confirm understanding and proceed checkbox',
         })
       );
-      await user.click(screen.getByRole('button', { name: 'Save' }));
+      await user.click(screen.getByRole('button', { name: 'Continue' }));
 
       const allowedValuesError = screen.getByText(
         'Please create a valid list item.'
@@ -576,7 +603,7 @@ describe('PropertyDialog', () => {
           name: 'Confirm understanding and proceed checkbox',
         })
       );
-      await user.click(screen.getByRole('button', { name: 'Save' }));
+      await user.click(screen.getByRole('button', { name: 'Continue' }));
 
       const duplicateError = screen.getAllByText('Duplicate value.');
       expect(duplicateError.length).toEqual(2);
@@ -603,7 +630,7 @@ describe('PropertyDialog', () => {
           name: 'Confirm understanding and proceed checkbox',
         })
       );
-      await user.click(screen.getByRole('button', { name: 'Save' }));
+      await user.click(screen.getByRole('button', { name: 'Continue' }));
 
       const invalidTypeError = screen.getAllByText(
         'Please enter a valid number.'
@@ -634,7 +661,7 @@ describe('PropertyDialog', () => {
           name: 'Confirm understanding and proceed checkbox',
         })
       );
-      await user.click(screen.getByRole('button', { name: 'Save' }));
+      await user.click(screen.getByRole('button', { name: 'Continue' }));
 
       const invalidTypeError = screen.getAllByText(
         'Please enter a valid number.'
@@ -664,7 +691,7 @@ describe('PropertyDialog', () => {
           name: 'Confirm understanding and proceed checkbox',
         })
       );
-      await user.click(screen.getByRole('button', { name: 'Save' }));
+      await user.click(screen.getByRole('button', { name: 'Continue' }));
 
       const defaultValueHelperText = screen.getByText(
         'Please select either True or False.'
@@ -696,7 +723,7 @@ describe('PropertyDialog', () => {
           name: 'Confirm understanding and proceed checkbox',
         })
       );
-      await user.click(screen.getByRole('button', { name: 'Save' }));
+      await user.click(screen.getByRole('button', { name: 'Continue' }));
 
       const defaultValueHelperText = screen.getByText(
         'Please enter a valid value as this field is mandatory.'
@@ -792,12 +819,16 @@ describe('PropertyDialog', () => {
           name: 'Confirm understanding and proceed checkbox',
         })
       );
-      await user.click(screen.getByRole('button', { name: 'Save' }));
+      await user.click(screen.getByRole('button', { name: 'Continue' }));
+
+      await user.type(screen.getByLabelText('Comment *'), 'A test comment');
+      await user.click(screen.getByRole('button', { name: 'Submit' }));
 
       expect(axiosPatchSpy).toHaveBeenCalledWith(
         '/v1/catalogue-categories/12/properties/17',
         {
           unit_id: '5',
+          modified_comment: 'A test comment',
         }
       );
     });
@@ -814,7 +845,10 @@ describe('PropertyDialog', () => {
           name: 'Confirm understanding and proceed checkbox',
         })
       );
-      await user.click(screen.getByRole('button', { name: 'Save' }));
+      await user.click(screen.getByRole('button', { name: 'Continue' }));
+
+      await user.type(screen.getByLabelText('Comment *'), 'A test comment');
+      await user.click(screen.getByRole('button', { name: 'Submit' }));
 
       expect(axiosPatchSpy).toHaveBeenCalledWith(
         '/v1/catalogue-categories/12/properties/19',
@@ -823,6 +857,7 @@ describe('PropertyDialog', () => {
             type: 'list',
             values: ['y', 'x', 'z', 'a'],
           },
+          modified_comment: 'A test comment',
         }
       );
     });
@@ -838,7 +873,10 @@ describe('PropertyDialog', () => {
           name: 'Confirm understanding and proceed checkbox',
         })
       );
-      await user.click(screen.getByRole('button', { name: 'Save' }));
+      await user.click(screen.getByRole('button', { name: 'Continue' }));
+
+      await user.type(screen.getByLabelText('Comment *'), 'A test comment');
+      await user.click(screen.getByRole('button', { name: 'Submit' }));
 
       expect(axiosPatchSpy).toHaveBeenCalledWith(
         '/v1/catalogue-categories/12/properties/17',
@@ -847,6 +885,7 @@ describe('PropertyDialog', () => {
             type: 'list',
             values: [300, 400, 500, 600],
           },
+          modified_comment: 'A test comment',
         }
       );
     });
@@ -864,7 +903,10 @@ describe('PropertyDialog', () => {
           name: 'Confirm understanding and proceed checkbox',
         })
       );
-      await user.click(screen.getByRole('button', { name: 'Save' }));
+      await user.click(screen.getByRole('button', { name: 'Continue' }));
+
+      await user.type(screen.getByLabelText('Comment *'), 'A test comment');
+      await user.click(screen.getByRole('button', { name: 'Submit' }));
 
       expect(axiosPatchSpy).toHaveBeenCalledWith(
         '/v1/catalogue-categories/12/properties/19',
@@ -874,6 +916,7 @@ describe('PropertyDialog', () => {
             type: 'list',
             values: ['y', 'x', 'z', 'a'],
           },
+          modified_comment: 'A test comment',
         }
       );
     });
@@ -890,7 +933,10 @@ describe('PropertyDialog', () => {
           name: 'Confirm understanding and proceed checkbox',
         })
       );
-      await user.click(screen.getByRole('button', { name: 'Save' }));
+      await user.click(screen.getByRole('button', { name: 'Continue' }));
+
+      await user.type(screen.getByLabelText('Comment *'), 'A test comment');
+      await user.click(screen.getByRole('button', { name: 'Submit' }));
 
       expect(axiosPatchSpy).toHaveBeenCalledWith(
         '/v1/catalogue-categories/12/properties/17',
@@ -900,6 +946,7 @@ describe('PropertyDialog', () => {
             type: 'list',
             values: [300, 400, 500, 600],
           },
+          modified_comment: 'A test comment',
         }
       );
     });
@@ -919,7 +966,10 @@ describe('PropertyDialog', () => {
           name: 'Confirm understanding and proceed checkbox',
         })
       );
-      await user.click(screen.getByRole('button', { name: 'Save' }));
+      await user.click(screen.getByRole('button', { name: 'Continue' }));
+
+      await user.type(screen.getByLabelText('Comment *'), 'A test comment');
+      await user.click(screen.getByRole('button', { name: 'Submit' }));
 
       expect(axiosPatchSpy).toHaveBeenCalledWith(
         '/v1/catalogue-categories/12/properties/17',
@@ -930,6 +980,7 @@ describe('PropertyDialog', () => {
             values: [300, 400, 500, 600],
           },
           unit_id: '5',
+          modified_comment: 'A test comment',
         }
       );
     });
@@ -942,7 +993,10 @@ describe('PropertyDialog', () => {
           name: 'Confirm understanding and proceed checkbox',
         })
       );
-      await user.click(screen.getByRole('button', { name: 'Save' }));
+      await user.click(screen.getByRole('button', { name: 'Continue' }));
+
+      await user.type(screen.getByLabelText('Comment *'), 'A test comment');
+      await user.click(screen.getByRole('button', { name: 'Submit' }));
 
       const formError = screen.getByText(
         'There have been no changes made. Please change the name field value or press Close.'
@@ -960,12 +1014,15 @@ describe('PropertyDialog', () => {
 
       expect(formError2).not.toBeInTheDocument();
 
-      await user.click(screen.getByRole('button', { name: 'Save' }));
+      await user.click(await screen.findByRole('button', { name: 'Continue' }));
+
+      await user.click(screen.getByRole('button', { name: 'Submit' }));
 
       expect(axiosPatchSpy).toHaveBeenCalledWith(
         '/v1/catalogue-categories/12/properties/17',
         {
           name: 'test',
+          modified_comment: 'A test comment',
         }
       );
     });
@@ -980,7 +1037,10 @@ describe('PropertyDialog', () => {
           name: 'Confirm understanding and proceed checkbox',
         })
       );
-      await user.click(screen.getByRole('button', { name: 'Save' }));
+      await user.click(screen.getByRole('button', { name: 'Continue' }));
+
+      await user.type(screen.getByLabelText('Comment *'), 'A test comment');
+      await user.click(screen.getByRole('button', { name: 'Submit' }));
 
       const formError = screen.getByText(
         'There have been no changes made. Please change a field value or press Close.'
@@ -998,12 +1058,15 @@ describe('PropertyDialog', () => {
 
       expect(formError2).not.toBeInTheDocument();
 
-      await user.click(screen.getByRole('button', { name: 'Save' }));
+      await user.click(await screen.findByRole('button', { name: 'Continue' }));
+
+      await user.click(screen.getByRole('button', { name: 'Submit' }));
 
       expect(axiosPatchSpy).toHaveBeenCalledWith(
         '/v1/catalogue-categories/12/properties/17',
         {
           unit_id: '5',
+          modified_comment: 'A test comment',
         }
       );
     });
@@ -1017,7 +1080,10 @@ describe('PropertyDialog', () => {
           name: 'Confirm understanding and proceed checkbox',
         })
       );
-      await user.click(screen.getByRole('button', { name: 'Save' }));
+      await user.click(screen.getByRole('button', { name: 'Continue' }));
+
+      await user.type(screen.getByLabelText('Comment *'), 'A test comment');
+      await user.click(screen.getByRole('button', { name: 'Submit' }));
 
       const nameError = screen.getByText(
         'Duplicate property name. Please change the name.'
@@ -1048,7 +1114,7 @@ describe('PropertyDialog', () => {
           name: 'Confirm understanding and proceed checkbox',
         })
       );
-      await user.click(screen.getByRole('button', { name: 'Save' }));
+      await user.click(screen.getByRole('button', { name: 'Continue' }));
 
       expect((await screen.findAllByText('Duplicate value.')).length).toEqual(
         2
@@ -1074,7 +1140,7 @@ describe('PropertyDialog', () => {
           name: 'Confirm understanding and proceed checkbox',
         })
       );
-      await user.click(screen.getByRole('button', { name: 'Save' }));
+      await user.click(screen.getByRole('button', { name: 'Continue' }));
 
       expect((await screen.findAllByText('Duplicate value.')).length).toEqual(
         2

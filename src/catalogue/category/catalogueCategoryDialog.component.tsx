@@ -142,6 +142,7 @@ function transformPostPropertyToAddProperty(
             },
           }
         : undefined,
+    modified_comment: null,
   };
 
   return modifiedCatalogueItemProperty;
