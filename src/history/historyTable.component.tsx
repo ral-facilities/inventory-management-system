@@ -1,14 +1,18 @@
 import ClearIcon from '@mui/icons-material/Clear';
+import HistoryIcon from '@mui/icons-material/History';
 import {
   Box,
   Button,
   capitalize,
+  IconButton,
   Link,
+  Tooltip,
   TableCellBaseProps,
   TableRow,
 } from '@mui/material';
 import {
   MRT_ColumnDef,
+  MRT_TableInstance,
   MaterialReactTable,
   useMaterialReactTable,
 } from 'material-react-table';
@@ -79,7 +83,67 @@ const getOperationTypeName = (operation: string): string => {
 
 type HistoryFieldLeaf = { updated_field: string; updated_value: string };
 
-type HistoryFieldRow = HistoryEntry & HistoryFieldLeaf;
+type HistoryFieldRow = HistoryEntry &
+  HistoryFieldLeaf & {
+    previous_value?: string;
+  };
+
+const FIELD_COLUMN_ID = 'updated_field';
+const DEFAULT_GROUPING = ['id'];
+
+const showAllFieldValues = (
+  table: MRT_TableInstance<HistoryFieldRow>,
+  field: string
+) => {
+  table.setColumnFilterFns((filterFns) => ({
+    ...filterFns,
+    [FIELD_COLUMN_ID]: 'equals',
+  }));
+  table.setColumnFilters((filters) => [
+    ...filters.filter((filter) => filter.id !== FIELD_COLUMN_ID),
+    { id: FIELD_COLUMN_ID, value: field },
+  ]);
+  table.setGrouping([]);
+  table.setPageIndex(0);
+};
+
+const FieldHistoryButton = ({
+  field,
+  table,
+}: {
+  field: string;
+  table: MRT_TableInstance<HistoryFieldRow>;
+}) => (
+  <Tooltip title="View all previous values">
+    <IconButton
+      size="small"
+      aria-label={`View all previous values of ${field}`}
+      onClick={(event) => {
+        // Prevent toggling the expanded state of the row
+        event.stopPropagation();
+        showAllFieldValues(table, field);
+      }}
+    >
+      <HistoryIcon fontSize="small" />
+    </IconButton>
+  </Tooltip>
+);
+
+const PreviousValueCell = ({
+  row,
+  table,
+}: {
+  row: HistoryFieldRow;
+  table: MRT_TableInstance<HistoryFieldRow>;
+}) =>
+  row.previous_value === undefined ? null : (
+    <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
+      <Box component="span" sx={{ color: 'text.secondary' }}>
+        {row.previous_value}
+      </Box>
+      <FieldHistoryButton field={row.updated_field} table={table} />
+    </Box>
+  );
 
 // Used for parsing array elements, allows us to customise how properties are labelled
 type GetElementName = (index: number) => string | undefined;
@@ -197,22 +261,27 @@ function HistoryTable() {
       const getPropertyName: GetElementName = (index) =>
         currentProperties?.[index]?.name;
 
-      setFlattenedHistoryData(
-        historyData.flatMap((entry) =>
-          Object.entries(entry.updated_fields ?? {}).flatMap(([field, value]) =>
-            flattenUpdatedField(
-              field.split('.'),
-              value,
-              { fields: fieldsConfig },
-              undefined,
-              getPropertyName
-            ).map((leaf) => ({
-              ...entry,
-              ...leaf,
-            }))
-          )
+      const rows: HistoryFieldRow[] = historyData.flatMap((entry) =>
+        Object.entries(entry.updated_fields ?? {}).flatMap(([field, value]) =>
+          flattenUpdatedField(
+            field.split('.'),
+            value,
+            { fields: fieldsConfig },
+            undefined,
+            getPropertyName
+          ).map((leaf) => ({ ...entry, ...leaf }))
         )
       );
+
+      // This works well, it is not expected that a single entity has 100s of edits,
+      // especially given movements are filtered out above
+      const latestValues = new Map<string, string>();
+      for (let i = rows.length - 1; i >= 0; i--) {
+        rows[i].previous_value = latestValues.get(rows[i].updated_field);
+        latestValues.set(rows[i].updated_field, rows[i].updated_value);
+      }
+
+      setFlattenedHistoryData(rows);
     }
   }, [historyDataLoading, historyData, collection, currentProperties]);
 
@@ -266,7 +335,7 @@ function HistoryTable() {
         header: 'Field',
         Header: TableHeaderOverflowTip,
         accessorFn: (row) => row.updated_field,
-        id: 'updated_field',
+        id: FIELD_COLUMN_ID,
         filterVariant: COLUMN_FILTER_VARIANTS.string,
         filterFn: COLUMN_FILTER_FUNCTIONS.string,
         columnFilterModeOptions: COLUMN_FILTER_MODE_OPTIONS.string,
@@ -289,7 +358,7 @@ function HistoryTable() {
         size: 350,
       },
       {
-        header: 'Value',
+        header: 'New Value',
         Header: TableHeaderOverflowTip,
         accessorFn: (row) => row.updated_value,
         id: 'updated_value',
@@ -304,7 +373,25 @@ function HistoryTable() {
         Cell: ({ row }) => row.original.updated_value,
         size: 350,
       },
-
+      {
+        header: 'Previous Value',
+        Header: TableHeaderOverflowTip,
+        accessorFn: (row) => row.previous_value ?? '',
+        id: 'previous_value',
+        filterVariant: COLUMN_FILTER_VARIANTS.string,
+        filterFn: COLUMN_FILTER_FUNCTIONS.string,
+        columnFilterModeOptions: COLUMN_FILTER_MODE_OPTIONS.string,
+        enableGrouping: false,
+        AggregatedCell: ({ row, table }) => {
+          const subRows = row.subRows ?? [];
+          if (subRows.length !== 1) return null;
+          return <PreviousValueCell row={subRows[0].original} table={table} />;
+        },
+        Cell: ({ row, table }) => (
+          <PreviousValueCell row={row.original} table={table} />
+        ),
+        size: 350,
+      },
       {
         header: 'Modified Time',
         Header: TableHeaderOverflowTip,
@@ -368,7 +455,7 @@ function HistoryTable() {
     initialState: {
       columnFilterFns: initialColumnFilterFnState,
       pagination: { pageSize: 15, pageIndex: 0 },
-      grouping: ['id'],
+      grouping: DEFAULT_GROUPING,
     },
     storeInUrl: true,
   });
@@ -381,7 +468,6 @@ function HistoryTable() {
     enableColumnFilterModes: true,
     enableColumnResizing: true,
     enableFacetedValues: true,
-    enableRowActions: false,
     enableStickyHeader: true,
     enableRowSelection: false,
     enableDensityToggle: false,
@@ -488,6 +574,21 @@ function HistoryTable() {
         paddingLeft: '8px',
       }),
   });
+
+  // Regroup by comment once the field (or any other) filter is cleared
+  const fieldFilterValue = preservedState.columnFilters.find(
+    (filter) => filter.id === FIELD_COLUMN_ID
+  )?.value;
+  const previousFieldFilterValue = React.useRef(fieldFilterValue);
+  React.useEffect(() => {
+    if (
+      previousFieldFilterValue.current !== undefined &&
+      fieldFilterValue === undefined &&
+      preservedState.grouping.length === 0
+    )
+      table.setGrouping(DEFAULT_GROUPING);
+    previousFieldFilterValue.current = fieldFilterValue;
+  }, [fieldFilterValue, preservedState.grouping.length, table]);
 
   return (
     <>

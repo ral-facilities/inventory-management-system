@@ -3,12 +3,10 @@ import { AllowedValues, CatalogueCategoryPropertyType } from '../api/api.types';
 import { formatDateTimeStrings } from '../utils';
 import { formatUpdatedValue } from './historyTable.component';
 
-// Interface used to display history fields with appropriate formatting and user-friendly labels
 export interface HistoryFieldConfig {
   label?: string;
   hidden?: boolean;
   formatValue?: (value: unknown) => string;
-  // Config for the fields of a nested object, each shown as its own row
   fields?: Record<string, HistoryFieldConfig>;
   // Config for each element of an array field, elements are labelled by their
   // current name e.g. `Property (Resolution)`, or by their position e.g.
@@ -16,7 +14,6 @@ export interface HistoryFieldConfig {
   items?: HistoryFieldConfig;
 }
 
-// Fields not listed for a collection are not displayed
 const COMMON_HIDDEN_FIELDS: Record<string, HistoryFieldConfig> = {
   id: { hidden: true },
   code: { hidden: true },

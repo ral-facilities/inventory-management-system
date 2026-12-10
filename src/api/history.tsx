@@ -10,12 +10,12 @@ import { AxiosError } from 'axios';
 const getHistoryEntries = async (
   collection: string,
   entity_id: string
-  // The other filterable params will be added in at a later date
+  // The other filterable param will be added in at a later date
   // operation_type: string,
-  // order_descending: boolean
 ): Promise<HistoryEntry[]> => {
   const queryParams = new URLSearchParams();
   queryParams.append('entity_id', entity_id);
+  queryParams.append('order_by', 'desc');
 
   return historyApi
     .get(`/v1/history-entries/${collection}`, {

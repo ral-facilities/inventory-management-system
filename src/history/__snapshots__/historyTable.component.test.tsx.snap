@@ -80,7 +80,7 @@ exports[`History Table > renders no results correctly 1`] = `
                       aria-invalid="false"
                       autocomplete="off"
                       class="MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputSizeSmall MuiInputBase-inputAdornedStart MuiInputBase-inputAdornedEnd css-12tjcea-MuiInputBase-input-MuiOutlinedInput-input"
-                      id=":r57:"
+                      id=":r6c:"
                       placeholder="Search"
                       type="text"
                       value=""
@@ -210,7 +210,7 @@ exports[`History Table > renders no results correctly 1`] = `
     >
       <table
         class="MuiTable-root MuiTable-stickyHeader css-1gcyac0-MuiTable-root"
-        style="--header-id-size: 450; --col-id-size: 450; --header-mrt_row_expand-size: 100; --col-mrt_row_expand-size: 100; --header-updated_field-size: 350; --col-updated_field-size: 350; --header-updated_value-size: 350; --col-updated_value-size: 350; --header-entity_modified_time-size: 350; --col-entity_modified_time-size: 350; --header-entity_modified_by-size: 350; --col-entity_modified_by-size: 350; --header-operation_type-size: 250; --col-operation_type-size: 250; --header-mrt_row_spacer-size: 40; --col-mrt_row_spacer-size: 40;"
+        style="--header-id-size: 450; --col-id-size: 450; --header-mrt_row_expand-size: 100; --col-mrt_row_expand-size: 100; --header-updated_field-size: 350; --col-updated_field-size: 350; --header-updated_value-size: 350; --col-updated_value-size: 350; --header-previous_value-size: 350; --col-previous_value-size: 350; --header-entity_modified_time-size: 350; --col-entity_modified_time-size: 350; --header-entity_modified_by-size: 350; --col-entity_modified_by-size: 350; --header-operation_type-size: 250; --col-operation_type-size: 250; --header-mrt_row_spacer-size: 40; --col-mrt_row_spacer-size: 40;"
       >
         <thead
           class="MuiTableHead-root css-7psuou-MuiTableHead-root"
@@ -381,12 +381,12 @@ exports[`History Table > renders no results correctly 1`] = `
                           </span>
                         </div>
                         <input
-                          aria-describedby=":r5k:-helper-text"
+                          aria-describedby=":r6p:-helper-text"
                           aria-invalid="false"
                           aria-label="Filter by Comment"
                           autocomplete="off"
                           class="MuiInputBase-input MuiInput-input MuiInputBase-inputAdornedStart MuiInputBase-inputAdornedEnd css-110vr2a-MuiInputBase-input-MuiInput-input"
-                          id=":r5k:"
+                          id=":r6p:"
                           placeholder="Filter by Comment"
                           title="Filter by Comment"
                           type="text"
@@ -424,7 +424,7 @@ exports[`History Table > renders no results correctly 1`] = `
                       </div>
                       <p
                         class="MuiFormHelperText-root MuiFormHelperText-sizeMedium css-v98l45-MuiFormHelperText-root"
-                        id=":r5k:-helper-text"
+                        id=":r6p:-helper-text"
                       >
                         <label>
                           Filter Mode: Fuzzy
@@ -660,12 +660,12 @@ exports[`History Table > renders no results correctly 1`] = `
                           </span>
                         </div>
                         <input
-                          aria-describedby=":r61:-helper-text"
+                          aria-describedby=":r76:-helper-text"
                           aria-invalid="false"
                           aria-label="Filter by Field"
                           autocomplete="off"
                           class="MuiInputBase-input MuiInput-input MuiInputBase-inputAdornedStart MuiInputBase-inputAdornedEnd css-110vr2a-MuiInputBase-input-MuiInput-input"
-                          id=":r61:"
+                          id=":r76:"
                           placeholder="Filter by Field"
                           title="Filter by Field"
                           type="text"
@@ -703,7 +703,7 @@ exports[`History Table > renders no results correctly 1`] = `
                       </div>
                       <p
                         class="MuiFormHelperText-root MuiFormHelperText-sizeMedium css-v98l45-MuiFormHelperText-root"
-                        id=":r61:-helper-text"
+                        id=":r76:-helper-text"
                       >
                         <label>
                           Filter Mode: Fuzzy
@@ -733,21 +733,21 @@ exports[`History Table > renders no results correctly 1`] = `
                     class="Mui-TableHeadCell-Content-Wrapper MuiBox-root css-lapokc"
                   >
                     <p
-                      aria-label="Value"
+                      aria-label="New Value"
                       class="MuiTypography-root MuiTypography-body1 css-1bnbo3v-MuiTypography-root"
                       data-mui-internal-clone-element="true"
                       role="tooltip"
                     >
-                      Value
+                      New Value
                     </p>
                   </div>
                   <span
-                    aria-label="Sort by Value descending"
+                    aria-label="Sort by New Value descending"
                     class="MuiBadge-root css-63ezxx-MuiBadge-root"
                     data-mui-internal-clone-element="true"
                   >
                     <span
-                      aria-label="Sort by Value descending"
+                      aria-label="Sort by New Value descending"
                       class="MuiButtonBase-root MuiTableSortLabel-root Mui-active MuiTableSortLabel-directionAsc css-bgz9z4-MuiButtonBase-root-MuiTableSortLabel-root"
                       role="button"
                       tabindex="0"
@@ -877,14 +877,14 @@ exports[`History Table > renders no results correctly 1`] = `
                           </span>
                         </div>
                         <input
-                          aria-describedby=":r6c:-helper-text"
+                          aria-describedby=":r7h:-helper-text"
                           aria-invalid="false"
-                          aria-label="Filter by Value"
+                          aria-label="Filter by New Value"
                           autocomplete="off"
                           class="MuiInputBase-input MuiInput-input MuiInputBase-inputAdornedStart MuiInputBase-inputAdornedEnd css-110vr2a-MuiInputBase-input-MuiInput-input"
-                          id=":r6c:"
-                          placeholder="Filter by Value"
-                          title="Filter by Value"
+                          id=":r7h:"
+                          placeholder="Filter by New Value"
+                          title="Filter by New Value"
                           type="text"
                           value=""
                         />
@@ -920,7 +920,224 @@ exports[`History Table > renders no results correctly 1`] = `
                       </div>
                       <p
                         class="MuiFormHelperText-root MuiFormHelperText-sizeMedium css-v98l45-MuiFormHelperText-root"
-                        id=":r6c:-helper-text"
+                        id=":r7h:-helper-text"
+                      >
+                        <label>
+                          Filter Mode: Fuzzy
+                        </label>
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </th>
+            <th
+              aria-sort="none"
+              class="MuiTableCell-root MuiTableCell-head MuiTableCell-stickyHeader MuiTableCell-alignLeft MuiTableCell-sizeMedium css-mp6wet-MuiTableCell-root"
+              colspan="1"
+              data-can-sort="true"
+              data-index="4"
+              scope="col"
+              tabindex="0"
+            >
+              <div
+                class="Mui-TableHeadCell-Content MuiBox-root css-c8wlay"
+              >
+                <div
+                  class="Mui-TableHeadCell-Content-Labels MuiBox-root css-68rqdf"
+                >
+                  <div
+                    class="Mui-TableHeadCell-Content-Wrapper MuiBox-root css-lapokc"
+                  >
+                    <p
+                      aria-label="Previous Value"
+                      class="MuiTypography-root MuiTypography-body1 css-1bnbo3v-MuiTypography-root"
+                      data-mui-internal-clone-element="true"
+                      role="tooltip"
+                    >
+                      Previous Value
+                    </p>
+                  </div>
+                  <span
+                    aria-label="Sort by Previous Value descending"
+                    class="MuiBadge-root css-63ezxx-MuiBadge-root"
+                    data-mui-internal-clone-element="true"
+                  >
+                    <span
+                      aria-label="Sort by Previous Value descending"
+                      class="MuiButtonBase-root MuiTableSortLabel-root Mui-active MuiTableSortLabel-directionAsc css-bgz9z4-MuiButtonBase-root-MuiTableSortLabel-root"
+                      role="button"
+                      tabindex="0"
+                    >
+                      <svg
+                        aria-hidden="true"
+                        class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium MuiTableSortLabel-icon MuiTableSortLabel-iconDirectionAsc css-7ojauk-MuiSvgIcon-root-MuiTableSortLabel-icon"
+                        data-testid="SyncAltIcon"
+                        focusable="false"
+                        style="transform: rotate(-90deg) scaleX(0.9) translateX(-1px);"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          d="m18 12 4-4-4-4v3H3v2h15zM6 12l-4 4 4 4v-3h15v-2H6z"
+                        />
+                      </svg>
+                    </span>
+                    <span
+                      class="MuiBadge-badge MuiBadge-standard MuiBadge-invisible MuiBadge-anchorOriginTopRight MuiBadge-anchorOriginTopRightCircular MuiBadge-overlapCircular css-hkekw-MuiBadge-badge"
+                    >
+                      0
+                    </span>
+                  </span>
+                </div>
+                <div
+                  class="Mui-TableHeadCell-Content-Actions MuiBox-root css-epvm6"
+                >
+                  <button
+                    aria-label="Move"
+                    class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall css-498d1l-MuiButtonBase-root-MuiIconButton-root"
+                    data-mui-internal-clone-element="true"
+                    draggable="true"
+                    tabindex="0"
+                    type="button"
+                  >
+                    <svg
+                      aria-hidden="true"
+                      class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-1umw9bq-MuiSvgIcon-root"
+                      data-testid="DragHandleIcon"
+                      focusable="false"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        d="M20 9H4v2h16zM4 15h16v-2H4z"
+                      />
+                    </svg>
+                  </button>
+                  <button
+                    aria-label="Column Actions"
+                    class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall css-1a3u37w-MuiButtonBase-root-MuiIconButton-root"
+                    data-mui-internal-clone-element="true"
+                    tabindex="0"
+                    type="button"
+                  >
+                    <svg
+                      aria-hidden="true"
+                      class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-1umw9bq-MuiSvgIcon-root"
+                      data-testid="MoreVertIcon"
+                      focusable="false"
+                      style="transform: scale(0.9);"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2m0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2m0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2"
+                      />
+                    </svg>
+                  </button>
+                </div>
+                <div
+                  class="Mui-TableHeadCell-ResizeHandle-Wrapper MuiBox-root css-1ug570k"
+                >
+                  <div
+                    aria-orientation="vertical"
+                    class="MuiDivider-root MuiDivider-fullWidth MuiDivider-vertical MuiDivider-flexItem Mui-TableHeadCell-ResizeHandle-Divider css-138kmo-MuiDivider-root"
+                    role="separator"
+                  />
+                </div>
+              </div>
+              <div
+                class="MuiCollapse-root MuiCollapse-vertical MuiCollapse-entered css-qr6njo-MuiCollapse-root"
+                style="min-height: 0px;"
+              >
+                <div
+                  class="MuiCollapse-wrapper MuiCollapse-vertical css-1x6hinx-MuiCollapse-wrapper"
+                >
+                  <div
+                    class="MuiCollapse-wrapperInner MuiCollapse-vertical css-1i4ywhz-MuiCollapse-wrapperInner"
+                  >
+                    <div
+                      class="MuiFormControl-root MuiFormControl-fullWidth MuiTextField-root css-p1we6z-MuiFormControl-root-MuiTextField-root"
+                    >
+                      <div
+                        class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary MuiInputBase-fullWidth MuiInputBase-formControl MuiInputBase-adornedStart MuiInputBase-adornedEnd css-6h9cc6-MuiInputBase-root-MuiInput-root"
+                      >
+                        <div
+                          class="MuiInputAdornment-root MuiInputAdornment-positionStart MuiInputAdornment-standard MuiInputAdornment-sizeMedium css-1nowbqt-MuiInputAdornment-root"
+                        >
+                          <span
+                            aria-hidden="true"
+                            class="notranslate"
+                          >
+                            ​
+                          </span>
+                          <span
+                            aria-label="Change filter mode"
+                            class=""
+                            data-mui-internal-clone-element="true"
+                          >
+                            <button
+                              aria-label="Change filter mode"
+                              class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall css-egflwm-MuiButtonBase-root-MuiIconButton-root"
+                              tabindex="0"
+                              type="button"
+                            >
+                              <svg
+                                aria-hidden="true"
+                                class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-1umw9bq-MuiSvgIcon-root"
+                                data-testid="FilterListIcon"
+                                focusable="false"
+                                viewBox="0 0 24 24"
+                              >
+                                <path
+                                  d="M10 18h4v-2h-4zM3 6v2h18V6zm3 7h12v-2H6z"
+                                />
+                              </svg>
+                            </button>
+                          </span>
+                        </div>
+                        <input
+                          aria-describedby=":r7s:-helper-text"
+                          aria-invalid="false"
+                          aria-label="Filter by Previous Value"
+                          autocomplete="off"
+                          class="MuiInputBase-input MuiInput-input MuiInputBase-inputAdornedStart MuiInputBase-inputAdornedEnd css-110vr2a-MuiInputBase-input-MuiInput-input"
+                          id=":r7s:"
+                          placeholder="Filter by Previous Value"
+                          title="Filter by Previous Value"
+                          type="text"
+                          value=""
+                        />
+                        <div
+                          class="MuiInputAdornment-root MuiInputAdornment-positionEnd MuiInputAdornment-standard MuiInputAdornment-sizeMedium css-1exhmnf-MuiInputAdornment-root"
+                        >
+                          <span
+                            aria-label="Clear filter"
+                            class=""
+                            data-mui-internal-clone-element="true"
+                          >
+                            <button
+                              aria-label="Clear filter"
+                              class="MuiButtonBase-root Mui-disabled MuiIconButton-root Mui-disabled MuiIconButton-sizeSmall css-pqx1bi-MuiButtonBase-root-MuiIconButton-root"
+                              disabled=""
+                              tabindex="-1"
+                              type="button"
+                            >
+                              <svg
+                                aria-hidden="true"
+                                class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-1umw9bq-MuiSvgIcon-root"
+                                data-testid="CloseIcon"
+                                focusable="false"
+                                viewBox="0 0 24 24"
+                              >
+                                <path
+                                  d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"
+                                />
+                              </svg>
+                            </button>
+                          </span>
+                        </div>
+                      </div>
+                      <p
+                        class="MuiFormHelperText-root MuiFormHelperText-sizeMedium css-v98l45-MuiFormHelperText-root"
+                        id=":r7s:-helper-text"
                       >
                         <label>
                           Filter Mode: Fuzzy
@@ -936,7 +1153,7 @@ exports[`History Table > renders no results correctly 1`] = `
               class="MuiTableCell-root MuiTableCell-head MuiTableCell-stickyHeader MuiTableCell-alignLeft MuiTableCell-sizeMedium css-qc6vyw-MuiTableCell-root"
               colspan="1"
               data-can-sort="true"
-              data-index="4"
+              data-index="5"
               scope="col"
               tabindex="0"
             >
@@ -1094,12 +1311,12 @@ exports[`History Table > renders no results correctly 1`] = `
                           </span>
                         </div>
                         <input
-                          aria-describedby=":r6n:-helper-text"
+                          aria-describedby=":r87:-helper-text"
                           aria-invalid="false"
                           aria-label="Filter by Modified Time"
                           autocomplete="off"
                           class="MuiInputBase-input MuiInput-input MuiInputBase-inputAdornedStart MuiInputBase-inputAdornedEnd css-110vr2a-MuiInputBase-input-MuiInput-input"
-                          id=":r6n:"
+                          id=":r87:"
                           placeholder="Filter by Modified Time"
                           title="Filter by Modified Time"
                           type="text"
@@ -1137,7 +1354,7 @@ exports[`History Table > renders no results correctly 1`] = `
                       </div>
                       <p
                         class="MuiFormHelperText-root MuiFormHelperText-sizeMedium css-v98l45-MuiFormHelperText-root"
-                        id=":r6n:-helper-text"
+                        id=":r87:-helper-text"
                       >
                         <label>
                           Filter Mode: Fuzzy
@@ -1153,7 +1370,7 @@ exports[`History Table > renders no results correctly 1`] = `
               class="MuiTableCell-root MuiTableCell-head MuiTableCell-stickyHeader MuiTableCell-alignLeft MuiTableCell-sizeMedium css-sd557m-MuiTableCell-root"
               colspan="1"
               data-can-sort="true"
-              data-index="5"
+              data-index="6"
               scope="col"
               tabindex="0"
             >
@@ -1311,12 +1528,12 @@ exports[`History Table > renders no results correctly 1`] = `
                           </span>
                         </div>
                         <input
-                          aria-describedby=":r72:-helper-text"
+                          aria-describedby=":r8i:-helper-text"
                           aria-invalid="false"
                           aria-label="Filter by Modified By"
                           autocomplete="off"
                           class="MuiInputBase-input MuiInput-input MuiInputBase-inputAdornedStart MuiInputBase-inputAdornedEnd css-110vr2a-MuiInputBase-input-MuiInput-input"
-                          id=":r72:"
+                          id=":r8i:"
                           placeholder="Filter by Modified By"
                           title="Filter by Modified By"
                           type="text"
@@ -1354,7 +1571,7 @@ exports[`History Table > renders no results correctly 1`] = `
                       </div>
                       <p
                         class="MuiFormHelperText-root MuiFormHelperText-sizeMedium css-v98l45-MuiFormHelperText-root"
-                        id=":r72:-helper-text"
+                        id=":r8i:-helper-text"
                       >
                         <label>
                           Filter Mode: Fuzzy
@@ -1370,7 +1587,7 @@ exports[`History Table > renders no results correctly 1`] = `
               class="MuiTableCell-root MuiTableCell-head MuiTableCell-stickyHeader MuiTableCell-alignLeft MuiTableCell-sizeMedium css-sddnwc-MuiTableCell-root"
               colspan="1"
               data-can-sort="true"
-              data-index="6"
+              data-index="7"
               scope="col"
               tabindex="0"
             >
@@ -1528,12 +1745,12 @@ exports[`History Table > renders no results correctly 1`] = `
                           </span>
                         </div>
                         <input
-                          aria-describedby=":r7d:-helper-text"
+                          aria-describedby=":r8t:-helper-text"
                           aria-invalid="false"
                           aria-label="Filter by Operation Type"
                           autocomplete="off"
                           class="MuiInputBase-input MuiInput-input MuiInputBase-inputAdornedStart MuiInputBase-inputAdornedEnd css-110vr2a-MuiInputBase-input-MuiInput-input"
-                          id=":r7d:"
+                          id=":r8t:"
                           placeholder="Filter by Operation Type"
                           title="Filter by Operation Type"
                           type="text"
@@ -1571,7 +1788,7 @@ exports[`History Table > renders no results correctly 1`] = `
                       </div>
                       <p
                         class="MuiFormHelperText-root MuiFormHelperText-sizeMedium css-v98l45-MuiFormHelperText-root"
-                        id=":r7d:-helper-text"
+                        id=":r8t:-helper-text"
                       >
                         <label>
                           Filter Mode: Fuzzy
@@ -1586,7 +1803,7 @@ exports[`History Table > renders no results correctly 1`] = `
               aria-sort="none"
               class="MuiTableCell-root MuiTableCell-head MuiTableCell-stickyHeader MuiTableCell-alignLeft MuiTableCell-sizeMedium css-6pxal-MuiTableCell-root"
               colspan="1"
-              data-index="7"
+              data-index="8"
               scope="col"
               tabindex="0"
             >
@@ -1614,7 +1831,7 @@ exports[`History Table > renders no results correctly 1`] = `
             style="display: grid;"
           >
             <td
-              colspan="8"
+              colspan="9"
               style="display: grid;"
             >
               <p
@@ -1732,7 +1949,7 @@ exports[`History Table > renders no results correctly 1`] = `
             >
               <label
                 class="MuiFormLabel-root MuiInputLabel-root MuiInputLabel-animated MuiFormLabel-colorPrimary MuiInputLabel-root MuiInputLabel-animated css-10j3yc8-MuiFormLabel-root-MuiInputLabel-root"
-                for="mrt-rows-per-page-:r55:"
+                for="mrt-rows-per-page-:r6a:"
               >
                 Rows per page
               </label>
@@ -1753,7 +1970,7 @@ exports[`History Table > renders no results correctly 1`] = `
                   aria-hidden="true"
                   aria-invalid="false"
                   class="MuiSelect-nativeInput css-j0riat-MuiSelect-nativeInput"
-                  id="mrt-rows-per-page-:r55:"
+                  id="mrt-rows-per-page-:r6a:"
                   tabindex="-1"
                   value="15"
                 />
@@ -1909,7 +2126,7 @@ exports[`History Table > renders table data correctly 1`] = `
                       aria-invalid="false"
                       autocomplete="off"
                       class="MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputSizeSmall MuiInputBase-inputAdornedStart MuiInputBase-inputAdornedEnd css-12tjcea-MuiInputBase-input-MuiOutlinedInput-input"
-                      id=":r2g:"
+                      id=":r2r:"
                       placeholder="Search"
                       type="text"
                       value=""
@@ -2013,7 +2230,7 @@ exports[`History Table > renders table data correctly 1`] = `
     >
       <table
         class="MuiTable-root MuiTable-stickyHeader css-1gcyac0-MuiTable-root"
-        style="--header-id-size: 450; --col-id-size: 450; --header-mrt_row_expand-size: 100; --col-mrt_row_expand-size: 100; --header-updated_field-size: 350; --col-updated_field-size: 350; --header-updated_value-size: 350; --col-updated_value-size: 350; --header-entity_modified_time-size: 350; --col-entity_modified_time-size: 350; --header-entity_modified_by-size: 350; --col-entity_modified_by-size: 350; --header-operation_type-size: 250; --col-operation_type-size: 250; --header-mrt_row_spacer-size: 40; --col-mrt_row_spacer-size: 40;"
+        style="--header-id-size: 450; --col-id-size: 450; --header-mrt_row_expand-size: 100; --col-mrt_row_expand-size: 100; --header-updated_field-size: 350; --col-updated_field-size: 350; --header-updated_value-size: 350; --col-updated_value-size: 350; --header-previous_value-size: 350; --col-previous_value-size: 350; --header-entity_modified_time-size: 350; --col-entity_modified_time-size: 350; --header-entity_modified_by-size: 350; --col-entity_modified_by-size: 350; --header-operation_type-size: 250; --col-operation_type-size: 250; --header-mrt_row_spacer-size: 40; --col-mrt_row_spacer-size: 40;"
       >
         <thead
           class="MuiTableHead-root css-7psuou-MuiTableHead-root"
@@ -2184,12 +2401,12 @@ exports[`History Table > renders table data correctly 1`] = `
                           </span>
                         </div>
                         <input
-                          aria-describedby=":r2t:-helper-text"
+                          aria-describedby=":r38:-helper-text"
                           aria-invalid="false"
                           aria-label="Filter by Comment"
                           autocomplete="off"
                           class="MuiInputBase-input MuiInput-input MuiInputBase-inputAdornedStart MuiInputBase-inputAdornedEnd css-110vr2a-MuiInputBase-input-MuiInput-input"
-                          id=":r2t:"
+                          id=":r38:"
                           placeholder="Filter by Comment"
                           title="Filter by Comment"
                           type="text"
@@ -2227,7 +2444,7 @@ exports[`History Table > renders table data correctly 1`] = `
                       </div>
                       <p
                         class="MuiFormHelperText-root MuiFormHelperText-sizeMedium css-v98l45-MuiFormHelperText-root"
-                        id=":r2t:-helper-text"
+                        id=":r38:-helper-text"
                       >
                         <label>
                           Filter Mode: Fuzzy
@@ -2462,12 +2679,12 @@ exports[`History Table > renders table data correctly 1`] = `
                           </span>
                         </div>
                         <input
-                          aria-describedby=":r3a:-helper-text"
+                          aria-describedby=":r3l:-helper-text"
                           aria-invalid="false"
                           aria-label="Filter by Field"
                           autocomplete="off"
                           class="MuiInputBase-input MuiInput-input MuiInputBase-inputAdornedStart MuiInputBase-inputAdornedEnd css-110vr2a-MuiInputBase-input-MuiInput-input"
-                          id=":r3a:"
+                          id=":r3l:"
                           placeholder="Filter by Field"
                           title="Filter by Field"
                           type="text"
@@ -2505,7 +2722,7 @@ exports[`History Table > renders table data correctly 1`] = `
                       </div>
                       <p
                         class="MuiFormHelperText-root MuiFormHelperText-sizeMedium css-v98l45-MuiFormHelperText-root"
-                        id=":r3a:-helper-text"
+                        id=":r3l:-helper-text"
                       >
                         <label>
                           Filter Mode: Fuzzy
@@ -2535,21 +2752,21 @@ exports[`History Table > renders table data correctly 1`] = `
                     class="Mui-TableHeadCell-Content-Wrapper MuiBox-root css-lapokc"
                   >
                     <p
-                      aria-label="Value"
+                      aria-label="New Value"
                       class="MuiTypography-root MuiTypography-body1 css-1bnbo3v-MuiTypography-root"
                       data-mui-internal-clone-element="true"
                       role="tooltip"
                     >
-                      Value
+                      New Value
                     </p>
                   </div>
                   <span
-                    aria-label="Sort by Value ascending"
+                    aria-label="Sort by New Value ascending"
                     class="MuiBadge-root css-63ezxx-MuiBadge-root"
                     data-mui-internal-clone-element="true"
                   >
                     <span
-                      aria-label="Sort by Value ascending"
+                      aria-label="Sort by New Value ascending"
                       class="MuiButtonBase-root MuiTableSortLabel-root Mui-active MuiTableSortLabel-directionAsc css-bgz9z4-MuiButtonBase-root-MuiTableSortLabel-root"
                       role="button"
                       tabindex="0"
@@ -2679,14 +2896,14 @@ exports[`History Table > renders table data correctly 1`] = `
                           </span>
                         </div>
                         <input
-                          aria-describedby=":r3l:-helper-text"
+                          aria-describedby=":r40:-helper-text"
                           aria-invalid="false"
-                          aria-label="Filter by Value"
+                          aria-label="Filter by New Value"
                           autocomplete="off"
                           class="MuiInputBase-input MuiInput-input MuiInputBase-inputAdornedStart MuiInputBase-inputAdornedEnd css-110vr2a-MuiInputBase-input-MuiInput-input"
-                          id=":r3l:"
-                          placeholder="Filter by Value"
-                          title="Filter by Value"
+                          id=":r40:"
+                          placeholder="Filter by New Value"
+                          title="Filter by New Value"
                           type="text"
                           value=""
                         />
@@ -2722,7 +2939,224 @@ exports[`History Table > renders table data correctly 1`] = `
                       </div>
                       <p
                         class="MuiFormHelperText-root MuiFormHelperText-sizeMedium css-v98l45-MuiFormHelperText-root"
-                        id=":r3l:-helper-text"
+                        id=":r40:-helper-text"
+                      >
+                        <label>
+                          Filter Mode: Fuzzy
+                        </label>
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </th>
+            <th
+              aria-sort="none"
+              class="MuiTableCell-root MuiTableCell-head MuiTableCell-stickyHeader MuiTableCell-alignLeft MuiTableCell-sizeMedium css-mp6wet-MuiTableCell-root"
+              colspan="1"
+              data-can-sort="true"
+              data-index="4"
+              scope="col"
+              tabindex="0"
+            >
+              <div
+                class="Mui-TableHeadCell-Content MuiBox-root css-c8wlay"
+              >
+                <div
+                  class="Mui-TableHeadCell-Content-Labels MuiBox-root css-68rqdf"
+                >
+                  <div
+                    class="Mui-TableHeadCell-Content-Wrapper MuiBox-root css-lapokc"
+                  >
+                    <p
+                      aria-label="Previous Value"
+                      class="MuiTypography-root MuiTypography-body1 css-1bnbo3v-MuiTypography-root"
+                      data-mui-internal-clone-element="true"
+                      role="tooltip"
+                    >
+                      Previous Value
+                    </p>
+                  </div>
+                  <span
+                    aria-label="Sort by Previous Value ascending"
+                    class="MuiBadge-root css-63ezxx-MuiBadge-root"
+                    data-mui-internal-clone-element="true"
+                  >
+                    <span
+                      aria-label="Sort by Previous Value ascending"
+                      class="MuiButtonBase-root MuiTableSortLabel-root Mui-active MuiTableSortLabel-directionAsc css-bgz9z4-MuiButtonBase-root-MuiTableSortLabel-root"
+                      role="button"
+                      tabindex="0"
+                    >
+                      <svg
+                        aria-hidden="true"
+                        class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium MuiTableSortLabel-icon MuiTableSortLabel-iconDirectionAsc css-7ojauk-MuiSvgIcon-root-MuiTableSortLabel-icon"
+                        data-testid="SyncAltIcon"
+                        focusable="false"
+                        style="transform: rotate(-90deg) scaleX(0.9) translateX(-1px);"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          d="m18 12 4-4-4-4v3H3v2h15zM6 12l-4 4 4 4v-3h15v-2H6z"
+                        />
+                      </svg>
+                    </span>
+                    <span
+                      class="MuiBadge-badge MuiBadge-standard MuiBadge-invisible MuiBadge-anchorOriginTopRight MuiBadge-anchorOriginTopRightCircular MuiBadge-overlapCircular css-hkekw-MuiBadge-badge"
+                    >
+                      0
+                    </span>
+                  </span>
+                </div>
+                <div
+                  class="Mui-TableHeadCell-Content-Actions MuiBox-root css-epvm6"
+                >
+                  <button
+                    aria-label="Move"
+                    class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall css-498d1l-MuiButtonBase-root-MuiIconButton-root"
+                    data-mui-internal-clone-element="true"
+                    draggable="true"
+                    tabindex="0"
+                    type="button"
+                  >
+                    <svg
+                      aria-hidden="true"
+                      class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-1umw9bq-MuiSvgIcon-root"
+                      data-testid="DragHandleIcon"
+                      focusable="false"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        d="M20 9H4v2h16zM4 15h16v-2H4z"
+                      />
+                    </svg>
+                  </button>
+                  <button
+                    aria-label="Column Actions"
+                    class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall css-1a3u37w-MuiButtonBase-root-MuiIconButton-root"
+                    data-mui-internal-clone-element="true"
+                    tabindex="0"
+                    type="button"
+                  >
+                    <svg
+                      aria-hidden="true"
+                      class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-1umw9bq-MuiSvgIcon-root"
+                      data-testid="MoreVertIcon"
+                      focusable="false"
+                      style="transform: scale(0.9);"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2m0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2m0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2"
+                      />
+                    </svg>
+                  </button>
+                </div>
+                <div
+                  class="Mui-TableHeadCell-ResizeHandle-Wrapper MuiBox-root css-1ug570k"
+                >
+                  <div
+                    aria-orientation="vertical"
+                    class="MuiDivider-root MuiDivider-fullWidth MuiDivider-vertical MuiDivider-flexItem Mui-TableHeadCell-ResizeHandle-Divider css-138kmo-MuiDivider-root"
+                    role="separator"
+                  />
+                </div>
+              </div>
+              <div
+                class="MuiCollapse-root MuiCollapse-vertical MuiCollapse-entered css-qr6njo-MuiCollapse-root"
+                style="min-height: 0px;"
+              >
+                <div
+                  class="MuiCollapse-wrapper MuiCollapse-vertical css-1x6hinx-MuiCollapse-wrapper"
+                >
+                  <div
+                    class="MuiCollapse-wrapperInner MuiCollapse-vertical css-1i4ywhz-MuiCollapse-wrapperInner"
+                  >
+                    <div
+                      class="MuiFormControl-root MuiFormControl-fullWidth MuiTextField-root css-p1we6z-MuiFormControl-root-MuiTextField-root"
+                    >
+                      <div
+                        class="MuiInputBase-root MuiInput-root MuiInput-underline MuiInputBase-colorPrimary MuiInputBase-fullWidth MuiInputBase-formControl MuiInputBase-adornedStart MuiInputBase-adornedEnd css-6h9cc6-MuiInputBase-root-MuiInput-root"
+                      >
+                        <div
+                          class="MuiInputAdornment-root MuiInputAdornment-positionStart MuiInputAdornment-standard MuiInputAdornment-sizeMedium css-1nowbqt-MuiInputAdornment-root"
+                        >
+                          <span
+                            aria-hidden="true"
+                            class="notranslate"
+                          >
+                            ​
+                          </span>
+                          <span
+                            aria-label="Change filter mode"
+                            class=""
+                            data-mui-internal-clone-element="true"
+                          >
+                            <button
+                              aria-label="Change filter mode"
+                              class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall css-egflwm-MuiButtonBase-root-MuiIconButton-root"
+                              tabindex="0"
+                              type="button"
+                            >
+                              <svg
+                                aria-hidden="true"
+                                class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-1umw9bq-MuiSvgIcon-root"
+                                data-testid="FilterListIcon"
+                                focusable="false"
+                                viewBox="0 0 24 24"
+                              >
+                                <path
+                                  d="M10 18h4v-2h-4zM3 6v2h18V6zm3 7h12v-2H6z"
+                                />
+                              </svg>
+                            </button>
+                          </span>
+                        </div>
+                        <input
+                          aria-describedby=":r4b:-helper-text"
+                          aria-invalid="false"
+                          aria-label="Filter by Previous Value"
+                          autocomplete="off"
+                          class="MuiInputBase-input MuiInput-input MuiInputBase-inputAdornedStart MuiInputBase-inputAdornedEnd css-110vr2a-MuiInputBase-input-MuiInput-input"
+                          id=":r4b:"
+                          placeholder="Filter by Previous Value"
+                          title="Filter by Previous Value"
+                          type="text"
+                          value=""
+                        />
+                        <div
+                          class="MuiInputAdornment-root MuiInputAdornment-positionEnd MuiInputAdornment-standard MuiInputAdornment-sizeMedium css-1exhmnf-MuiInputAdornment-root"
+                        >
+                          <span
+                            aria-label="Clear filter"
+                            class=""
+                            data-mui-internal-clone-element="true"
+                          >
+                            <button
+                              aria-label="Clear filter"
+                              class="MuiButtonBase-root Mui-disabled MuiIconButton-root Mui-disabled MuiIconButton-sizeSmall css-pqx1bi-MuiButtonBase-root-MuiIconButton-root"
+                              disabled=""
+                              tabindex="-1"
+                              type="button"
+                            >
+                              <svg
+                                aria-hidden="true"
+                                class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-1umw9bq-MuiSvgIcon-root"
+                                data-testid="CloseIcon"
+                                focusable="false"
+                                viewBox="0 0 24 24"
+                              >
+                                <path
+                                  d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"
+                                />
+                              </svg>
+                            </button>
+                          </span>
+                        </div>
+                      </div>
+                      <p
+                        class="MuiFormHelperText-root MuiFormHelperText-sizeMedium css-v98l45-MuiFormHelperText-root"
+                        id=":r4b:-helper-text"
                       >
                         <label>
                           Filter Mode: Fuzzy
@@ -2738,7 +3172,7 @@ exports[`History Table > renders table data correctly 1`] = `
               class="MuiTableCell-root MuiTableCell-head MuiTableCell-stickyHeader MuiTableCell-alignLeft MuiTableCell-sizeMedium css-qc6vyw-MuiTableCell-root"
               colspan="1"
               data-can-sort="true"
-              data-index="4"
+              data-index="5"
               scope="col"
               tabindex="0"
             >
@@ -2896,12 +3330,12 @@ exports[`History Table > renders table data correctly 1`] = `
                           </span>
                         </div>
                         <input
-                          aria-describedby=":r40:-helper-text"
+                          aria-describedby=":r4m:-helper-text"
                           aria-invalid="false"
                           aria-label="Filter by Modified Time"
                           autocomplete="off"
                           class="MuiInputBase-input MuiInput-input MuiInputBase-inputAdornedStart MuiInputBase-inputAdornedEnd css-110vr2a-MuiInputBase-input-MuiInput-input"
-                          id=":r40:"
+                          id=":r4m:"
                           placeholder="Filter by Modified Time"
                           title="Filter by Modified Time"
                           type="text"
@@ -2939,7 +3373,7 @@ exports[`History Table > renders table data correctly 1`] = `
                       </div>
                       <p
                         class="MuiFormHelperText-root MuiFormHelperText-sizeMedium css-v98l45-MuiFormHelperText-root"
-                        id=":r40:-helper-text"
+                        id=":r4m:-helper-text"
                       >
                         <label>
                           Filter Mode: Fuzzy
@@ -2955,7 +3389,7 @@ exports[`History Table > renders table data correctly 1`] = `
               class="MuiTableCell-root MuiTableCell-head MuiTableCell-stickyHeader MuiTableCell-alignLeft MuiTableCell-sizeMedium css-sd557m-MuiTableCell-root"
               colspan="1"
               data-can-sort="true"
-              data-index="5"
+              data-index="6"
               scope="col"
               tabindex="0"
             >
@@ -3113,12 +3547,12 @@ exports[`History Table > renders table data correctly 1`] = `
                           </span>
                         </div>
                         <input
-                          aria-describedby=":r4b:-helper-text"
+                          aria-describedby=":r51:-helper-text"
                           aria-invalid="false"
                           aria-label="Filter by Modified By"
                           autocomplete="off"
                           class="MuiInputBase-input MuiInput-input MuiInputBase-inputAdornedStart MuiInputBase-inputAdornedEnd css-110vr2a-MuiInputBase-input-MuiInput-input"
-                          id=":r4b:"
+                          id=":r51:"
                           placeholder="Filter by Modified By"
                           title="Filter by Modified By"
                           type="text"
@@ -3156,7 +3590,7 @@ exports[`History Table > renders table data correctly 1`] = `
                       </div>
                       <p
                         class="MuiFormHelperText-root MuiFormHelperText-sizeMedium css-v98l45-MuiFormHelperText-root"
-                        id=":r4b:-helper-text"
+                        id=":r51:-helper-text"
                       >
                         <label>
                           Filter Mode: Fuzzy
@@ -3172,7 +3606,7 @@ exports[`History Table > renders table data correctly 1`] = `
               class="MuiTableCell-root MuiTableCell-head MuiTableCell-stickyHeader MuiTableCell-alignLeft MuiTableCell-sizeMedium css-sddnwc-MuiTableCell-root"
               colspan="1"
               data-can-sort="true"
-              data-index="6"
+              data-index="7"
               scope="col"
               tabindex="0"
             >
@@ -3330,12 +3764,12 @@ exports[`History Table > renders table data correctly 1`] = `
                           </span>
                         </div>
                         <input
-                          aria-describedby=":r4m:-helper-text"
+                          aria-describedby=":r5c:-helper-text"
                           aria-invalid="false"
                           aria-label="Filter by Operation Type"
                           autocomplete="off"
                           class="MuiInputBase-input MuiInput-input MuiInputBase-inputAdornedStart MuiInputBase-inputAdornedEnd css-110vr2a-MuiInputBase-input-MuiInput-input"
-                          id=":r4m:"
+                          id=":r5c:"
                           placeholder="Filter by Operation Type"
                           title="Filter by Operation Type"
                           type="text"
@@ -3373,7 +3807,7 @@ exports[`History Table > renders table data correctly 1`] = `
                       </div>
                       <p
                         class="MuiFormHelperText-root MuiFormHelperText-sizeMedium css-v98l45-MuiFormHelperText-root"
-                        id=":r4m:-helper-text"
+                        id=":r5c:-helper-text"
                       >
                         <label>
                           Filter Mode: Fuzzy
@@ -3388,7 +3822,7 @@ exports[`History Table > renders table data correctly 1`] = `
               aria-sort="none"
               class="MuiTableCell-root MuiTableCell-head MuiTableCell-stickyHeader MuiTableCell-alignLeft MuiTableCell-sizeMedium css-6pxal-MuiTableCell-root"
               colspan="1"
-              data-index="7"
+              data-index="8"
               scope="col"
               tabindex="0"
             >
@@ -3413,9 +3847,345 @@ exports[`History Table > renders table data correctly 1`] = `
           class="MuiTableBody-root css-tlrxt6-MuiTableBody-root"
         >
           <tr
-            aria-label="15 row"
+            aria-label="20 row"
             class="MuiTableRow-root MuiTableRow-root css-tfxtwj-MuiTableRow-root-MuiTableRow-root"
             data-index="0"
+            role="row"
+          >
+            <td
+              class="MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium css-7ddqfj-MuiTableCell-root"
+              data-index="0"
+              tabindex="0"
+            >
+              <div
+                class="MuiBox-root css-7pf6at"
+              >
+                <div
+                  aria-label="Website moved to HTTPS"
+                  class="MuiTypography-root MuiTypography-body1 css-1vbei8e-MuiTypography-root"
+                  data-mui-internal-clone-element="true"
+                  role="tooltip"
+                >
+                  Website moved to HTTPS
+                </div>
+              </div>
+            </td>
+            <td
+              class="MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium css-g3fwv7-MuiTableCell-root"
+              data-index="1"
+              tabindex="0"
+            >
+              <span
+                aria-label="Expand"
+                class=""
+                data-mui-internal-clone-element="true"
+              >
+                <button
+                  aria-label="Expand"
+                  class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeMedium css-np9skg-MuiButtonBase-root-MuiIconButton-root"
+                  tabindex="0"
+                  type="button"
+                >
+                  <svg
+                    aria-hidden="true"
+                    class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-1umw9bq-MuiSvgIcon-root"
+                    data-testid="ExpandMoreIcon"
+                    focusable="false"
+                    style="transform: rotate(0deg); transition: transform 150ms;"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M16.59 8.59 12 13.17 7.41 8.59 6 10l6 6 6-6z"
+                    />
+                  </svg>
+                </button>
+              </span>
+            </td>
+            <td
+              class="MuiTableCell-root MuiTableCell-body MuiTableCell-sizeMedium MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium css-1prrk1w-MuiTableCell-root-MuiTableCell-root"
+              data-index="2"
+              tabindex="0"
+            >
+              URL
+            </td>
+            <td
+              class="MuiTableCell-root MuiTableCell-body MuiTableCell-sizeMedium MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium css-1a4nwcd-MuiTableCell-root-MuiTableCell-root"
+              data-index="3"
+              tabindex="0"
+            >
+              https://manufacturer-a.com
+            </td>
+            <td
+              class="MuiTableCell-root MuiTableCell-body MuiTableCell-sizeMedium MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium css-crcnba-MuiTableCell-root-MuiTableCell-root"
+              data-index="4"
+              tabindex="0"
+            >
+              <div
+                class="MuiBox-root css-171onha"
+              >
+                <span
+                  class="MuiBox-root css-p9qzma"
+                >
+                  http://manufacturer-a.com
+                </span>
+                <button
+                  aria-label="View all previous values of URL"
+                  class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall css-155wbr6-MuiButtonBase-root-MuiIconButton-root"
+                  data-mui-internal-clone-element="true"
+                  tabindex="0"
+                  type="button"
+                >
+                  <svg
+                    aria-hidden="true"
+                    class="MuiSvgIcon-root MuiSvgIcon-fontSizeSmall css-120dh41-MuiSvgIcon-root"
+                    data-testid="HistoryIcon"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9m-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8z"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </td>
+            <td
+              class="MuiTableCell-root MuiTableCell-body MuiTableCell-sizeMedium MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium css-3u2qeo-MuiTableCell-root-MuiTableCell-root"
+              data-index="5"
+              tabindex="0"
+            >
+              08 Jan 2024 10:00
+            </td>
+            <td
+              class="MuiTableCell-root MuiTableCell-body MuiTableCell-sizeMedium MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium css-zeagck-MuiTableCell-root-MuiTableCell-root"
+              data-index="6"
+              tabindex="0"
+            >
+              User B
+            </td>
+            <td
+              class="MuiTableCell-root MuiTableCell-body MuiTableCell-sizeMedium MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium css-u00jbl-MuiTableCell-root-MuiTableCell-root"
+              data-index="7"
+              tabindex="0"
+            >
+              Update
+            </td>
+            <td
+              class="MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium css-1pcje0t-MuiTableCell-root"
+              data-index="8"
+              tabindex="0"
+            />
+          </tr>
+          <tr
+            aria-label="19 row"
+            class="MuiTableRow-root MuiTableRow-root css-tfxtwj-MuiTableRow-root-MuiTableRow-root"
+            data-index="1"
+            role="row"
+          >
+            <td
+              class="MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium css-7ddqfj-MuiTableCell-root"
+              data-index="0"
+              tabindex="0"
+            >
+              <div
+                class="MuiBox-root css-7pf6at"
+              >
+                <div
+                  aria-label="Switchboard number replaced"
+                  class="MuiTypography-root MuiTypography-body1 css-1vbei8e-MuiTypography-root"
+                  data-mui-internal-clone-element="true"
+                  role="tooltip"
+                >
+                  Switchboard number replaced
+                </div>
+              </div>
+            </td>
+            <td
+              class="MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium css-g3fwv7-MuiTableCell-root"
+              data-index="1"
+              tabindex="0"
+            >
+              <span
+                aria-label="Expand"
+                class=""
+                data-mui-internal-clone-element="true"
+              >
+                <button
+                  aria-label="Expand"
+                  class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeMedium css-hlzibf-MuiButtonBase-root-MuiIconButton-root"
+                  tabindex="0"
+                  type="button"
+                >
+                  <svg
+                    aria-hidden="true"
+                    class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-1umw9bq-MuiSvgIcon-root"
+                    data-testid="ExpandMoreIcon"
+                    focusable="false"
+                    style="transform: rotate(0deg); transition: transform 150ms;"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M16.59 8.59 12 13.17 7.41 8.59 6 10l6 6 6-6z"
+                    />
+                  </svg>
+                </button>
+              </span>
+            </td>
+            <td
+              class="MuiTableCell-root MuiTableCell-body MuiTableCell-sizeMedium MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium css-1prrk1w-MuiTableCell-root-MuiTableCell-root"
+              data-index="2"
+              tabindex="0"
+            >
+              <button
+                class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways MuiLink-button css-1hx5y9a-MuiTypography-root-MuiLink-root"
+              >
+                2 changes
+              </button>
+            </td>
+            <td
+              class="MuiTableCell-root MuiTableCell-body MuiTableCell-sizeMedium MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium css-1a4nwcd-MuiTableCell-root-MuiTableCell-root"
+              data-index="3"
+              tabindex="0"
+            />
+            <td
+              class="MuiTableCell-root MuiTableCell-body MuiTableCell-sizeMedium MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium css-crcnba-MuiTableCell-root-MuiTableCell-root"
+              data-index="4"
+              tabindex="0"
+            />
+            <td
+              class="MuiTableCell-root MuiTableCell-body MuiTableCell-sizeMedium MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium css-3u2qeo-MuiTableCell-root-MuiTableCell-root"
+              data-index="5"
+              tabindex="0"
+            >
+              06 Jan 2024 15:45
+            </td>
+            <td
+              class="MuiTableCell-root MuiTableCell-body MuiTableCell-sizeMedium MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium css-zeagck-MuiTableCell-root-MuiTableCell-root"
+              data-index="6"
+              tabindex="0"
+            >
+              User C
+            </td>
+            <td
+              class="MuiTableCell-root MuiTableCell-body MuiTableCell-sizeMedium MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium css-u00jbl-MuiTableCell-root-MuiTableCell-root"
+              data-index="7"
+              tabindex="0"
+            >
+              Update
+            </td>
+            <td
+              class="MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium css-1pcje0t-MuiTableCell-root"
+              data-index="8"
+              tabindex="0"
+            />
+          </tr>
+          <tr
+            aria-label="18 row"
+            class="MuiTableRow-root MuiTableRow-root css-tfxtwj-MuiTableRow-root-MuiTableRow-root"
+            data-index="2"
+            role="row"
+          >
+            <td
+              class="MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium css-7ddqfj-MuiTableCell-root"
+              data-index="0"
+              tabindex="0"
+            >
+              <div
+                class="MuiBox-root css-7pf6at"
+              >
+                <div
+                  aria-label="Moved to new offices"
+                  class="MuiTypography-root MuiTypography-body1 css-1vbei8e-MuiTypography-root"
+                  data-mui-internal-clone-element="true"
+                  role="tooltip"
+                >
+                  Moved to new offices
+                </div>
+              </div>
+            </td>
+            <td
+              class="MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium css-g3fwv7-MuiTableCell-root"
+              data-index="1"
+              tabindex="0"
+            >
+              <span
+                aria-label="Expand"
+                class=""
+                data-mui-internal-clone-element="true"
+              >
+                <button
+                  aria-label="Expand"
+                  class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeMedium css-hlzibf-MuiButtonBase-root-MuiIconButton-root"
+                  tabindex="0"
+                  type="button"
+                >
+                  <svg
+                    aria-hidden="true"
+                    class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-1umw9bq-MuiSvgIcon-root"
+                    data-testid="ExpandMoreIcon"
+                    focusable="false"
+                    style="transform: rotate(0deg); transition: transform 150ms;"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M16.59 8.59 12 13.17 7.41 8.59 6 10l6 6 6-6z"
+                    />
+                  </svg>
+                </button>
+              </span>
+            </td>
+            <td
+              class="MuiTableCell-root MuiTableCell-body MuiTableCell-sizeMedium MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium css-1prrk1w-MuiTableCell-root-MuiTableCell-root"
+              data-index="2"
+              tabindex="0"
+            >
+              <button
+                class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways MuiLink-button css-1hx5y9a-MuiTypography-root-MuiLink-root"
+              >
+                3 changes
+              </button>
+            </td>
+            <td
+              class="MuiTableCell-root MuiTableCell-body MuiTableCell-sizeMedium MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium css-1a4nwcd-MuiTableCell-root-MuiTableCell-root"
+              data-index="3"
+              tabindex="0"
+            />
+            <td
+              class="MuiTableCell-root MuiTableCell-body MuiTableCell-sizeMedium MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium css-crcnba-MuiTableCell-root-MuiTableCell-root"
+              data-index="4"
+              tabindex="0"
+            />
+            <td
+              class="MuiTableCell-root MuiTableCell-body MuiTableCell-sizeMedium MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium css-3u2qeo-MuiTableCell-root-MuiTableCell-root"
+              data-index="5"
+              tabindex="0"
+            >
+              05 Jan 2024 09:30
+            </td>
+            <td
+              class="MuiTableCell-root MuiTableCell-body MuiTableCell-sizeMedium MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium css-zeagck-MuiTableCell-root-MuiTableCell-root"
+              data-index="6"
+              tabindex="0"
+            >
+              User A
+            </td>
+            <td
+              class="MuiTableCell-root MuiTableCell-body MuiTableCell-sizeMedium MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium css-u00jbl-MuiTableCell-root-MuiTableCell-root"
+              data-index="7"
+              tabindex="0"
+            >
+              Update
+            </td>
+            <td
+              class="MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium css-1pcje0t-MuiTableCell-root"
+              data-index="8"
+              tabindex="0"
+            />
+          </tr>
+          <tr
+            aria-label="15 row"
+            class="MuiTableRow-root MuiTableRow-root css-tfxtwj-MuiTableRow-root-MuiTableRow-root"
+            data-index="3"
             role="row"
           >
             <td
@@ -3482,36 +4252,70 @@ exports[`History Table > renders table data correctly 1`] = `
               07565848959
             </td>
             <td
-              class="MuiTableCell-root MuiTableCell-body MuiTableCell-sizeMedium MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium css-3u2qeo-MuiTableCell-root-MuiTableCell-root"
+              class="MuiTableCell-root MuiTableCell-body MuiTableCell-sizeMedium MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium css-crcnba-MuiTableCell-root-MuiTableCell-root"
               data-index="4"
+              tabindex="0"
+            >
+              <div
+                class="MuiBox-root css-171onha"
+              >
+                <span
+                  class="MuiBox-root css-p9qzma"
+                >
+                  07334893348
+                </span>
+                <button
+                  aria-label="View all previous values of Telephone"
+                  class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall css-155wbr6-MuiButtonBase-root-MuiIconButton-root"
+                  data-mui-internal-clone-element="true"
+                  tabindex="0"
+                  type="button"
+                >
+                  <svg
+                    aria-hidden="true"
+                    class="MuiSvgIcon-root MuiSvgIcon-fontSizeSmall css-120dh41-MuiSvgIcon-root"
+                    data-testid="HistoryIcon"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9m-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8z"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </td>
+            <td
+              class="MuiTableCell-root MuiTableCell-body MuiTableCell-sizeMedium MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium css-3u2qeo-MuiTableCell-root-MuiTableCell-root"
+              data-index="5"
               tabindex="0"
             >
               03 Jan 2024 12:00
             </td>
             <td
               class="MuiTableCell-root MuiTableCell-body MuiTableCell-sizeMedium MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium css-zeagck-MuiTableCell-root-MuiTableCell-root"
-              data-index="5"
+              data-index="6"
               tabindex="0"
             >
               User A
             </td>
             <td
               class="MuiTableCell-root MuiTableCell-body MuiTableCell-sizeMedium MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium css-u00jbl-MuiTableCell-root-MuiTableCell-root"
-              data-index="6"
+              data-index="7"
               tabindex="0"
             >
               Update
             </td>
             <td
               class="MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium css-1pcje0t-MuiTableCell-root"
-              data-index="7"
+              data-index="8"
               tabindex="0"
             />
           </tr>
           <tr
             aria-label="14 row"
             class="MuiTableRow-root MuiTableRow-root css-tfxtwj-MuiTableRow-root-MuiTableRow-root"
-            data-index="1"
+            data-index="4"
             role="row"
           >
             <td
@@ -3578,36 +4382,70 @@ exports[`History Table > renders table data correctly 1`] = `
               5 Example Street
             </td>
             <td
-              class="MuiTableCell-root MuiTableCell-body MuiTableCell-sizeMedium MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium css-3u2qeo-MuiTableCell-root-MuiTableCell-root"
+              class="MuiTableCell-root MuiTableCell-body MuiTableCell-sizeMedium MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium css-crcnba-MuiTableCell-root-MuiTableCell-root"
               data-index="4"
+              tabindex="0"
+            >
+              <div
+                class="MuiBox-root css-171onha"
+              >
+                <span
+                  class="MuiBox-root css-p9qzma"
+                >
+                  1 Example Street
+                </span>
+                <button
+                  aria-label="View all previous values of Address - Address Line"
+                  class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall css-155wbr6-MuiButtonBase-root-MuiIconButton-root"
+                  data-mui-internal-clone-element="true"
+                  tabindex="0"
+                  type="button"
+                >
+                  <svg
+                    aria-hidden="true"
+                    class="MuiSvgIcon-root MuiSvgIcon-fontSizeSmall css-120dh41-MuiSvgIcon-root"
+                    data-testid="HistoryIcon"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9m-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8z"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </td>
+            <td
+              class="MuiTableCell-root MuiTableCell-body MuiTableCell-sizeMedium MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium css-3u2qeo-MuiTableCell-root-MuiTableCell-root"
+              data-index="5"
               tabindex="0"
             >
               02 Jan 2024 12:00
             </td>
             <td
               class="MuiTableCell-root MuiTableCell-body MuiTableCell-sizeMedium MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium css-zeagck-MuiTableCell-root-MuiTableCell-root"
-              data-index="5"
+              data-index="6"
               tabindex="0"
             >
               User B
             </td>
             <td
               class="MuiTableCell-root MuiTableCell-body MuiTableCell-sizeMedium MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium css-u00jbl-MuiTableCell-root-MuiTableCell-root"
-              data-index="6"
+              data-index="7"
               tabindex="0"
             >
               Update
             </td>
             <td
               class="MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium css-1pcje0t-MuiTableCell-root"
-              data-index="7"
+              data-index="8"
               tabindex="0"
             />
           </tr>
           <tr
             aria-label="11 row"
             class="MuiTableRow-root MuiTableRow-root css-tfxtwj-MuiTableRow-root-MuiTableRow-root"
-            data-index="2"
+            data-index="5"
             role="row"
           >
             <td
@@ -3676,29 +4514,34 @@ exports[`History Table > renders table data correctly 1`] = `
               tabindex="0"
             />
             <td
-              class="MuiTableCell-root MuiTableCell-body MuiTableCell-sizeMedium MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium css-3u2qeo-MuiTableCell-root-MuiTableCell-root"
+              class="MuiTableCell-root MuiTableCell-body MuiTableCell-sizeMedium MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium css-crcnba-MuiTableCell-root-MuiTableCell-root"
               data-index="4"
+              tabindex="0"
+            />
+            <td
+              class="MuiTableCell-root MuiTableCell-body MuiTableCell-sizeMedium MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium css-3u2qeo-MuiTableCell-root-MuiTableCell-root"
+              data-index="5"
               tabindex="0"
             >
               01 Jan 2024 12:00
             </td>
             <td
               class="MuiTableCell-root MuiTableCell-body MuiTableCell-sizeMedium MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium css-zeagck-MuiTableCell-root-MuiTableCell-root"
-              data-index="5"
+              data-index="6"
               tabindex="0"
             >
               User A
             </td>
             <td
               class="MuiTableCell-root MuiTableCell-body MuiTableCell-sizeMedium MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium css-u00jbl-MuiTableCell-root-MuiTableCell-root"
-              data-index="6"
+              data-index="7"
               tabindex="0"
             >
               Create
             </td>
             <td
               class="MuiTableCell-root MuiTableCell-body MuiTableCell-alignLeft MuiTableCell-sizeMedium css-1pcje0t-MuiTableCell-root"
-              data-index="7"
+              data-index="8"
               tabindex="0"
             />
           </tr>
@@ -3771,7 +4614,7 @@ exports[`History Table > renders table data correctly 1`] = `
         <p
           class="MuiTypography-root MuiTypography-body1 css-110q72o-MuiTypography-root"
         >
-          Total History Entries: 10
+          Total History Entries: 16
         </p>
         <div
           class="MuiBox-root css-nokk8"
@@ -3784,7 +4627,7 @@ exports[`History Table > renders table data correctly 1`] = `
             >
               <label
                 class="MuiFormLabel-root MuiInputLabel-root MuiInputLabel-animated MuiFormLabel-colorPrimary MuiInputLabel-root MuiInputLabel-animated css-10j3yc8-MuiFormLabel-root-MuiInputLabel-root"
-                for="mrt-rows-per-page-:r2e:"
+                for="mrt-rows-per-page-:r2p:"
               >
                 Rows per page
               </label>
@@ -3805,7 +4648,7 @@ exports[`History Table > renders table data correctly 1`] = `
                   aria-hidden="true"
                   aria-invalid="false"
                   class="MuiSelect-nativeInput css-j0riat-MuiSelect-nativeInput"
-                  id="mrt-rows-per-page-:r2e:"
+                  id="mrt-rows-per-page-:r2p:"
                   tabindex="-1"
                   value="15"
                 />
