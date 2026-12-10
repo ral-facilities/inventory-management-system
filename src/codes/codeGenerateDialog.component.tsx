@@ -16,7 +16,7 @@ import {
 } from '@mui/material';
 import React, { ChangeEvent } from 'react';
 import handleTransferState from '../handleTransferState';
-import { getSvgImageBlob, handleBlobDownload } from '../utils.tsx';
+import { getSvgImageBlob, handleBlobDownload, isRunningInDevelopment } from '../utils.tsx';
 import QRCodeLabel from './qrCodeLabel.component.tsx';
 
 export interface CodeGenerateOption {
@@ -196,7 +196,12 @@ export const CodeGenerateDialog = (props: CodeGenerateDialogProps) => {
               ref={labelRef}
               showIcon={isIconRendered}
               layout={layout}
-              value={`${window.location.protocol}//${window.location.host}/code?type=${type}&entity_id=${entity_id}`}
+              value={
+                `${isRunningInDevelopment() 
+                    ? window.location.protocol 
+                    : 'https:'
+                  }//${window.location.host}/code?type=${type}&entity_id=${entity_id}`
+            }
             />
           </Box>
         </Stack>
