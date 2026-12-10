@@ -15,25 +15,23 @@ import {
   useTheme,
 } from '@mui/material';
 import React, { ChangeEvent } from 'react';
-import { CatalogueItem, Item, System, SystemType } from '../api/api.types.tsx';
 import handleTransferState from '../handleTransferState';
 import { getSvgImageBlob, handleBlobDownload } from '../utils.tsx';
 import QRCodeLabel from './qrCodeLabel.component.tsx';
 
-interface CodeGenerateDialogCommonProps {
-  open: boolean;
-  onClose: () => void;
+export interface CodeGenerateOption {
+  label: string;
+  value: string;
+  defaultRendered: boolean;
 }
 
-export interface CodeGenerateDialogProps extends CodeGenerateDialogCommonProps {
+export interface CodeGenerateDialogProps {
+  open: boolean;
+  onClose: () => void;
   type: 'item' | 'system';
   entity_id: string;
-  options: {
-    label: string;
-    value: string;
-    rendered: boolean;
-    setRendered: (rendered: boolean) => void;
-  }[];
+  label: string;
+  options: CodeGenerateOption[];
 }
 
 const TextSkeleton = () => (
@@ -133,16 +131,24 @@ const LayoutPicker = (props: {
 }
 
 export const CodeGenerateDialog = (props: CodeGenerateDialogProps) => {
-  const { open, onClose, type, entity_id, options } = props;
+  const { open, onClose, type, entity_id, label, options } = props;
   const [isIconRendered, setIsIconRendered] = React.useState<boolean>(true);
   const [layout, setLayout] = React.useState<'vertical'|'horizontal'>('vertical');
+  const [renderedOptions, setRenderedOptions] = React.useState<
+    Record<string, boolean>
+  >(() =>
+    Object.fromEntries(options.map((opt) => [opt.label, opt.defaultRendered]))
+  );
+
+  const toggleOption = (label: string, rendered: boolean) =>
+    setRenderedOptions((prev) => ({ ...prev, [label]: rendered }));
 
   const theme = useTheme();
   const isWideScreen = useMediaQuery(theme.breakpoints.up('md'));
 
   const labelRef = React.useRef<SVGSVGElement | null>(null);
 
-  const filename = `qr-code-${type}-${entity_id}.png`;
+  const filename = `ims-qr-code-${type}-${label}.png`;
 
   const handleDownload = React.useCallback(() => {
     const svg = labelRef.current;
@@ -172,11 +178,7 @@ export const CodeGenerateDialog = (props: CodeGenerateDialogProps) => {
           gap: 3,
         }}
       >
-        <Stack
-          alignItems="center"
-          spacing={1}
-          sx={{ flex: 1 }}
-        >
+        <Stack alignItems="center" spacing={1} sx={{ flex: 1 }}>
           <Typography variant="h6">Preview</Typography>
           <Box
             sx={{
@@ -187,13 +189,14 @@ export const CodeGenerateDialog = (props: CodeGenerateDialogProps) => {
             }}
           >
             <QRCodeLabel
-              lines={options}
+              lines={options.map((opt) => ({
+                ...opt,
+                rendered: renderedOptions[opt.label],
+              }))}
               ref={labelRef}
               showIcon={isIconRendered}
               layout={layout}
-              value={
-                `${window.location.protocol}//${window.location.host}/code?type=${type}&entity_id=${entity_id}`
-              }
+              value={`${window.location.protocol}//${window.location.host}/code?type=${type}&entity_id=${entity_id}`}
             />
           </Box>
         </Stack>
@@ -220,8 +223,8 @@ export const CodeGenerateDialog = (props: CodeGenerateDialogProps) => {
                 key={opt.label}
                 control={
                   <Switch
-                    checked={opt.rendered}
-                    onChange={(event) => opt.setRendered(event.target.checked)}
+                    checked={renderedOptions[opt.label]}
+                    onChange={(e) => toggleOption(opt.label, e.target.checked)}
                   />
                 }
                 label={`Show ${opt.label}`}
@@ -241,105 +244,5 @@ export const CodeGenerateDialog = (props: CodeGenerateDialogProps) => {
         </Button>
       </DialogActions>
     </Dialog>
-  );
-};
-
-export const ItemCodeGenerateDialog = (
-  props: CodeGenerateDialogCommonProps & {
-    item: Item;
-    catalogueItem: CatalogueItem;
-  }
-) => {
-  const { open, onClose, item, catalogueItem } = props;
-
-  const [isIdRendered, setIsIdRendered] = React.useState<boolean>(false);
-  const [isSerialNumberRendered, setIsSerialNumberRendered] =
-    React.useState<boolean>(true);
-  const [isAssetNumberRendered, setIsAssetNumberRendered] =
-    React.useState<boolean>(false);
-  const [isNameRendered, setIsNameRendered] = React.useState<boolean>(false);
-
-  return (
-    <CodeGenerateDialog
-      open={open}
-      onClose={onClose}
-      type="item"
-      entity_id={item.id}
-      options={[
-        {
-          label: 'ID',
-          value: item.id,
-          rendered: isIdRendered,
-          setRendered: setIsIdRendered,
-        },
-        {
-          label: 'Name',
-          value: catalogueItem?.name || 'N/A',
-          rendered: isNameRendered,
-          setRendered: setIsNameRendered,
-        },
-        {
-          label: 'Serial Number',
-          value: item.serial_number || 'N/A',
-          rendered: isSerialNumberRendered,
-          setRendered: setIsSerialNumberRendered,
-        },
-        {
-          label: 'Asset Number',
-          value: item.asset_number || 'N/A',
-          rendered: isAssetNumberRendered,
-          setRendered: setIsAssetNumberRendered,
-        },
-      ]}
-    />
-  );
-};
-
-export const SystemCodeGenerateDialog = (
-  props: CodeGenerateDialogCommonProps & {
-    system: System;
-    type?: SystemType;
-  }
-) => {
-  const { open, onClose, system, type } = props;
-
-  const [isIdRendered, setIsIdRendered] = React.useState<boolean>(false);
-  const [isNameRendered, setIsNameRendered] = React.useState<boolean>(true);
-  const [isTypeRendered, setIsTypeRendered] = React.useState<boolean>(false);
-  const [isOwnerRendered, setIsOwnerRendered] = React.useState<boolean>(false);
-
-  return (
-    <CodeGenerateDialog
-      open={open}
-      onClose={onClose}
-      type="system"
-      entity_id={system.id}
-      options={[
-        {
-          label: 'ID',
-          value: system.id,
-          rendered: isIdRendered,
-          setRendered: setIsIdRendered,
-        },
-        {
-          label: 'Name',
-          value: system.name,
-          rendered: isNameRendered,
-          setRendered: setIsNameRendered,
-        },
-        {
-          label: 'Type',
-          value: type?.value || 'N/A',
-          rendered: isTypeRendered,
-          setRendered: setIsTypeRendered,
-        },
-        {
-          label: 'Owner',
-          value: system.owner || 'N/A',
-          rendered: isOwnerRendered,
-          setRendered: setIsOwnerRendered,
-        },
-      ]}
-    />
   );
 };

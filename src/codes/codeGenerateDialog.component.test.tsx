@@ -1,16 +1,10 @@
 import { RenderResult, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import handleTransferState from '../handleTransferState';
+import { renderComponentWithRouterProvider } from '../testUtils';
 import {
-  getCatalogueItemById,
-  getItemById,
-  getSystemById,
-  getSystemTypeByValue,
-  renderComponentWithRouterProvider,
-} from '../testUtils'
-import {
-  ItemCodeGenerateDialog,
-  SystemCodeGenerateDialog,
+  CodeGenerateDialog,
+  CodeGenerateDialogProps,
 } from './codeGenerateDialog.component';
 
 vi.mock('../handleTransferState');
@@ -35,20 +29,29 @@ const mockRasterise = (blob: Blob | null): void => {
 };
 
 describe('Code generate dialog component', () => {
-  const item = getItemById('KvT2Ox7n');
-  const catalogueItem = getCatalogueItemById(item.catalogue_item_id)!;
-  const system = getSystemById('65328f34a40ff5301575a4e3')!;
   const mockClose = vi.fn();
 
-  const createItemView = (): RenderResult =>
+  const props: CodeGenerateDialogProps = {
+    open: true,
+    onClose: mockClose,
+    type: 'item',
+    entity_id: 'KvT2Ox7n',
+    label: 'SN-1234',
+    options: [
+      { label: 'Name', value: 'Widget', defaultRendered: false },
+      { label: 'Serial Number', value: 'SN-1234', defaultRendered: true },
+      { label: 'Asset Number', value: 'AN-5678', defaultRendered: false },
+    ],
+  };
+
+  const createView = (
+    overrides: Partial<CodeGenerateDialogProps> = {}
+  ): RenderResult =>
     renderComponentWithRouterProvider(
-      <ItemCodeGenerateDialog
-        open={true}
-        onClose={mockClose}
-        item={item}
-        catalogueItem={catalogueItem}
-      />
+      <CodeGenerateDialog {...props} {...overrides} />
     );
+
+  const getLabel = () => screen.getByRole('img', { name: 'QR code' });
 
   beforeEach(() => {
     vi.clearAllMocks();
@@ -59,13 +62,16 @@ describe('Code generate dialog component', () => {
     vi.unstubAllGlobals();
   });
 
-  it('shows the options which are enabled by default', () => {
-    createItemView();
+  it('shows a switch for the icon and each option, set from its default', () => {
+    createView();
 
     expect(screen.getByRole('checkbox', { name: 'Show Icon' })).toBeChecked();
     expect(
       screen.getByRole('checkbox', { name: 'Show Serial Number' })
     ).toBeChecked();
+    expect(
+      screen.getByRole('checkbox', { name: 'Show Name' })
+    ).not.toBeChecked();
     expect(
       screen.getByRole('checkbox', { name: 'Show Asset Number' })
     ).not.toBeChecked();
@@ -74,40 +80,41 @@ describe('Code generate dialog component', () => {
     ).toBeInTheDocument();
   });
 
-  it('renders the QR code with the label lines that are switched on', () => {
-    createItemView();
+  it('renders only the label lines that are switched on', () => {
+    createView();
 
-    expect(screen.getByRole('img', { name: 'QR code' })).toHaveTextContent(
-      `Serial Number: ${item.serial_number}`
-    );
-    expect(screen.getByRole('img', { name: 'QR code' })).not.toHaveTextContent('Name:');
+    expect(getLabel()).toHaveTextContent('Serial Number: SN-1234');
+    expect(getLabel()).not.toHaveTextContent('Name:');
   });
 
   it('updates the label as lines are switched on and off', async () => {
     const user = userEvent.setup();
-    createItemView();
+    createView();
 
     await user.click(screen.getByRole('checkbox', { name: 'Show Name' }));
 
-    expect(screen.getByRole('img', { name: 'QR code' })).toHaveTextContent(`Name: ${catalogueItem.name}`);
+    expect(getLabel()).toHaveTextContent('Name: Widget');
 
     await user.click(
       screen.getByRole('checkbox', { name: 'Show Serial Number' })
     );
 
-    expect(screen.getByRole('img', { name: 'QR code' })).not.toHaveTextContent('Serial Number:');
+    expect(getLabel()).not.toHaveTextContent('Serial Number:');
   });
 
   it('shows the icon in the middle of the QR code while it is switched on', async () => {
     const user = userEvent.setup();
-    createItemView();
+    createView();
 
     // The icon is an SVG <image> element, which testing library exposes no role for, so it can only
     // be reached through the QR code element and a node query selector
     // eslint-disable-next-line testing-library/no-node-access
-    const getIcon = () => screen.getByRole('img', { name: 'QR code' }).querySelector('image');
+    const getIcon = () => getLabel().querySelector('image');
 
-    expect(getIcon()).toHaveAttribute('href', expect.stringMatching(/^data:image\/png/));
+    expect(getIcon()).toHaveAttribute(
+      'href',
+      expect.stringMatching(/^data:image\/png/)
+    );
 
     await user.click(screen.getByRole('checkbox', { name: 'Show Icon' }));
 
@@ -115,60 +122,79 @@ describe('Code generate dialog component', () => {
   });
 
   it('truncates a label line too long to fit on a vertical label', () => {
-    renderComponentWithRouterProvider(
-      <SystemCodeGenerateDialog
-        open={true}
-        onClose={mockClose}
-        system={{
-          ...system,
-          name: 'The very long name of a system which will not fit on a printed label',
-        }}
-      />
-    );
+    createView({
+      options: [
+        {
+          label: 'Name',
+          value:
+            'The very long name of an entity which will not fit on a printed label',
+          defaultRendered: true,
+        },
+      ],
+    });
 
-    expect(screen.getByRole('img', { name: 'QR code' })).toHaveTextContent(/^Name: The very long name.*…$/);
-    expect(screen.getByRole('img', { name: 'QR code' }).textContent!.length).toBeLessThanOrEqual(38);
+    expect(getLabel()).toHaveTextContent(/^Name: The very long name.*…$/);
+    expect(getLabel().textContent!.length).toBeLessThanOrEqual(38);
   });
 
   it('does not truncate a long label line on a horizontal label', async () => {
     const user = userEvent.setup();
-    renderComponentWithRouterProvider(
-      <SystemCodeGenerateDialog
-        open={true}
-        onClose={mockClose}
-        system={{
-          ...system,
-          name: 'The very long name of a system will fit on a horizontal printed label',
-        }}
-      />
-    );
+    const name =
+      'The very long name of an entity will fit on a horizontal printed label';
+    createView({
+      options: [{ label: 'Name', value: name, defaultRendered: true }],
+    });
 
     await user.click(screen.getByRole('radio', { name: 'horizontal' }));
 
-    expect(screen.getByRole('img', { name: 'QR code' })).toHaveTextContent(
-      'The very long name of a system will fit on a horizontal printed label'
-    );
+    expect(getLabel()).toHaveTextContent(name);
   });
 
-  it('downloads the label as an image named after the entity', async () => {
+  it('encodes a different code for a different entity', () => {
+    // The QR code modules are drawn as a path, so the encoded link is not readable directly
+    const { unmount } = createView({ entity_id: 'first' });
+    const first = getLabel().innerHTML;
+    unmount();
+
+    createView({ entity_id: 'second' });
+
+    expect(getLabel().innerHTML).not.toEqual(first);
+  });
+
+  it('downloads the label as an image named after the type and label', async () => {
     const user = userEvent.setup();
     mockRasterise(new Blob(['image'], { type: 'image/png' }));
     const clickSpy = vi
       .spyOn(HTMLAnchorElement.prototype, 'click')
       .mockImplementation(() => {});
-    createItemView();
+    createView();
 
     await user.click(screen.getByRole('button', { name: 'Download' }));
 
     await waitFor(() => expect(clickSpy).toHaveBeenCalledTimes(1));
     const link = clickSpy.mock.contexts[0] as HTMLAnchorElement;
-    expect(link.download).toBe(`qr-code-item-${item.id}.png`);
+    expect(link.download).toBe('ims-qr-code-item-SN-1234.png');
+  });
+
+  it('names the download after a system', async () => {
+    const user = userEvent.setup();
+    mockRasterise(new Blob(['image'], { type: 'image/png' }));
+    const clickSpy = vi
+      .spyOn(HTMLAnchorElement.prototype, 'click')
+      .mockImplementation(() => {});
+    createView({ type: 'system', label: 'Storage 1' });
+
+    await user.click(screen.getByRole('button', { name: 'Download' }));
+
+    await waitFor(() => expect(clickSpy).toHaveBeenCalledTimes(1));
+    const link = clickSpy.mock.contexts[0] as HTMLAnchorElement;
+    expect(link.download).toBe('ims-qr-code-system-Storage 1.png');
   });
 
   it('reports an error when the label cannot be encoded as an image', async () => {
     const user = userEvent.setup();
     mockRasterise(null);
-    createItemView();
+    createView();
 
     await user.click(screen.getByRole('button', { name: 'Download' }));
 
@@ -185,29 +211,10 @@ describe('Code generate dialog component', () => {
 
   it('closes the dialog without downloading the label', async () => {
     const user = userEvent.setup();
-    createItemView();
+    createView();
 
     await user.click(screen.getByRole('button', { name: 'Cancel' }));
 
     expect(mockClose).toHaveBeenCalled();
-  });
-
-  it('generates a label for a system', async () => {
-    const user = userEvent.setup();
-    renderComponentWithRouterProvider(
-      <SystemCodeGenerateDialog
-        open={true}
-        onClose={mockClose}
-        system={system}
-        type={getSystemTypeByValue('Storage')}
-      />
-    );
-
-    await user.click(screen.getByRole('checkbox', { name: 'Show Type' }));
-    await user.click(screen.getByRole('checkbox', { name: 'Show Owner' }));
-
-    expect(screen.getByRole('img', { name: 'QR code' })).toHaveTextContent(
-      `Name: ${system.name}Type: StorageOwner: ${system.owner}`
-    );
   });
 });

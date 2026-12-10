@@ -19,7 +19,7 @@ import { formatDateTimeStrings, OverflowTip } from '../utils';
 import SystemDialog from './systemDialog.component';
 import { SystemItemsTable } from './systemItemsTable.component';
 import { QrCode } from '@mui/icons-material';
-import { SystemCodeGenerateDialog } from '../codes/codeGenerateDialog.component.tsx';
+import { CodeGenerateDialog } from '../codes/codeGenerateDialog.component.tsx';
 
 const SystemDetailsActionMenu = (props: { system: System, type?: SystemType }) => {
   const { system, type } = props;
@@ -54,11 +54,34 @@ const SystemDetailsActionMenu = (props: { system: System, type?: SystemType }) =
           icon: <QrCode fontSize="small" />,
           onClick: () => setCodeGenDialogOpen(true),
           dialog: (
-            <SystemCodeGenerateDialog
+            <CodeGenerateDialog
               open={codeGenDialogOpen}
               onClose={() => setCodeGenDialogOpen(false)}
-              system={system}
-              type={type}
+              type="system"
+              entity_id={system.id}
+              label={system.name}
+              options={[
+                {
+                  label: 'ID',
+                  value: system.id,
+                  defaultRendered: false,
+                },
+                {
+                  label: 'Name',
+                  value: system.name,
+                  defaultRendered: true,
+                },
+                {
+                  label: 'Type',
+                  value: type?.value || 'N/A',
+                  defaultRendered: false,
+                },
+                {
+                  label: 'Owner',
+                  value: system.owner || 'N/A',
+                  defaultRendered: false,
+                },
+              ]}
             />
           ),
         },

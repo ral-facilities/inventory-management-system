@@ -26,7 +26,7 @@ import { selectAuthorisation } from '../state/slices/authorisationSlice';
 import { formatDateTimeStrings } from '../utils';
 import ItemDialog from './itemDialog.component';
 import { QrCode } from '@mui/icons-material';
-import { ItemCodeGenerateDialog } from '../codes/codeGenerateDialog.component.tsx';
+import { CodeGenerateDialog } from '../codes/codeGenerateDialog.component.tsx';
 
 const ItemsActionMenu = (props: {
   catalogueItem: CatalogueItem;
@@ -76,11 +76,34 @@ const ItemsActionMenu = (props: {
           icon: <QrCode fontSize="small" />,
           onClick: () => setCodeGenDialogOpen(true),
           dialog: (
-            <ItemCodeGenerateDialog
+            <CodeGenerateDialog
               open={codeGenDialogOpen}
               onClose={() => setCodeGenDialogOpen(false)}
-              item={item}
-              catalogueItem={catalogueItem}
+              type="item"
+              entity_id={item.id}
+              label={item.serial_number ?? 'unknown'}
+              options={[
+                {
+                  label: 'ID',
+                  value: item.id,
+                  defaultRendered: false,
+                },
+                {
+                  label: 'Name',
+                  value: catalogueItem.name || 'N/A',
+                  defaultRendered: true,
+                },
+                {
+                  label: 'Serial Number',
+                  value: item.serial_number || 'N/A',
+                  defaultRendered: false,
+                },
+                {
+                  label: 'Asset Number',
+                  value: item.asset_number || 'N/A',
+                  defaultRendered: false,
+                },
+              ]}
             />
           ),
         },
