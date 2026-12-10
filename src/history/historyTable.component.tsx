@@ -35,6 +35,9 @@ import {
   mrtTheme,
 } from '../utils.tsx';
 import { useGetHistoryEntries } from '../api/history.tsx';
+import { useGetCatalogueCategory } from '../api/catalogueCategories.tsx';
+import { useGetCatalogueItem } from '../api/catalogueItems.tsx';
+import { useGetItem } from '../api/items.tsx';
 import { HistoryEntry } from '../api/api.types.tsx';
 import { useLocation } from 'react-router';
 import {
@@ -78,14 +81,19 @@ type HistoryFieldLeaf = { updated_field: string; updated_value: string };
 
 type HistoryFieldRow = HistoryEntry & HistoryFieldLeaf;
 
+// Used for parsing array elements, allows us to customise how properties are labelled
+type GetElementName = (index: number) => string | undefined;
+
 // Recursively converts an updated field into the rows to display based on the
 // config. Nested fields are labelled `Parent - Child` (e.g. `Address - Town`)
-// and array elements by position (e.g. `Property 1 - Name`)
+// and array elements by their current name (e.g. `Property (Resolution) - Unit`),
+// or just their array position if name is unknown (e.g. `Property 1 - Unit`)
 const flattenUpdatedField = (
   path: string[],
   value: unknown,
   config: HistoryFieldConfig | undefined,
-  label?: string
+  label?: string,
+  getElementName?: GetElementName
 ): HistoryFieldLeaf[] => {
   if (!config || config.hidden) return [];
 
@@ -97,13 +105,18 @@ const flattenUpdatedField = (
       index: number,
       elementValue: unknown,
       rest: string[]
-    ) =>
-      flattenUpdatedField(
+    ) => {
+      const elementLabel = config.items?.label ?? label;
+      const elementName = getElementName?.(index);
+      return flattenUpdatedField(
         rest,
         elementValue,
         config.items,
-        `${config.items?.label ?? label} ${index + 1}`
+        elementName
+          ? `${elementLabel} (${elementName})`
+          : `${elementLabel} ${index + 1}`
       );
+    };
 
     if (segment !== undefined)
       return toElementRows(Number(segment), value, remainingPath);
@@ -124,7 +137,8 @@ const flattenUpdatedField = (
       rest,
       childValue,
       childConfig,
-      label ? `${label} - ${childLabel}` : childLabel
+      label ? `${label} - ${childLabel}` : childLabel,
+      getElementName
     );
   };
 
@@ -160,6 +174,19 @@ function HistoryTable() {
   const { data: historyData, isLoading: historyDataLoading } =
     useGetHistoryEntries(collection, entity_id);
 
+  // Following use the cached query as this component renders as a child of their
+  // respective router loaders
+  const { data: catalogueCategory } = useGetCatalogueCategory(
+    collection === 'catalogue_categories' ? entity_id : null
+  );
+  const { data: catalogueItem } = useGetCatalogueItem(
+    collection === 'catalogue_items' ? entity_id : undefined
+  );
+  const { data: item } = useGetItem(collection === 'items' ? entity_id : null);
+
+  const currentProperties = (catalogueCategory ?? catalogueItem ?? item)
+    ?.properties;
+
   const [flattenedHistoryData, setFlattenedHistoryData] = React.useState<
     HistoryFieldRow[]
   >([]);
@@ -167,12 +194,19 @@ function HistoryTable() {
   React.useEffect(() => {
     if (!historyDataLoading && historyData) {
       const fieldsConfig = HISTORY_FIELDS_CONFIG[collection] ?? {};
+      const getPropertyName: GetElementName = (index) =>
+        currentProperties?.[index]?.name;
+
       setFlattenedHistoryData(
         historyData.flatMap((entry) =>
           Object.entries(entry.updated_fields ?? {}).flatMap(([field, value]) =>
-            flattenUpdatedField(field.split('.'), value, {
-              fields: fieldsConfig,
-            }).map((leaf) => ({
+            flattenUpdatedField(
+              field.split('.'),
+              value,
+              { fields: fieldsConfig },
+              undefined,
+              getPropertyName
+            ).map((leaf) => ({
               ...entry,
               ...leaf,
             }))
@@ -180,7 +214,7 @@ function HistoryTable() {
         )
       );
     }
-  }, [historyDataLoading, historyData, collection]);
+  }, [historyDataLoading, historyData, collection, currentProperties]);
 
   const columns = React.useMemo<MRT_ColumnDef<HistoryFieldRow>[]>(() => {
     return [

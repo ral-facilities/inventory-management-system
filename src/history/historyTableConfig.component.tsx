@@ -11,7 +11,8 @@ export interface HistoryFieldConfig {
   // Config for the fields of a nested object, each shown as its own row
   fields?: Record<string, HistoryFieldConfig>;
   // Config for each element of an array field, elements are labelled by their
-  // position e.g. `Property 1`
+  // current name e.g. `Property (Resolution)`, or by their position e.g.
+  // `Property 1` if the name is unknown
   items?: HistoryFieldConfig;
 }
 
